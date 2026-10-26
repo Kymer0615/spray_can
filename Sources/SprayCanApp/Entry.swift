@@ -25,6 +25,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         controller.openSettings = { [weak self] in self?.showSettings() }
         updateIcon(); rebuildMenu()
         if ProcessInfo.processInfo.arguments.contains("--render-docs") { DocumentationRenderer.render(); NSApp.terminate(nil); return }
+        if ProcessInfo.processInfo.arguments.contains("--time-grid") { DispatchQueue.main.async { OverlaySnapshot.timeGrid() }; return }
         if ProcessInfo.processInfo.arguments.contains("--render-overlay") { snapshot = OverlaySnapshot(); snapshot?.run(); return }
         if ProcessInfo.processInfo.arguments.contains("--analyze-apps") { AnalysisHarness.run(controller.analyzer, boost: controller.boost); return }
         if ProcessInfo.processInfo.arguments.contains("--diagnose") {

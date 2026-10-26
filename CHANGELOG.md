@@ -1,5 +1,21 @@
 # Changelog
 
+## Spray Can 0.1.24
+
+- **The grid appears without a stall on several displays.** With a 1920×1080 and a 2560×1440 display and 60-point cells (1,608 cells), laying the grid took about 210 ms and each typed letter 45–80 ms; now about 48 ms (25 ms once warm) and 8–18 ms.
+  - Flat label badges are drawn directly instead of as one SwiftUI view each (about 120 ms for 1,600 badges); only Liquid Glass badges still use SwiftUI.
+  - Label placement skips the connector-crossing checks when no label has a connector, as in the grid, where they compared every pair of cells (about 30 ms).
+  - Without glass badges, letters are drawn on the overlay itself rather than in a second display-sized layer; each display draws only its own grid lines; the status card is updated instead of rebuilt on every keystroke.
+
+Validation: 68 core tests and a localization check passed. Timed with the new `--time-grid` harness on two displays (release build, three runs each, before and after). README images rendered before and after with flat and glass badges: identical apart from antialiasing at badge edges.
+
+This release is signed with the project's own certificate and not notarized by Apple. If macOS blocks first launch, use System Settings → Privacy & Security → Open Anyway for the app you choose to trust.
+
+```sh
+brew update
+brew upgrade --cask kymer0615/tap/spray-can
+```
+
 ## Spray Can 0.1.23
 
 - **No more window-sized label in Spotify.** An app opened with full accessibility builds the same full web tree as enhanced accessibility, including page-sized wrappers marked as pressable; in Spotify one group covered the whole window and shaded it. Those wrappers are now pruned whenever the app runs with `--force-renderer-accessibility`, not only with enhanced accessibility on (0.1.22 had turned enhanced off for Spotify, and pruning with it). App analysis measures relaunched apps the same way.

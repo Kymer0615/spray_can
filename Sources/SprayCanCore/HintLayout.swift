@@ -235,6 +235,8 @@ public enum HintLayout {
             let reserved = ordered.dropFirst(index + 1).map { constrain(centered($0)) }
             result.append(search(item, placed: result, reserved: reserved).0)
         }
+        // Without connectors nothing can cross; the checks below compare every pair (a grid has thousands).
+        guard result.contains(where: \.displaced) else { return result }
         result = uncross(result)
         // Labels placed early could not see later connectors; re-place any that still conflict.
         // Bounded: on pathologically dense screens, where most labels conflict, it would not converge anyway.

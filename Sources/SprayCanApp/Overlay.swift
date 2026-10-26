@@ -53,7 +53,9 @@ final class OverlayManager {
         }
         let location = pointer ?? NSEvent.mouseLocation
         guard let hud, let screen = NSScreen.screens.first(where: { $0.frame.contains(location) }) ?? NSScreen.main else { return }
-        hud.contentView = NSHostingView(rootView: NavigationHUD(mode: mode, status: status, prefix: prefix))
+        // Reused: a new hosting view on every keystroke cost about 6 ms.
+        let card = NavigationHUD(mode: mode, status: status, prefix: prefix)
+        if let host = hud.contentView as? NSHostingView<NavigationHUD> { host.rootView = card } else { hud.contentView = NSHostingView(rootView: card) }
         let area = screen.visibleFrame, size = hud.frame.size
         let left = area.minX + 24, center = area.midX - size.width / 2, right = area.maxX - size.width - 24
         let bottom = area.minY + 24, top = area.maxY - size.height - 24
@@ -120,6 +122,14 @@ struct HintBackground: View {
     /// The label's color group when color coding is on.
     var group: NSColor? = nil
     private var shape: RoundedRectangle { RoundedRectangle(cornerRadius: 5) }
+    /// The flat fill of a badge that isn't glass, or nil for glass. Flat badges are drawn with the
+    /// letters: one SwiftUI view per badge took about 120 ms for a two-display grid of 1,600 cells.
+    static func solidFill(group: NSColor?, ocr: Bool, reduceTransparency: Bool) -> NSColor? {
+        let settings = Settings.shared
+        let tint = group ?? settings.nsColor(ocr ? .ocr : .label)
+        if reduceTransparency || group != nil { return tint }
+        return settings.glassEnabled ? nil : tint.withAlphaComponent(settings.contrast)
+    }
     var body: some View {
         let tint = group.map { Color(nsColor: $0) } ?? settings.color(ocr ? .ocr : .label)
         // Glass would wash out a group color, so color-coded badges are always solid.
@@ -223,10 +233,17 @@ private final class HintTextCanvas: NSView {
     var prefix = ""
     override var isOpaque: Bool { false }
     override func hitTest(_ point: NSPoint) -> NSView? { nil }
-    override func draw(_ dirtyRect: NSRect) {
+    override func draw(_ dirtyRect: NSRect) { Self.draw(hints, prefix: prefix, in: dirtyRect) }
+    static func draw(_ hints: [PlacedHint], prefix: String, in dirtyRect: NSRect) {
         let settings = Settings.shared
         let highlight = settings.nsColor(.highlight), plain = settings.nsColor(.text)
-        for hint in hints {
+        let reduce = NSWorkspace.shared.accessibilityDisplayShouldReduceTransparency
+        // Flat badges first, under every label's letters.
+        for hint in hints where dirtyRect.intersects(hint.frame) {
+            guard let fill = HintBackground.solidFill(group: hint.color, ocr: hint.target.source == .text, reduceTransparency: reduce) else { continue }
+            fill.setFill(); NSBezierPath(roundedRect: hint.frame, xRadius: 5, yRadius: 5).fill()
+        }
+        for hint in hints where dirtyRect.intersects(hint.frame) {
             let string = hint.target.label.uppercased()
             let ink = hint.color.map(Settings.textColor(on:)) ?? plain
             // On color-coded badges the highlight color can vanish (mint on yellow); dim the typed part instead.
@@ -366,10 +383,15 @@ final class HintCanvas: NSView {
             let color = settings.colorCodeTargets ? colorGroups[target.id].flatMap { palette.indices.contains($0) ? palette[$0] : nil } : nil
             return PlacedHint(id: target.id, target: target, frame: frame, color: color)
         }
+        let reduce = NSWorkspace.shared.accessibilityDisplayShouldReduceTransparency
+        let glass = placed.filter { HintBackground.solidFill(group: $0.color, ocr: $0.target.source == .text, reduceTransparency: reduce) == nil }
+        // Letters need their own layer only above glass badges; otherwise they are drawn here, which
+        // saves clearing and compositing a second display-sized layer on every change.
+        letters.isHidden = glass.isEmpty
         letters.frame = bounds
-        letters.hints = placed; letters.prefix = prefix; letters.needsDisplay = true
+        letters.hints = glass.isEmpty ? [] : placed; letters.prefix = prefix; letters.needsDisplay = !glass.isEmpty
         badges.frame = bounds
-        badges.rootView = HintLayer(hints: placed, prefix: prefix, height: bounds.height)
+        badges.rootView = HintLayer(hints: glass, prefix: prefix, height: bounds.height)
         needsDisplay = true
     }
     override func draw(_ dirtyRect: NSRect) {
@@ -386,9 +408,14 @@ final class HintCanvas: NSView {
                 (title as NSString).draw(at: CGPoint(x: local(text).minX, y: local(text).minY - 2), withAttributes: [.font: NSFont.systemFont(ofSize: 12), .foregroundColor: NSColor.labelColor])
             }
         }
-        for target in targets where target.source == .grid && settings.showLines {
+        if settings.showLines {
             settings.nsColor(.grid).withAlphaComponent(0.45).setStroke()
-            let border = NSBezierPath(rect: local(target.frame)); border.lineWidth = 0.5; border.stroke()
+            // Only this display's cells: each display has its own canvas.
+            for target in targets where target.source == .grid {
+                let cell = local(target.frame)
+                guard bounds.intersects(cell), dirtyRect.intersects(cell.insetBy(dx: -1, dy: -1)) else { continue }
+                let border = NSBezierPath(rect: cell); border.lineWidth = 0.5; border.stroke()
+            }
         }
         let shown = Dictionary(placed.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
         // Shade each element in its label's color, under its outline, connector, and badge.
@@ -422,5 +449,7 @@ final class HintCanvas: NSView {
             let ring = NSBezierPath(roundedRect: local(selected).insetBy(dx: -4, dy: -4), xRadius: 7, yRadius: 7)
             ring.lineWidth = 2; ring.stroke()
         }
+        // Badges and letters stay above everything else, as their own layer would keep them.
+        if letters.isHidden { HintTextCanvas.draw(placed, prefix: prefix, in: dirtyRect) }
     }
 }

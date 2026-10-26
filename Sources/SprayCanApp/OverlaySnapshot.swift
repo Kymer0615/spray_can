@@ -5,6 +5,7 @@ import SprayCanCore
 /// Debug readability check: real discovery of one app's focused window, labels drawn over a
 /// capture of that window, saved as a PNG. Run from a terminal that has Accessibility and
 /// Screen Recording access: `SprayCan --render-overlay --app <bundle id> --out <png> [--prefix ab] [--ocr] [--time-ocr]`.
+/// `SprayCan --time-grid [-cellSize 60]` times laying the grid over every display instead.
 final class OverlaySnapshot {
     private let accessibility = AccessibilityProvider()
     private let ocr = OCRProvider()
@@ -139,4 +140,31 @@ final class OverlaySnapshot {
         finish("Saved \(output)")
     }
     private func finish(_ message: String) { print(message); NSApp.terminate(nil) }
+
+    /// `--time-grid`: lay the grid over every display as a session does, then type two letters,
+    /// timing each step including drawing. The overlay shows briefly.
+    static func timeGrid() {
+        let overlay = OverlayManager(), settings = Settings.shared
+        var session = NavigationSession()
+        func timed(_ name: String, _ work: () -> Void) {
+            let started = ProcessInfo.processInfo.systemUptime
+            work()
+            print(name, Int((ProcessInfo.processInfo.systemUptime - started) * 1000), "ms")
+        }
+        func draw() { NSApp.windows.forEach { $0.displayIfNeeded() }; CATransaction.flush() }
+        // Overlay windows persist between sessions; create them first, as an earlier activation would have.
+        overlay.render(targets: [], prefix: "", mode: .grid, status: ""); draw()
+        let generation = session.begin(.grid)
+        let targets = Geometry.grid(screens: overlay.quartzScreens, cellSize: settings.cellSize)
+        print("Displays:", overlay.quartzScreens.map { "\(Int($0.width))x\(Int($0.height))" }, "cells:", targets.count)
+        timed("publish") { _ = session.publish(targets, generation: generation, vi: settings.vi) }
+        timed("render") { overlay.render(targets: session.targets, prefix: "", mode: .grid, status: "") }
+        timed("draw") { draw() }
+        for character in session.targets.first.map({ Array($0.label.prefix(2)) }) ?? [] {
+            _ = session.type(character)
+            timed("type \(character): render") { overlay.render(targets: session.targets, prefix: session.prefix, mode: .grid, status: "") }
+            timed("type \(character): draw") { draw() }
+        }
+        overlay.hide(); NSApp.terminate(nil)
+    }
 }
