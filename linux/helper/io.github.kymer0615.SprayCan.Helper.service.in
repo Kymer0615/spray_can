@@ -1,0 +1,7 @@
+# D-Bus session service activation for the Spray Can helper.
+# install.sh replaces @PYTHON@ with the venv interpreter (e.g. ~/.local/share/spray-can/venv/bin/python,
+# as an absolute path) and installs the result as
+# ~/.local/share/dbus-1/services/io.github.kymer0615.SprayCan.Helper.service
+[D-BUS Service]
+Name=io.github.kymer0615.SprayCan.Helper
+Exec=@PYTHON@ -m spraycan_helper

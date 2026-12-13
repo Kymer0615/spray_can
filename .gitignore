@@ -11,3 +11,9 @@ xcuserdata/
 
 # Local macOS application bundles must never be committed.
 *.app/
+
+# Linux port: Python caches and locally compiled GSettings schemas
+__pycache__/
+.pytest_cache/
+*.egg-info/
+linux/extension/*/schemas/gschemas.compiled

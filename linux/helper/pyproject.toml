@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "spraycan-helper"
+version = "0.1.0"
+description = "Spray Can helper for GNOME: AT-SPI scan, OCR, label placement over session D-Bus"
+requires-python = ">=3.10"
+# PyGObject (gi, Atspi 2.0) comes from the system: create the venv with --system-site-packages.
+dependencies = ["numpy", "rapidocr>=3.4", "onnxruntime"]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[project.scripts]
+spraycan-helper = "spraycan_helper.__main__:main"
+
+[tool.setuptools]
+packages = ["spraycan_helper"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

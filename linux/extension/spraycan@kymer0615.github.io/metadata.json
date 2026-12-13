@@ -1,0 +1,9 @@
+{
+  "uuid": "spraycan@kymer0615.github.io",
+  "name": "Spray Can",
+  "description": "Keyboard-driven pointer control: labels for every control, a grid for everywhere else, and smooth scrolling.",
+  "shell-version": ["46", "47", "48", "49", "50"],
+  "settings-schema": "org.gnome.shell.extensions.spraycan",
+  "url": "https://github.com/Kymer0615/spray_can",
+  "version-name": "0.1.0"
+}

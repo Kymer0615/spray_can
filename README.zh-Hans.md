@@ -5,12 +5,12 @@
 <h1 align="center">Spray Can</h1>
 
 <p align="center">
-  <strong>不碰鼠标，也能点按 Mac 上的任何东西。</strong><br>
+  <strong>不碰鼠标，也能点按屏幕上的任何东西。</strong><br>
   每个控件都有标签，其余位置交给网格，二者之间的文字则由私密的设备端 OCR 识别。
 </p>
 
 <p align="center">
-  macOS 14+ · Apple 芯片与 Intel · 免费开源（MIT）· 100% 本地处理
+  macOS 14+ · Ubuntu（GNOME on Wayland）· 免费开源（MIT）· 100% 本地处理
 </p>
 
 <p align="center">
@@ -18,7 +18,8 @@
 </p>
 
 ```sh
-brew install --cask kymer0615/tap/spray-can
+brew install --cask kymer0615/tap/spray-can              # macOS
+git clone https://github.com/Kymer0615/spray_can && spray_can/linux/install.sh   # Ubuntu
 ```
 
 ![Spray Can 为窗口添加标签并点按文件](docs/images/element-demo.gif)
@@ -74,11 +75,11 @@ brew install --cask kymer0615/tap/spray-can
 
 此外还有：
 
-- **看见辅助功能遗漏之处。** 可选的 Apple Vision OCR 会为未公开控件的应用中的可见文本添加标签，并可同时识别多种语言。
+- **看见辅助功能遗漏之处。** 可选的设备端 OCR 会为未公开控件的应用中的可见文本添加标签：在 macOS 上使用 Apple Vision，可同时识别多种语言；在 Ubuntu 上使用 PP-OCRv5，有 NVIDIA GPU 时会在 GPU 上运行。
 - **平滑滚动模式。** 按 **⌃J**，再用 **HJKL** 或方向键滚动，平滑度可调；按其他键即退出，该键照常发送给应用。在 VS Code 和其他 Electron 应用中同样适用。
 - **保留你的快捷键。** 标签显示期间，⌘C、⌘V、⌘W、聚焦搜索以及其他 Spray Can 未占用的快捷键依然有效。
 - **随你而动。** 切换标签页、窗口或应用（包括使用 ⌘Tab）时，会显示新的标签。
-- **原生体验。** 使用 Swift 和 AppKit 构建，在 macOS 26 上采用 Liquid Glass，界面提供六种语言。
+- **两个系统上都是原生体验。** 在 macOS 上：使用 Swift 和 AppKit 构建，在 macOS 26 上采用 Liquid Glass，界面提供六种语言。在 Ubuntu 上：一个 GNOME Shell 扩展，加上一个小巧的 Python 辅助程序。
 
 ## 四种模式
 
@@ -89,7 +90,7 @@ brew install --cask kymer0615/tap/spray-can
 | **自由移动** | ⇧⌘L | 以小步或整格移动指针 |
 | **滚动** | ⌃J | HJKL 滚动、半页滚动、跳到顶部和底部 |
 
-所有全局快捷键都可以在设置中更改。
+所有全局快捷键都可以在设置中更改。在 Ubuntu 上，⌘ 对应 Super 键：默认快捷键为 ⇧Ctrl/⇧Super+J、K、L 和 Super+J，因此配合 [Toshy](https://github.com/RedBearAK/toshy) 使用时，按下与 Mac 上相同的物理按键即可。请参阅 [linux/README.md](linux/README.md)。
 
 ## 速查表
 
@@ -107,6 +108,8 @@ brew install --cask kymer0615/tap/spray-can
 
 ## 随心定制
 
+macOS 应用提供下列全部选项；在 Ubuntu 上，扩展偏好设置涵盖快捷键、颜色、标签大小、网格、滚动、点按和 OCR。
+
 ![外观设置](docs/images/appearance.png)
 
 - 标签位置、大小、偏移，以及 Liquid Glass 或纯色背景
@@ -119,6 +122,8 @@ brew install --cask kymer0615/tap/spray-can
 - 所有全局快捷键，以及可选的 vi 按键绑定
 
 ## 安装
+
+### macOS
 
 ```sh
 brew install --cask kymer0615/tap/spray-can
@@ -134,19 +139,30 @@ Spray Can 会请求以下权限：
 
 各版本均**使用项目自有证书签名，未经公证**。所有版本都使用同一证书签名，因此更新后 macOS 会保留 Spray Can 的权限（自 0.1.7 起）。如果 macOS 阻止了首次打开，请前往**系统设置 → 隐私与安全性 → 仍要打开**。发布的压缩包及其 SHA-256 校验和均带有版本号；请参阅[发布说明](docs/RELEASING.md)。
 
+### Ubuntu（GNOME on Wayland）
+
+```sh
+git clone https://github.com/Kymer0615/spray_can
+spray_can/linux/install.sh
+```
+
+无需 sudo。脚本会在 `~/.local/share/spray-can/` 中设置辅助程序（OCR 运行时和模型：NVIDIA 上使用 GPU 版本，否则使用 CPU 版本），并安装 GNOME Shell 扩展；之后请注销并重新登录，然后运行 `gnome-extensions enable spraycan@kymer0615.github.io`。支持 Wayland 上的 GNOME Shell 46–50；不支持 X11 会话。不会弹出任何权限请求。辅助程序会打开桌面的辅助功能开关，让 Chromium、Electron 和 Firefox 公开其控件；Chrome 和 Electron 应用可能还需要 `--force-renderer-accessibility`。详细信息、Toshy 说明和故障排除：[linux/README.md](linux/README.md)。
+
 ## 隐私
 
-一切都在你的 Mac 上运行。OCR 使用设备端 Apple Vision；截屏在内存中处理后即被丢弃。无截屏日志、无数据分析、无云端推理，也无需帐户。如果开启**提前准备文本标签**，Spray Can 还会在你切换到某个窗口约一秒后以同样的方式读取该窗口（仅在接通电源时），结果只保存在内存中。**App 分析**只在你开始分析时，读取所选 App 的窗口一次。
+一切都在你的电脑上运行。OCR 在 macOS 上使用设备端 Apple Vision，在 Ubuntu 上使用本地运行的 RapidOCR（PP-OCRv5）；截屏在内存中处理（在 Ubuntu 上是内存中的一个私有文件，扫描后立即删除）后即被丢弃。无截屏日志、无数据分析、无云端推理，也无需帐户。如果开启**提前准备文本标签**，Spray Can 还会在你切换到某个窗口约一秒后以同样的方式读取该窗口（仅在接通电源时），结果只保存在内存中。**App 分析**只在你开始分析时，读取所选 App 的窗口一次。
 
 ## OCR
 
 OCR 可以**同时识别多种语言**。在**通用 → 文本识别语言**中选择语言并排好顺序。使用相同书写系统的语言（英语、法语、西班牙语……）会一起识别；每增加一种书写系统（中文、日文、韩文……），就会在同一张截屏上多进行一轮识别，因此扫描耗时会稍长一些。默认情况下，Spray Can 会选择 Mac 的偏好语言以及英语。识别只读取目标窗口；开启**通用 → 目标 → 提前准备文本标签**（默认关闭）后，还能预先读取，让文本标签立刻出现。
 
+在 Ubuntu 上，OCR（默认关闭；可在扩展偏好设置中开启）通过 RapidOCR 使用 PP-OCRv5。有 NVIDIA GPU 时，它会在 GPU 上运行较大的服务器模型（每个窗口约 0.2–0.3 秒）；否则在 CPU 上运行移动端模型（1–2 秒）。中文和英文文本只需一轮即可识别。
+
 OCR 识别的是文本的位置，而不是它能否点按，因此文本标签可能会指向标题。对于没有标签的图标和自定义画布，请使用网格。有关兼容性和测试状态，请参阅 [VALIDATION.md](docs/VALIDATION.md)。
 
 ## 从源代码构建
 
-需要 **Xcode 26+**。
+macOS：需要 **Xcode 26+**。
 
 ```sh
 scripts/test.sh            # core tests + localization check
@@ -156,9 +172,13 @@ scripts/install-local.sh
 
 更多工具：`scripts/render-docs.sh`（README 图片）、`scripts/snapshot-labels.sh`（在真实窗口上叠加标签）、`scripts/integration-test.sh`、`swift scripts/ocr-smoke.swift`、`python3 scripts/check-localizations.py`。`SprayCanCore` 包含会话状态机、标签布局及其他纯逻辑；`Sources/SprayCanApp` 包含应用本身、事件捕获、元素查找和叠加层。请参阅 [AGENTS.md](AGENTS.md) 和[架构笔记](docs/ARCHITECTURE.md)。
 
+Ubuntu：`linux/` 包含 GNOME Shell 扩展和 Python 辅助程序。辅助程序测试：`cd linux/helper && ~/.local/share/spray-can/venv/bin/python -m pytest`。`linux/extension/dev/` 会运行一个隔离的无头 GNOME Shell，用于端到端测试，绝不会影响你当前的会话。请参阅 [Linux 设计笔记](linux/docs/DESIGN.md)。
+
 ## 状态
 
 Spray Can 0.1.24 适用于 macOS 14 及更高版本。导航核心已通过 1,000 次快速激活循环的压力测试，原生测试夹具完成了 60 次元素/网格点按循环，没有漏点，也没有输入泄漏。第三方应用、多显示器、全屏以及较早的 macOS 版本仍在验证中；请参阅 [VALIDATION.md](docs/VALIDATION.md)。
+
+Ubuntu 移植版（0.1.0）刚刚推出。它在隔离的 GNOME Shell 中通过了 37 项辅助程序测试和 32 项端到端检查，并已在搭载 GNOME 50 的 Ubuntu 上测试。混合缩放的多显示器、Flatpak 应用以及 GNOME 50 之前的版本仍在验证中。
 
 ## 社区
 

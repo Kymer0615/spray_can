@@ -5,12 +5,12 @@
 <h1 align="center">Spray Can</h1>
 
 <p align="center">
-  <strong>마우스에 손대지 않고 Mac의 무엇이든 클릭하세요.</strong><br>
+  <strong>마우스에 손대지 않고 화면의 무엇이든 클릭하세요.</strong><br>
   컨트롤마다 레이블을, 나머지 모든 곳에는 그리드를, 그 사이의 텍스트에는 기기 내 비공개 OCR을.
 </p>
 
 <p align="center">
-  macOS 14+ · Apple Silicon 및 Intel · 무료 오픈 소스(MIT) · 100% 기기 내 처리
+  macOS 14+ · Ubuntu(GNOME on Wayland) · 무료 오픈 소스(MIT) · 100% 기기 내 처리
 </p>
 
 <p align="center">
@@ -18,7 +18,8 @@
 </p>
 
 ```sh
-brew install --cask kymer0615/tap/spray-can
+brew install --cask kymer0615/tap/spray-can              # macOS
+git clone https://github.com/Kymer0615/spray_can && spray_can/linux/install.sh   # Ubuntu
 ```
 
 ![Spray Can이 윈도우에 레이블을 붙이고 파일을 클릭하는 모습](docs/images/element-demo.gif)
@@ -74,11 +75,11 @@ brew install --cask kymer0615/tap/spray-can
 
 그 밖에도:
 
-- **손쉬운 사용이 놓치는 것까지.** 선택 사항인 Apple Vision OCR이 컨트롤을 노출하지 않는 앱에서도 화면 속 텍스트에 레이블을 붙이며, 여러 언어를 동시에 인식합니다.
+- **손쉬운 사용이 놓치는 것까지.** 선택 사항인 기기 내 OCR이 컨트롤을 노출하지 않는 앱에서도 화면 속 텍스트에 레이블을 붙입니다. macOS에서는 Apple Vision으로 여러 언어를 동시에 인식하고, Ubuntu에서는 PP-OCRv5를 사용하며 NVIDIA GPU가 있으면 GPU에서 실행합니다.
 - **부드러운 스크롤 모드.** **⌃J**를 누른 다음 **HJKL**이나 화살표로 스크롤하며, 부드러움을 조절할 수 있습니다. 다른 키를 누르면 모드가 끝나고 그 키는 앱으로 전달됩니다. VS Code 및 기타 Electron 앱에서도 작동합니다.
 - **단축키는 그대로.** 레이블이 표시된 동안에도 ⌘C, ⌘V, ⌘W, Spotlight 등 Spray Can이 쓰지 않는 단축키는 계속 작동합니다.
 - **사용자를 따라갑니다.** 탭, 윈도우, 앱을 전환하면(⌘Tab 포함) 새 레이블이 나타납니다.
-- **네이티브.** Swift와 AppKit으로 만들었고, macOS 26에서는 Liquid Glass를 사용하며, 인터페이스는 6개 언어로 제공됩니다.
+- **두 시스템 모두 네이티브.** macOS에서는 Swift와 AppKit으로 만들었고, macOS 26에서는 Liquid Glass를 사용하며, 인터페이스는 6개 언어로 제공됩니다. Ubuntu에서는 GNOME Shell 확장과 작은 Python 도우미로 작동합니다.
 
 ## 네 가지 모드
 
@@ -89,7 +90,7 @@ brew install --cask kymer0615/tap/spray-can
 | **자유 이동** | ⇧⌘L | 포인터를 조금씩 또는 셀 단위로 이동 |
 | **스크롤** | ⌃J | HJKL 스크롤, 반 페이지, 맨 위와 맨 아래 |
 
-전역 단축키는 모두 설정에서 변경할 수 있습니다.
+전역 단축키는 모두 설정에서 변경할 수 있습니다. Ubuntu에서는 ⌘이 Super 키입니다. 기본값은 ⇧Ctrl/⇧Super+J, K, L과 Super+J이므로, [Toshy](https://github.com/RedBearAK/toshy)를 사용하면 Mac과 같은 물리 키로 작동합니다. [linux/README.md](linux/README.md)를 참고하세요.
 
 ## 단축키 요약
 
@@ -107,6 +108,8 @@ Emacs 및 vi 키 설정을 포함한 전체 목록은 [SHORTCUTS.md](docs/SHORTC
 
 ## 나에게 맞게 설정
 
+macOS 앱에서는 아래 항목을 모두 설정할 수 있으며, Ubuntu에서는 확장 환경설정에서 단축키, 색상, 레이블 크기, 그리드, 스크롤, 클릭, OCR을 설정할 수 있습니다.
+
 ![모양 설정](docs/images/appearance.png)
 
 - 레이블 위치, 크기, 오프셋, Liquid Glass 또는 일반 배경
@@ -119,6 +122,8 @@ Emacs 및 vi 키 설정을 포함한 전체 목록은 [SHORTCUTS.md](docs/SHORTC
 - 모든 전역 단축키와 선택 사항인 vi 커서 키
 
 ## 설치
+
+### macOS
 
 ```sh
 brew install --cask kymer0615/tap/spray-can
@@ -134,19 +139,30 @@ Spray Can이 요청하는 권한:
 
 릴리스는 **프로젝트 자체 인증서로 서명되었으며 공증되지 않았습니다**. 모든 릴리스를 같은 인증서로 서명하므로 업데이트해도 macOS가 Spray Can의 권한을 유지합니다(0.1.7부터). macOS가 처음 실행을 차단하면 **시스템 설정 → 개인정보 보호 및 보안 → 그래도 열기**를 사용하세요. 릴리스 아카이브와 SHA-256 체크섬은 버전별로 관리됩니다. [릴리스 안내](docs/RELEASING.md)를 참고하세요.
 
+### Ubuntu(GNOME on Wayland)
+
+```sh
+git clone https://github.com/Kymer0615/spray_can
+spray_can/linux/install.sh
+```
+
+sudo가 필요 없습니다. 스크립트가 `~/.local/share/spray-can/`에 도우미를 설정하고(OCR 런타임과 모델: NVIDIA에서는 GPU 빌드, 그 외에는 CPU 빌드) GNOME Shell 확장을 설치합니다. 그런 다음 로그아웃했다가 다시 로그인하고 `gnome-extensions enable spraycan@kymer0615.github.io`를 실행하세요. Wayland의 GNOME Shell 46–50을 지원하며, X11 세션은 지원하지 않습니다. 권한 요청은 필요 없습니다. 도우미가 데스크탑의 손쉬운 사용 스위치를 켜서 Chromium, Electron, Firefox가 컨트롤을 노출하도록 합니다. Chrome 및 Electron 앱에는 `--force-renderer-accessibility`도 필요할 수 있습니다. 자세한 내용, Toshy 참고 사항, 문제 해결: [linux/README.md](linux/README.md).
+
 ## 개인정보 보호
 
-모든 처리는 Mac 안에서 이루어집니다. OCR은 기기 내 Apple Vision을 사용하며, 스크린샷은 메모리에서 처리된 후 폐기됩니다. 스크린샷 기록, 분석, 클라우드 추론, 계정이 모두 없습니다. **텍스트 레이블 미리 준비**를 켜면 윈도우로 전환하고 약 1초 후에도 같은 방식으로 해당 윈도우를 읽으며(전원에 연결된 경우에만), 결과는 메모리에만 보관합니다. **앱 분석**은 시작할 때만 선택한 앱의 윈도우를 한 번 읽습니다.
+모든 처리는 컴퓨터 안에서 이루어집니다. OCR은 macOS에서는 기기 내 Apple Vision을, Ubuntu에서는 로컬 RapidOCR(PP-OCRv5)을 사용하며, 스크린샷은 메모리에서 처리된 후(Ubuntu에서는 RAM 안의 비공개 파일로, 스캔 직후 삭제) 폐기됩니다. 스크린샷 기록, 분석, 클라우드 추론, 계정이 모두 없습니다. **텍스트 레이블 미리 준비**를 켜면 윈도우로 전환하고 약 1초 후에도 같은 방식으로 해당 윈도우를 읽으며(전원에 연결된 경우에만), 결과는 메모리에만 보관합니다. **앱 분석**은 시작할 때만 선택한 앱의 윈도우를 한 번 읽습니다.
 
 ## OCR
 
 OCR은 **여러 언어를 동시에** 읽습니다. **일반 → 텍스트 인식 언어**에서 언어를 선택하고 순서를 정하세요. 영어, 프랑스어, 스페인어처럼 같은 문자 체계를 쓰는 언어는 함께 인식됩니다. 중국어, 일본어, 한국어처럼 문자 체계가 하나 추가될 때마다 같은 스크린샷에 인식 과정이 한 번 더 실행되므로 스캔이 조금 더 오래 걸립니다. 기본적으로 Spray Can은 Mac의 선호 언어와 영어를 선택합니다. 인식은 대상 윈도우만 읽으며, **일반 → 대상 → 텍스트 레이블 미리 준비**(기본값 끔)를 켜면 미리 읽어 두어 텍스트 레이블이 바로 나타납니다.
 
+Ubuntu에서 OCR(기본값 끔, 확장 환경설정에서 켬)은 RapidOCR을 통해 PP-OCRv5를 사용합니다. NVIDIA GPU가 있으면 더 큰 서버 모델을 GPU에서 실행하고(윈도우당 약 0.2–0.3초), 없으면 모바일 모델을 CPU에서 실행합니다(1–2초). 중국어와 영어 텍스트를 한 번에 읽습니다.
+
 OCR은 텍스트의 위치를 찾을 뿐, 클릭 가능한지는 알 수 없으므로 텍스트 레이블이 제목을 가리킬 수도 있습니다. 레이블 없는 아이콘이나 사용자 정의 캔버스에는 그리드를 사용하세요. 호환성 및 테스트 현황은 [VALIDATION.md](docs/VALIDATION.md)를 참고하세요.
 
 ## 소스에서 빌드
 
-**Xcode 26 이상**이 필요합니다.
+macOS: **Xcode 26 이상**이 필요합니다.
 
 ```sh
 scripts/test.sh            # core tests + localization check
@@ -156,9 +172,13 @@ scripts/install-local.sh
 
 기타 도구: `scripts/render-docs.sh`(README 이미지), `scripts/snapshot-labels.sh`(실제 윈도우 위의 레이블), `scripts/integration-test.sh`, `swift scripts/ocr-smoke.swift`, `python3 scripts/check-localizations.py`. `SprayCanCore`에는 세션 상태 머신, 레이블 배치 및 기타 순수 로직이 들어 있고, `Sources/SprayCanApp`에는 앱, 이벤트 캡처, 탐색, 오버레이가 들어 있습니다. [AGENTS.md](AGENTS.md)와 [아키텍처 노트](docs/ARCHITECTURE.md)를 참고하세요.
 
+Ubuntu: `linux/`에는 GNOME Shell 확장과 Python 도우미가 들어 있습니다. 도우미 테스트: `cd linux/helper && ~/.local/share/spray-can/venv/bin/python -m pytest`. `linux/extension/dev/`는 격리된 헤드리스 GNOME Shell을 실행해, 현재 세션에 전혀 영향을 주지 않고 엔드투엔드 테스트를 수행합니다. [Linux 설계 노트](linux/docs/DESIGN.md)를 참고하세요.
+
 ## 현황
 
 Spray Can 0.1.24은 macOS 14 이상에서 실행됩니다. 탐색 코어는 1,000회의 빠른 활성화 사이클로 스트레스 테스트를 거쳤으며, 네이티브 테스트 픽스처에서 60회의 요소/그리드 클릭 사이클을 클릭 누락이나 입력 유출 없이 완료했습니다. 타사 앱, 다중 디스플레이, 전체 화면, 이전 macOS 버전은 아직 검증 중입니다. [VALIDATION.md](docs/VALIDATION.md)를 참고하세요.
+
+Ubuntu 포트(0.1.0)는 새로 나왔습니다. 격리된 GNOME Shell에서 37개의 도우미 테스트와 32개의 엔드투엔드 검사를 통과했으며, GNOME 50이 설치된 Ubuntu에서 테스트되었습니다. 배율이 섞인 다중 모니터, Flatpak 앱, GNOME 50 이전 버전은 아직 검증 중입니다.
 
 ## 커뮤니티
 

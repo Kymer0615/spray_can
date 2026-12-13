@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist gettext-domain="spraycan">
+  <enum id="org.gnome.shell.extensions.spraycan.position">
+    <value nick="left" value="0"/>
+    <value nick="right" value="1"/>
+    <value nick="above" value="2"/>
+    <value nick="below" value="3"/>
+    <value nick="on" value="4"/>
+  </enum>
+  <enum id="org.gnome.shell.extensions.spraycan.scheme">
+    <value nick="vivid" value="0"/>
+    <value nick="pastel" value="1"/>
+    <value nick="colorblind" value="2"/>
+    <value nick="bold" value="3"/>
+    <value nick="neon" value="4"/>
+  </enum>
+  <enum id="org.gnome.shell.extensions.spraycan.shading">
+    <value nick="always" value="0"/>
+    <value nick="typing" value="1"/>
+    <value nick="off" value="2"/>
+  </enum>
+  <enum id="org.gnome.shell.extensions.spraycan.scroll-pointer">
+    <value nick="stay" value="0"/>
+    <value nick="right-edge" value="1"/>
+    <value nick="left-edge" value="2"/>
+    <value nick="bottom-edge" value="3"/>
+    <value nick="bottom-right" value="4"/>
+    <value nick="center" value="5"/>
+  </enum>
+
+  <enum id="org.gnome.shell.extensions.spraycan.ocr-device">
+    <value nick="auto" value="0"/>
+    <value nick="cpu" value="1"/>
+    <value nick="gpu" value="2"/>
+  </enum>
+  <enum id="org.gnome.shell.extensions.spraycan.ocr-model">
+    <value nick="auto" value="0"/>
+    <value nick="mobile" value="1"/>
+    <value nick="server" value="2"/>
+  </enum>
+
+  <schema id="org.gnome.shell.extensions.spraycan" path="/org/gnome/shell/extensions/spraycan/">
+    <!-- Global shortcuts. With Toshy (Win key = Cmd), physical Shift+Cmd+J arrives as Shift+Ctrl+J
+         and physical Ctrl+J as Super+J; without Toshy, Super sits where Cmd is. -->
+    <key name="elements-mode" type="as">
+      <default><![CDATA[['<Shift><Control>j', '<Shift><Super>j']]]></default>
+      <summary>Elements mode shortcut</summary>
+    </key>
+    <key name="grid-mode" type="as">
+      <default><![CDATA[['<Shift><Control>k', '<Shift><Super>k']]]></default>
+      <summary>Grid mode shortcut</summary>
+    </key>
+    <key name="freestyle-mode" type="as">
+      <default><![CDATA[['<Shift><Control>l', '<Shift><Super>l']]]></default>
+      <summary>Freestyle mode shortcut</summary>
+    </key>
+    <key name="scroll-mode" type="as">
+      <default><![CDATA[['<Super>j']]]></default>
+      <summary>Scroll mode shortcut</summary>
+    </key>
+
+    <key name="alphabet" type="s">
+      <default>'asdfghjklqwertyuiopzxcvbnm'</default>
+      <summary>Label characters, in preference order</summary>
+    </key>
+    <key name="cell-size" type="d">
+      <range min="32" max="240"/>
+      <default>60</default>
+      <summary>Grid cell size (logical pixels); small steps are a sixth of it</summary>
+    </key>
+    <key name="ocr-enabled" type="b">
+      <default>false</default>
+      <summary>Label visible text with on-device OCR (Elements mode)</summary>
+    </key>
+    <key name="ocr-device" enum="org.gnome.shell.extensions.spraycan.ocr-device">
+      <default>'auto'</default>
+      <summary>OCR device (auto uses the GPU when available)</summary>
+    </key>
+    <key name="ocr-model" enum="org.gnome.shell.extensions.spraycan.ocr-model">
+      <default>'auto'</default>
+      <summary>OCR model (auto: server model on GPU, mobile on CPU)</summary>
+    </key>
+    <key name="merge-text" type="b">
+      <default>true</default>
+      <summary>Skip OCR text that an element label already covers</summary>
+    </key>
+    <key name="scan-budget-ms" type="i">
+      <range min="200" max="5000"/>
+      <default>850</default>
+      <summary>Accessibility scan time budget (ms)</summary>
+    </key>
+    <key name="label-position" enum="org.gnome.shell.extensions.spraycan.position">
+      <default>'left'</default>
+      <summary>Preferred side for element labels</summary>
+    </key>
+    <key name="color-coding" type="b">
+      <default>true</default>
+      <summary>Color-code labels, connectors and elements</summary>
+    </key>
+    <key name="color-scheme" enum="org.gnome.shell.extensions.spraycan.scheme">
+      <default>'vivid'</default>
+      <summary>Color scheme for color-coded labels</summary>
+    </key>
+    <key name="shading" enum="org.gnome.shell.extensions.spraycan.shading">
+      <default>'always'</default>
+      <summary>When elements are shaded in their label color</summary>
+    </key>
+    <key name="shading-opacity" type="d">
+      <range min="0.02" max="0.6"/>
+      <default>0.16</default>
+      <summary>Element shading opacity</summary>
+    </key>
+    <key name="font-size" type="d">
+      <range min="8" max="28"/>
+      <default>13</default>
+      <summary>Label font size (logical pixels)</summary>
+    </key>
+    <key name="label-opacity" type="d">
+      <range min="0.4" max="1"/>
+      <default>0.9</default>
+      <summary>Background opacity of labels that are not color-coded</summary>
+    </key>
+    <key name="label-color" type="s">
+      <default>'#08424A'</default>
+      <summary>Label background (not color-coded)</summary>
+    </key>
+    <key name="ocr-color" type="s">
+      <default>'#5856D6'</default>
+      <summary>OCR label background (not color-coded)</summary>
+    </key>
+    <key name="grid-color" type="s">
+      <default>'#30B0C7'</default>
+      <summary>Grid line and connector color</summary>
+    </key>
+    <key name="text-color" type="s">
+      <default>'#FFFFFF'</default>
+      <summary>Label text color (not color-coded)</summary>
+    </key>
+    <key name="highlight-color" type="s">
+      <default>'#66DFC4'</default>
+      <summary>Typed letters and selection ring</summary>
+    </key>
+    <key name="show-grid-lines" type="b">
+      <default>true</default>
+      <summary>Draw grid lines (Ctrl+= toggles)</summary>
+    </key>
+    <key name="scroll-smoothness" type="d">
+      <range min="0" max="1"/>
+      <default>0.75</default>
+      <summary>Scroll smoothness; 0 scrolls instantly</summary>
+    </key>
+    <key name="scroll-pointer" enum="org.gnome.shell.extensions.spraycan.scroll-pointer">
+      <default>'stay'</default>
+      <summary>Where the pointer waits in scroll mode</summary>
+    </key>
+    <key name="return-twice-double-click" type="b">
+      <default>true</default>
+      <summary>Press Return twice to double-click</summary>
+    </key>
+    <key name="hold-return-right-click" type="b">
+      <default>true</default>
+      <summary>Hold Return to right-click</summary>
+    </key>
+    <key name="instant-click" type="b">
+      <default>false</default>
+      <summary>Click as soon as a label is complete</summary>
+    </key>
+    <key name="pass-through" type="b">
+      <default>true</default>
+      <summary>Let Ctrl and Super shortcuts Spray Can does not use reach the desktop and apps</summary>
+    </key>
+    <key name="debug-log" type="b">
+      <default>false</default>
+      <summary>Log key events and session changes to the journal (troubleshooting)</summary>
+    </key>
+    <key name="vi-keys" type="b">
+      <default>false</default>
+      <summary>Optional vi movement keys (H J K L leave the label alphabet)</summary>
+    </key>
+  </schema>
+</schemalist>

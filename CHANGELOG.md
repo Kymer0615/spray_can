@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- **Ubuntu support (GNOME on Wayland).** `linux/` adds a GNOME Shell extension (GNOME 46–50) and a Python D-Bus helper with all four modes. It reads controls through AT-SPI and runs optional OCR with PP-OCRv5 (RapidOCR): the server model on an NVIDIA GPU, the mobile model on the CPU otherwise. Install with `linux/install.sh` (no sudo); see [linux/README.md](linux/README.md).
+
+Validation: 37 helper tests and 32 end-to-end checks in an isolated headless GNOME Shell; installed and tried on Ubuntu with GNOME 50 (RTX 5090; GPU OCR about 0.2–0.3 s per window).
+
 ## Spray Can 0.1.24
 
 - **The grid appears without a stall on several displays.** With a 1920×1080 and a 2560×1440 display and 60-point cells (1,608 cells), laying the grid took about 210 ms and each typed letter 45–80 ms; now about 48 ms (25 ms once warm) and 8–18 ms.

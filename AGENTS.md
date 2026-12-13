@@ -1,6 +1,6 @@
 # Working on Spray Can
 
-Spray Can is a macOS 14+ menu-bar app for keyboard-driven pointer control: it labels accessibility elements (plus optional on-device OCR text), grid cells, or scroll areas, and moves, clicks, drags, or scrolls when a label is typed. Read `README.md` for the user view and `docs/ARCHITECTURE.md` for the design.
+Spray Can is a macOS 14+ menu-bar app for keyboard-driven pointer control: it labels accessibility elements (plus optional on-device OCR text), grid cells, or scroll areas, and moves, clicks, drags, or scrolls when a label is typed. Read `README.md` for the user view and `docs/ARCHITECTURE.md` for the design. The Ubuntu port (GNOME Shell extension + Python helper) lives in `linux/`; read `linux/README.md` and `linux/docs/DESIGN.md` before changing it. It is MIT like the rest: do not copy code from GPL projects (e.g. hints).
 
 ## Layout
 
