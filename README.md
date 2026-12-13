@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  macOS 14+ · Ubuntu (GNOME on Wayland) · Free & open source (MIT) · 100% on-device
+  Works on macOS and Ubuntu · Free & open source (MIT) · 100% on-device
 </p>
 
 <p align="center">
@@ -30,7 +30,7 @@ git clone https://github.com/Kymer0615/spray_can && spray_can/linux/install.sh  
 2. Type the label. The pointer jumps there.
 3. Press **Return** to click — press it **twice** to double-click, or **hold** it to right-click.
 
-No mouse, no trackpad, no hunting for the cursor.
+No mouse, no trackpad, no hunting for the cursor. Spray Can works the same way on **macOS** (14 and later) and **Ubuntu** (GNOME on Wayland).
 
 ## Highlights
 
@@ -65,7 +65,7 @@ Canvases, games, remote desktops, unlabelled icons: press **⇧⌘K** and reach 
 <td width="50%" valign="top">
 
 ### Drag and take screenshots
-Press **Space** to hold the button, type a second label to drag there, and press **Space** again to drop. It even drives the macOS screenshot tool (⇧⌘4).
+Press **Space** to hold the button, type a second label to drag there, and press **Space** again to drop. It even drives the system screenshot tool.
 
 <img src="docs/images/screenshot-demo.gif" alt="Taking a screenshot with grid labels and Space">
 
@@ -75,11 +75,11 @@ Press **Space** to hold the button, type a second label to drag there, and press
 
 And more:
 
-- **Sees what Accessibility misses.** Optional on-device OCR labels visible text in apps that don't expose their controls: Apple Vision on macOS, in several languages at once; PP-OCRv5 on Ubuntu, on an NVIDIA GPU when there is one.
+- **Sees what Accessibility misses.** Optional on-device OCR labels visible text in apps that don't expose their controls, in several languages at once.
 - **Smooth scroll mode.** **⌃J**, then **HJKL** or the arrows, with adjustable smoothness; any other key exits and reaches the app. It works in VS Code and other Electron apps too.
-- **Keeps your shortcuts.** ⌘C, ⌘V, ⌘W, Spotlight, and other shortcuts Spray Can doesn't use keep working while labels are up.
+- **Keeps your shortcuts.** ⌘C, ⌘V, ⌘W, the app launcher, and other shortcuts Spray Can doesn't use keep working while labels are up.
 - **Follows you.** Switch tabs, windows, or apps (even with ⌘Tab) and fresh labels appear.
-- **Native on both systems.** On macOS: Swift and AppKit, Liquid Glass on macOS 26, and an interface in six languages. On Ubuntu: a GNOME Shell extension with a small Python helper.
+- **Native on each system.** A Swift and AppKit app on macOS (Liquid Glass on macOS 26, interface in six languages), a GNOME Shell extension on Ubuntu.
 
 ## Four modes
 
@@ -90,7 +90,7 @@ And more:
 | **Freestyle** | ⇧⌘L | Moving the pointer in small or full-cell steps |
 | **Scroll** | ⌃J | HJKL scrolling, half pages, top and bottom |
 
-All global shortcuts can be changed in Settings. On Ubuntu, ⌘ is the Super key: the defaults are ⇧Ctrl/⇧Super+J, K, L and Super+J, so with [Toshy](https://github.com/RedBearAK/toshy) the same physical keys as on a Mac work. See [linux/README.md](linux/README.md).
+All global shortcuts can be changed in Settings. Shortcuts are written with Mac keys; on Ubuntu, ⌘ is the Super key and the defaults are ⇧Ctrl/⇧Super+J, K, L and Super+J, so with [Toshy](https://github.com/RedBearAK/toshy) the same physical keys work. See [linux/README.md](linux/README.md).
 
 ## Cheat sheet
 
@@ -108,7 +108,7 @@ The full list, including Emacs and vi bindings, is in [SHORTCUTS.md](docs/SHORTC
 
 ## Make it yours
 
-The macOS app has the full set below; on Ubuntu, the extension preferences cover shortcuts, colors, label size, grid, scrolling, clicks, and OCR.
+Settings differ a little between systems: macOS has everything below; Ubuntu covers shortcuts, colors, label size, grid, scrolling, clicks, and OCR.
 
 ![Appearance settings](docs/images/appearance.png)
 
@@ -150,13 +150,15 @@ No sudo. The script sets up the helper in `~/.local/share/spray-can/` (OCR runti
 
 ## Privacy
 
-Everything runs on your computer. OCR uses Apple Vision on-device on macOS and RapidOCR (PP-OCRv5) locally on Ubuntu; screenshots are processed in memory (on Ubuntu, a private file in RAM deleted right after the scan) and discarded. There are no screenshot logs, no analytics, no cloud inference, and no account. If you turn on **Prepare text labels in advance**, Spray Can also reads the focused window about a second after you switch to it (only when connected to power), the same way, and keeps the result in memory only. **App analysis** reads the chosen apps' windows once, only when you start it.
+Everything runs on your computer. OCR runs locally (Apple Vision on macOS, RapidOCR with PP-OCRv5 on Ubuntu); screenshots are processed in memory and discarded right after the scan. There are no screenshot logs, no analytics, no cloud inference, and no account. If you turn on **Prepare text labels in advance**, Spray Can also reads the focused window about a second after you switch to it (only when connected to power), the same way, and keeps the result in memory only. **App analysis** reads the chosen apps' windows once, only when you start it.
 
 ## OCR
 
-OCR reads **several languages at the same time**. Choose and order them in **General → Text recognition languages**. Languages that share a writing system (English, French, Spanish…) are read together; each additional writing system (Chinese, Japanese, Korean…) adds a pass on the same screenshot, so scans take a little longer. By default Spray Can picks your Mac's preferred languages plus English. Recognition reads only the target window, and **General → Targets → Prepare text labels in advance** (off by default) can read it ahead of time so text labels appear at once.
+OCR reads **several languages at the same time**.
 
-On Ubuntu, OCR (off by default; turn it on in the extension preferences) uses PP-OCRv5 through RapidOCR. With an NVIDIA GPU it runs the larger server model on the GPU (about 0.2–0.3 s per window); otherwise the mobile model on the CPU (1–2 s). It reads Chinese and English text in one pass.
+On macOS it uses Apple Vision. Choose and order them in **General → Text recognition languages**. Languages that share a writing system (English, French, Spanish…) are read together; each additional writing system (Chinese, Japanese, Korean…) adds a pass on the same screenshot, so scans take a little longer. By default Spray Can picks your system's preferred languages plus English. Recognition reads only the target window, and **General → Targets → Prepare text labels in advance** (off by default) can read it ahead of time so text labels appear at once.
+
+On Ubuntu it uses PP-OCRv5 through RapidOCR (off by default; turn it on in the preferences). With an NVIDIA GPU it runs the larger server model on the GPU (about 0.2–0.3 s per window); otherwise the mobile model on the CPU (1–2 s). Chinese and English are read in one pass.
 
 OCR finds where text is, not whether it's clickable, so a text label may point at a heading. For unlabelled icons and custom canvases, use the grid. See [VALIDATION.md](docs/VALIDATION.md) for compatibility and testing status.
 
@@ -176,7 +178,7 @@ Ubuntu: `linux/` holds the GNOME Shell extension and the Python helper. Helper t
 
 ## Status
 
-Spray Can 0.1.24 runs on macOS 14 and later. The navigation core has been stress-tested with 1,000 rapid activation cycles, and a native fixture completed 60 element/grid click cycles without missed clicks or leaked input. Third-party apps, multiple displays, full screen, and older macOS versions are still being validated; see [VALIDATION.md](docs/VALIDATION.md).
+On macOS, Spray Can 0.1.24 runs on macOS 14 and later. The navigation core has been stress-tested with 1,000 rapid activation cycles, and a native fixture completed 60 element/grid click cycles without missed clicks or leaked input. Third-party apps, multiple displays, full screen, and older macOS versions are still being validated; see [VALIDATION.md](docs/VALIDATION.md).
 
 The Ubuntu port (0.1.0) is new. It passes 37 helper tests and 32 end-to-end checks in an isolated GNOME Shell, and has been tested on Ubuntu with GNOME 50. Multiple monitors with mixed scaling, Flatpak apps, and GNOME versions before 50 are still being validated.
 

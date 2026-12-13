@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  macOS 14+ · Ubuntu (GNOME on Wayland) · Gratuito y de código abierto (MIT) · 100 % en el dispositivo
+  Funciona en macOS y Ubuntu · Gratuito y de código abierto (MIT) · 100 % en el dispositivo
 </p>
 
 <p align="center">
@@ -30,7 +30,7 @@ git clone https://github.com/Kymer0615/spray_can && spray_can/linux/install.sh  
 2. Escribe la etiqueta. El puntero salta hasta allí.
 3. Pulsa **Return** para hacer clic; púlsalo **dos veces** para hacer doble clic o **mantenlo** para hacer clic derecho.
 
-Sin ratón, sin trackpad y sin buscar el cursor por la pantalla.
+Sin ratón, sin trackpad y sin buscar el cursor por la pantalla. Spray Can funciona igual en **macOS** (14 y posteriores) y en **Ubuntu** (GNOME on Wayland).
 
 ## Lo más destacado
 
@@ -65,7 +65,7 @@ Lienzos, juegos, escritorios remotos, iconos sin etiqueta: pulsa **⇧⌘K** y l
 <td width="50%" valign="top">
 
 ### Arrastra y haz capturas de pantalla
-Pulsa **Space** para mantener pulsado el botón, escribe una segunda etiqueta para arrastrar hasta allí y vuelve a pulsar **Space** para soltar. Incluso maneja la herramienta de capturas de macOS (⇧⌘4).
+Pulsa **Space** para mantener pulsado el botón, escribe una segunda etiqueta para arrastrar hasta allí y vuelve a pulsar **Space** para soltar. Incluso maneja la herramienta de capturas del sistema.
 
 <img src="docs/images/screenshot-demo.gif" alt="Hacer una captura con etiquetas de cuadrícula y Space">
 
@@ -75,11 +75,11 @@ Pulsa **Space** para mantener pulsado el botón, escribe una segunda etiqueta pa
 
 Y además:
 
-- **Ve lo que la Accesibilidad pasa por alto.** El OCR opcional en el dispositivo etiqueta el texto visible en las apps que no exponen sus controles: Apple Vision en macOS, en varios idiomas a la vez; PP-OCRv5 en Ubuntu, en una GPU NVIDIA si la hay.
+- **Ve lo que la Accesibilidad pasa por alto.** El OCR opcional en el dispositivo etiqueta el texto visible en las apps que no exponen sus controles, en varios idiomas a la vez.
 - **Modo de desplazamiento suave.** **⌃J** y luego **HJKL** o las flechas, con suavidad ajustable; cualquier otra tecla sale del modo y llega a la app. También funciona en VS Code y otras apps de Electron.
-- **Respeta tus atajos.** ⌘C, ⌘V, ⌘W, Spotlight y los demás atajos que Spray Can no usa siguen funcionando mientras las etiquetas están en pantalla.
+- **Respeta tus atajos.** ⌘C, ⌘V, ⌘W, el lanzador de apps y los demás atajos que Spray Can no usa siguen funcionando mientras las etiquetas están en pantalla.
 - **Te sigue.** Cambia de pestaña, de ventana o de app (incluso con ⌘Tab) y aparecen etiquetas nuevas.
-- **Nativo en ambos sistemas.** En macOS: Swift y AppKit, Liquid Glass en macOS 26 y una interfaz en seis idiomas. En Ubuntu: una extensión de GNOME Shell con un pequeño asistente en Python.
+- **Nativo en cada sistema.** Una app en Swift y AppKit en macOS (Liquid Glass en macOS 26, interfaz en seis idiomas) y una extensión de GNOME Shell en Ubuntu.
 
 ## Cuatro modos
 
@@ -90,7 +90,7 @@ Y además:
 | **Libre** | ⇧⌘L | Mover el puntero en pasos pequeños o de celda completa |
 | **Desplazar** | ⌃J | Desplazamiento con HJKL, medias páginas, inicio y final |
 
-Todos los atajos globales se pueden cambiar en Ajustes. En Ubuntu, ⌘ es la tecla Super: los atajos predeterminados son ⇧Ctrl/⇧Super+J, K, L y Super+J, así que con [Toshy](https://github.com/RedBearAK/toshy) funcionan las mismas teclas físicas que en un Mac. Consulta [linux/README.md](linux/README.md).
+Todos los atajos globales se pueden cambiar en Ajustes. Los atajos se escriben con las teclas del Mac; en Ubuntu, ⌘ es la tecla Super y los atajos predeterminados son ⇧Ctrl/⇧Super+J, K, L y Super+J, así que con [Toshy](https://github.com/RedBearAK/toshy) funcionan las mismas teclas físicas. Consulta [linux/README.md](linux/README.md).
 
 ## Chuleta
 
@@ -108,7 +108,7 @@ La lista completa, con las combinaciones de Emacs y vi, está en [SHORTCUTS.md](
 
 ## Hazlo tuyo
 
-La app de macOS tiene todas las opciones de abajo; en Ubuntu, las preferencias de la extensión cubren atajos, colores, tamaño de las etiquetas, cuadrícula, desplazamiento, clics y OCR.
+Los ajustes varían un poco entre sistemas: macOS tiene todo lo de abajo; Ubuntu cubre atajos, colores, tamaño de las etiquetas, cuadrícula, desplazamiento, clics y OCR.
 
 ![Ajustes de Apariencia](docs/images/appearance.png)
 
@@ -150,13 +150,15 @@ Sin sudo. El script configura el asistente en `~/.local/share/spray-can/` (entor
 
 ## Privacidad
 
-Todo se ejecuta en tu ordenador. El OCR usa Apple Vision en el dispositivo en macOS y RapidOCR (PP-OCRv5) en local en Ubuntu; las capturas se procesan en memoria (en Ubuntu, un archivo privado en la RAM que se borra justo después del análisis) y se descartan. Sin registros de capturas, sin analíticas, sin inferencia en la nube y sin cuenta. Si activas **Preparar las etiquetas de texto con antelación**, Spray Can también lee la ventana activa aproximadamente un segundo después de cambiar a ella (solo con el Mac conectado a la corriente), de la misma forma, y guarda el resultado solo en memoria. El **análisis de apps** lee una vez las ventanas de las apps elegidas, solo cuando lo inicias.
+Todo se ejecuta en tu ordenador. El OCR se ejecuta en local (Apple Vision en macOS, RapidOCR con PP-OCRv5 en Ubuntu); las capturas se procesan en memoria y se descartan justo después del análisis. Sin registros de capturas, sin analíticas, sin inferencia en la nube y sin cuenta. Si activas **Preparar las etiquetas de texto con antelación**, Spray Can también lee la ventana activa aproximadamente un segundo después de cambiar a ella (solo con el equipo conectado a la corriente), de la misma forma, y guarda el resultado solo en memoria. El **análisis de apps** lee una vez las ventanas de las apps elegidas, solo cuando lo inicias.
 
 ## OCR
 
-El OCR lee **varios idiomas a la vez**. Elígelos y ordénalos en **General → Idiomas de reconocimiento de texto**. Los idiomas que comparten sistema de escritura (inglés, francés, español…) se leen juntos; cada sistema de escritura adicional (chino, japonés, coreano…) añade una pasada sobre la misma captura, así que el análisis tarda un poco más. De forma predeterminada, Spray Can selecciona los idiomas preferidos de tu Mac más el inglés. El reconocimiento lee solo la ventana de destino, y **General → Objetivos → Preparar las etiquetas de texto con antelación** (desactivado de forma predeterminada) puede leerla por adelantado para que las etiquetas de texto aparezcan al instante.
+El OCR lee **varios idiomas a la vez**.
 
-En Ubuntu, el OCR (desactivado de forma predeterminada; actívalo en las preferencias de la extensión) usa PP-OCRv5 a través de RapidOCR. Con una GPU NVIDIA ejecuta el modelo de servidor, más grande, en la GPU (unos 0,2–0,3 s por ventana); si no, el modelo móvil en la CPU (1–2 s). Lee texto en chino e inglés en una sola pasada.
+En macOS usa Apple Vision. Elige los idiomas y ordénalos en **General → Idiomas de reconocimiento de texto**. Los idiomas que comparten sistema de escritura (inglés, francés, español…) se leen juntos; cada sistema de escritura adicional (chino, japonés, coreano…) añade una pasada sobre la misma captura, así que el análisis tarda un poco más. De forma predeterminada, Spray Can selecciona los idiomas preferidos del sistema más el inglés. El reconocimiento lee solo la ventana de destino, y **General → Objetivos → Preparar las etiquetas de texto con antelación** (desactivado de forma predeterminada) puede leerla por adelantado para que las etiquetas de texto aparezcan al instante.
+
+En Ubuntu usa PP-OCRv5 a través de RapidOCR (desactivado de forma predeterminada; actívalo en las preferencias). Con una GPU NVIDIA ejecuta el modelo de servidor, más grande, en la GPU (unos 0,2–0,3 s por ventana); si no, el modelo móvil en la CPU (1–2 s). El chino y el inglés se leen en una sola pasada.
 
 El OCR detecta dónde está el texto, no si es clicable, así que una etiqueta de texto puede apuntar a un encabezado. Para iconos sin etiqueta y lienzos personalizados, usa la cuadrícula. Consulta [VALIDATION.md](docs/VALIDATION.md) para ver el estado de compatibilidad y pruebas.
 
@@ -176,7 +178,7 @@ Ubuntu: `linux/` contiene la extensión de GNOME Shell y el asistente en Python.
 
 ## Estado
 
-Spray Can 0.1.24 funciona en macOS 14 y posteriores. El núcleo de navegación se ha sometido a pruebas de estrés con 1000 ciclos rápidos de activación, y un entorno de pruebas nativo completó 60 ciclos de clic con elementos y cuadrícula sin clics fallidos ni fugas de entrada. Las apps de terceros, varias pantallas, la pantalla completa y las versiones anteriores de macOS aún se están validando; consulta [VALIDATION.md](docs/VALIDATION.md).
+En macOS, Spray Can 0.1.24 funciona en macOS 14 y posteriores. El núcleo de navegación se ha sometido a pruebas de estrés con 1000 ciclos rápidos de activación, y un entorno de pruebas nativo completó 60 ciclos de clic con elementos y cuadrícula sin clics fallidos ni fugas de entrada. Las apps de terceros, varias pantallas, la pantalla completa y las versiones anteriores de macOS aún se están validando; consulta [VALIDATION.md](docs/VALIDATION.md).
 
 La versión para Ubuntu (0.1.0) es nueva. Supera 37 pruebas del asistente y 32 comprobaciones de extremo a extremo en un GNOME Shell aislado, y se ha probado en Ubuntu con GNOME 50. Los monitores múltiples con escalado mixto, las apps Flatpak y las versiones de GNOME anteriores a la 50 aún se están validando.
 
