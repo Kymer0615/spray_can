@@ -111,3 +111,7 @@ The ignored `build/Test/Spray Can.app` path now links to the installed app in `~
 ## Glass opacity policy — 2026-09-24
 
 The background-opacity slider is now disabled whenever Use Liquid Glass or Reduce Transparency is enabled. Glass renders at its native material opacity, and opacity shortcuts explain the restriction instead of changing an ineffective saved value. Turning glass off restores the saved opacity for plain backgrounds. This supersedes the earlier attempt to fade native glass through an outer opacity modifier. The universal app build is used to validate this small UI change.
+
+## Dictation — 2026-12-14
+
+Push-to-talk dictation on ⌥Space (macOS 26+). `DictationHold` is covered by 7 core tests (press/release, modifier released first, Escape, stray keys, repeats without a start, reset); the full suite (75 tests) and the localization check passed, and the universal Release build verified with `com.apple.security.device.audio-input` in its signature. On macOS 27.2.1 (Apple silicon), `SpeechAnalyzer` + `DictationTranscriber` transcribed synthesized clips: Chinese "你好，这是一个语音输入的测试，明天下午3:00开会" (5.3 s of audio, 0.29–0.35 s), English (3.2 s, 0.26 s); the zh_CN model downloaded on first use in about 27 s. The `.shortDictation` preset and custom options without volatile results produced no final results, so `.longDictation` is used. Not yet checked on a real desktop: holding the key with the event tap, the microphone prompt, the HUD, and pasting into apps. Not tested on macOS 14–25, where the setting reports that macOS 26 is required.

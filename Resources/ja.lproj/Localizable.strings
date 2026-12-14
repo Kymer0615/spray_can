@@ -10,6 +10,7 @@
 "Accessibility" = "アクセシビリティ";
 "Add App" = "Appを追加";
 "After changing macOS permissions, a relaunch may be needed. Another tool using these shortcuts can cause conflicts; quit Scoot or change its bindings." = "macOS の権限を変更した後は、再起動が必要な場合があります。同じショートカットを使う別のツールがあると競合することがあります。Scoot を終了するか、そのキー割り当てを変更してください。";
+"Allow the microphone in System Settings → Privacy & Security → Microphone." = "「システム設定」→「プライバシーとセキュリティ」→「マイク」でマイクを許可してください。";
 "Always" = "常に";
 "Analyze apps" = "Appを分析";
 "Analyze Selected" = "選択したAppを分析";
@@ -22,6 +23,8 @@
 "Apply these suggestions?" = "これらの提案を適用しますか？";
 "Apps" = "App";
 "Asks the app for its full accessibility tree, and keeps one label per row. The app stays in this mode until Spray Can turns it off or quits; window managers may move its windows more slowly." = "Appにアクセシビリティツリー全体を求め、行ごとにラベルを1つにまとめます。Spray Canがオフにするか終了するまでAppはこのモードのままです。ウインドウマネージャによるウインドウの移動が遅くなる場合があります。";
+"Automatic" = "自動";
+"Automatic uses your first preferred language that dictation supports. macOS downloads each language’s speech model the first time you use it." = "「自動」では、優先する言語のうち音声入力に対応する最初の言語を使います。各言語の音声モデルは初回使用時に macOS がダウンロードします。";
 "Below the element" = "要素の下";
 "Bold" = "ボールド";
 "Bottom edge" = "下端";
@@ -39,6 +42,13 @@
 "Color-blind safe" = "色覚多様性に配慮";
 "Color-code labels" = "ラベルを色分け";
 "Colors" = "カラー";
+"Couldn’t start the microphone." = "マイクを開始できませんでした。";
+"Dictation" = "音声入力";
+"Dictation (hold)" = "音声入力（押し続ける）";
+"Dictation cancelled" = "音声入力をキャンセルしました";
+"Dictation failed. Check the language in Settings → General." = "音声入力に失敗しました。「設定」→「一般」で言語を確認してください。";
+"Dictation needs macOS 26 or later." = "音声入力には macOS 26 以降が必要です。";
+"Dictation uses the same shortcut as a mode; dictation takes it." = "音声入力とモードのショートカットが同じです。音声入力が優先されます。";
 "Don’t move" = "動かさない";
 "Edit shortcuts…" = "ショートカットを編集…";
 "Elements" = "要素";
@@ -65,6 +75,7 @@
 "Help & Shortcuts" = "ヘルプとショートカット";
 "Hide text labels on known elements" = "既知の要素上のテキストラベルを隠す";
 "HJKL scroll · Tab changes area · Esc exits" = "HJKL でスクロール · Tab で領域切替 · Esc で終了";
+"Hold %@ to dictate" = "%@ を押し続けて音声入力";
 "Hold Return to right-click" = "Return を長押しして右クリック";
 "Holding · Type a label to drag · Space or Return drops" = "押したまま · ラベルを入力してドラッグ · スペースまたは Return で離す";
 "Horizontal offset · %lld pt" = "水平オフセット · %lld pt";
@@ -96,7 +107,10 @@
 "Left edge" = "左端";
 "Left of the element" = "要素の左";
 "Let macOS shortcuts work during navigation" = "ナビゲーション中も macOS のショートカットを使う";
+"Listening… release to type · Esc cancels" = "聞き取り中… 離すと入力 · Esc でキャンセル";
 "Match & selection" = "一致と選択";
+"Microphone" = "マイク";
+"Microphone ready. Hold the shortcut again to dictate." = "マイクの準備ができました。もう一度ショートカットを押し続けて音声入力してください。";
 "MIT License · © 2026 Spray Can contributors" = "MIT License · © 2026 Spray Can contributors";
 "More languages" = "その他の言語";
 "Move down" = "下へ移動";
@@ -110,6 +124,7 @@
 "No app settings yet. Add an app, or use This App in the menu bar while you work in it." = "App別の設定はまだありません。Appを追加するか、使用中にメニューバーの「このApp」を使ってください。";
 "No matching label · Esc clears your input" = "一致するラベルがありません · Esc で入力をクリア";
 "No scroll areas · ⇧⌘L for pointer scrolling" = "スクロール領域がありません · ⇧⌘L でポインタスクロール";
+"No speech recognized" = "音声を認識できませんでした";
 "No targets found · ⇧⌘K opens the grid" = "ターゲットが見つかりません · ⇧⌘K でグリッドを開く";
 "Normal (up to 0.85 s)" = "標準（最大0.85秒）";
 "Not kept: it didn’t help enough (labels %lld → %lld). The app keeps running this way until you quit it." = "維持しませんでした：十分な効果がありませんでした（ラベル %lld → %lld）。Appを終了するまではこの状態で動作します。";
@@ -124,6 +139,7 @@
 "Open System Settings → Privacy & Security to enable access." = "システム設定 → プライバシーとセキュリティ を開いて、アクセスを有効にしてください。";
 "Open the app with full accessibility" = "完全なアクセシビリティでAppを開く";
 "Optional. Find text from an on-demand screenshot." = "オプション。必要なときに撮るスクリーンショットからテキストを見つけます。";
+"Optional. Only while you hold the dictation shortcut." = "オプション。音声入力のショートカットを押している間だけ使います。";
 "Pastel" = "パステル";
 "Permissions" = "権限";
 "Plain label colors (grid mode)" = "通常のラベルの色（グリッドモード）";
@@ -174,6 +190,8 @@
 "Shortcuts" = "ショートカット";
 "Skip recognized text that an element label already marks, such as a button’s title." = "ボタンのタイトルなど、要素ラベルがすでに示しているテキストを除外します。";
 "Source, releases & documentation ↗" = "ソース、リリース、ドキュメント ↗";
+"Space" = "スペース";
+"Speech language" = "音声の言語";
 "Spray Can" = "Spray Can";
 "Spray Can %@" = "Spray Can %@";
 "Spray Can · %@" = "Spray Can · %@";
@@ -182,6 +200,7 @@
 "Switch to another app, then activate navigation." = "別のアプリに切り替えてから、ナビゲーションを起動してください。";
 "System default" = "システムのデフォルト";
 "Tab changed · Activate again to refresh" = "タブが変わりました · もう一度起動して更新";
+"Talk while holding the shortcut; release to type the text where the cursor is. Esc cancels. Speech is recognized on this Mac, and the recording is deleted afterwards." = "ショートカットを押している間に話し、離すとカーソル位置に入力されます。Esc でキャンセル。音声はこの Mac 上で認識され、録音はその後削除されます。";
 "Target changed · Activate again to refresh" = "ターゲットが変わりました · もう一度起動して更新";
 "Target disappeared · Activate again to refresh" = "ターゲットが消えました · もう一度起動して更新";
 "Target selected · Return clicks · = starts dragging" = "ターゲットを選択 · Return でクリック · = でドラッグ開始";
@@ -196,6 +215,7 @@
 "The target window changed. Activate again to refresh." = "対象のウインドウが変わりました。もう一度起動して更新してください。";
 "This app didn’t accept enhanced accessibility." = "このAppは拡張アクセシビリティを受け付けませんでした。";
 "This App: %@" = "このApp: %@";
+"Transcribing…" = "文字に変換中…";
 "Turn off Use Liquid Glass in Appearance to adjust opacity." = "不透明度を調整するには、「外観」で「Liquid Glass を使用」をオフにしてください。";
 "Turn on enhanced accessibility" = "拡張アクセシビリティをオンにする";
 "Turn on text recognition for this app" = "このAppでテキスト認識をオンにする";

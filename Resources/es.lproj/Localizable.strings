@@ -10,6 +10,7 @@
 "Accessibility" = "Accesibilidad";
 "Add App" = "Añadir app";
 "After changing macOS permissions, a relaunch may be needed. Another tool using these shortcuts can cause conflicts; quit Scoot or change its bindings." = "Tras cambiar los permisos de macOS, puede que haya que reiniciar la app. Otra herramienta que use estos atajos puede causar conflictos; cierra Scoot o cambia sus atajos.";
+"Allow the microphone in System Settings → Privacy & Security → Microphone." = "Permite el micrófono en Ajustes del Sistema → Privacidad y seguridad → Micrófono.";
 "Always" = "Siempre";
 "Analyze apps" = "Analizar apps";
 "Analyze Selected" = "Analizar seleccionadas";
@@ -22,6 +23,8 @@
 "Apply these suggestions?" = "¿Aplicar estas sugerencias?";
 "Apps" = "Apps";
 "Asks the app for its full accessibility tree, and keeps one label per row. The app stays in this mode until Spray Can turns it off or quits; window managers may move its windows more slowly." = "Pide a la app su árbol de accesibilidad completo y deja una etiqueta por fila. La app sigue en este modo hasta que Spray Can lo desactiva o se cierra; los gestores de ventanas pueden mover sus ventanas más despacio.";
+"Automatic" = "Automático";
+"Automatic uses your first preferred language that dictation supports. macOS downloads each language’s speech model the first time you use it." = "Automático usa tu primer idioma preferido compatible con el dictado. macOS descarga el modelo de voz de cada idioma la primera vez que lo usas.";
 "Below the element" = "Debajo del elemento";
 "Bold" = "Intenso";
 "Bottom edge" = "Borde inferior";
@@ -39,6 +42,13 @@
 "Color-blind safe" = "Apto para daltonismo";
 "Color-code labels" = "Colorear etiquetas";
 "Colors" = "Colores";
+"Couldn’t start the microphone." = "No se pudo iniciar el micrófono.";
+"Dictation" = "Dictado";
+"Dictation (hold)" = "Dictado (mantener)";
+"Dictation cancelled" = "Dictado cancelado";
+"Dictation failed. Check the language in Settings → General." = "El dictado falló. Revisa el idioma en Ajustes → General.";
+"Dictation needs macOS 26 or later." = "El dictado requiere macOS 26 o posterior.";
+"Dictation uses the same shortcut as a mode; dictation takes it." = "El dictado usa el mismo atajo que un modo; el dictado tiene prioridad.";
 "Don’t move" = "No mover";
 "Edit shortcuts…" = "Editar atajos…";
 "Elements" = "Elementos";
@@ -65,6 +75,7 @@
 "Help & Shortcuts" = "Ayuda y atajos";
 "Hide text labels on known elements" = "Ocultar etiquetas de texto en elementos conocidos";
 "HJKL scroll · Tab changes area · Esc exits" = "HJKL desplaza · Tab cambia de área · Esc sale";
+"Hold %@ to dictate" = "Mantén %@ para dictar";
 "Hold Return to right-click" = "Mantén pulsado Retorno para hacer clic derecho";
 "Holding · Type a label to drag · Space or Return drops" = "Manteniendo pulsado · Escribe una etiqueta para arrastrar · Espacio o Retorno suelta";
 "Horizontal offset · %lld pt" = "Desplazamiento horizontal · %lld pt";
@@ -96,7 +107,10 @@
 "Left edge" = "Borde izquierdo";
 "Left of the element" = "A la izquierda del elemento";
 "Let macOS shortcuts work during navigation" = "Permitir atajos de macOS durante la navegación";
+"Listening… release to type · Esc cancels" = "Escuchando… suelta para escribir · Esc cancela";
 "Match & selection" = "Coincidencia y selección";
+"Microphone" = "Micrófono";
+"Microphone ready. Hold the shortcut again to dictate." = "Micrófono listo. Mantén pulsado el atajo de nuevo para dictar.";
 "MIT License · © 2026 Spray Can contributors" = "MIT License · © 2026 colaboradores de Spray Can";
 "More languages" = "Más idiomas";
 "Move down" = "Bajar";
@@ -110,6 +124,7 @@
 "No app settings yet. Add an app, or use This App in the menu bar while you work in it." = "Aún no hay ajustes por app. Añade una app o usa Esta app en la barra de menús mientras trabajas en ella.";
 "No matching label · Esc clears your input" = "Ninguna etiqueta coincide · Esc borra la entrada";
 "No scroll areas · ⇧⌘L for pointer scrolling" = "No hay áreas desplazables · ⇧⌘L para desplazar con el puntero";
+"No speech recognized" = "No se reconoció voz";
 "No targets found · ⇧⌘K opens the grid" = "No se encontraron objetivos · ⇧⌘K abre la cuadrícula";
 "Normal (up to 0.85 s)" = "Normal (hasta 0,85 s)";
 "Not kept: it didn’t help enough (labels %lld → %lld). The app keeps running this way until you quit it." = "No se mantiene: no ayudó lo suficiente (etiquetas %lld → %lld). La app sigue funcionando así hasta que la cierres.";
@@ -124,6 +139,7 @@
 "Open System Settings → Privacy & Security to enable access." = "Abre Ajustes del Sistema → Privacidad y seguridad para conceder acceso.";
 "Open the app with full accessibility" = "Abrir la app con accesibilidad completa";
 "Optional. Find text from an on-demand screenshot." = "Opcional. Busca texto en una captura bajo demanda.";
+"Optional. Only while you hold the dictation shortcut." = "Opcional. Solo mientras mantienes el atajo de dictado.";
 "Pastel" = "Pastel";
 "Permissions" = "Permisos";
 "Plain label colors (grid mode)" = "Colores de etiquetas normales (modo cuadrícula)";
@@ -174,6 +190,8 @@
 "Shortcuts" = "Atajos";
 "Skip recognized text that an element label already marks, such as a button’s title." = "Omite el texto reconocido que ya marca la etiqueta de un elemento, como el título de un botón.";
 "Source, releases & documentation ↗" = "Código, versiones y documentación ↗";
+"Space" = "Espacio";
+"Speech language" = "Idioma de voz";
 "Spray Can" = "Spray Can";
 "Spray Can %@" = "Spray Can %@";
 "Spray Can · %@" = "Spray Can · %@";
@@ -182,6 +200,7 @@
 "Switch to another app, then activate navigation." = "Cambia a otra app y activa la navegación.";
 "System default" = "Predeterminado del sistema";
 "Tab changed · Activate again to refresh" = "Pestaña cambiada · Activa de nuevo para actualizar";
+"Talk while holding the shortcut; release to type the text where the cursor is. Esc cancels. Speech is recognized on this Mac, and the recording is deleted afterwards." = "Habla mientras mantienes el atajo; suéltalo para escribir el texto donde está el cursor. Esc cancela. La voz se reconoce en este Mac y la grabación se elimina después.";
 "Target changed · Activate again to refresh" = "Objetivo cambiado · Activa de nuevo para actualizar";
 "Target disappeared · Activate again to refresh" = "El objetivo desapareció · Activa de nuevo para actualizar";
 "Target selected · Return clicks · = starts dragging" = "Objetivo seleccionado · Return hace clic · = empieza a arrastrar";
@@ -196,6 +215,7 @@
 "The target window changed. Activate again to refresh." = "La ventana de destino cambió. Activa de nuevo para actualizar.";
 "This app didn’t accept enhanced accessibility." = "Esta app no aceptó la accesibilidad mejorada.";
 "This App: %@" = "Esta app: %@";
+"Transcribing…" = "Transcribiendo…";
 "Turn off Use Liquid Glass in Appearance to adjust opacity." = "Desactiva «Usar Liquid Glass» en Apariencia para ajustar la opacidad.";
 "Turn on enhanced accessibility" = "Activar la accesibilidad mejorada";
 "Turn on text recognition for this app" = "Activar el reconocimiento de texto para esta app";

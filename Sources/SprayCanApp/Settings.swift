@@ -92,6 +92,14 @@ final class Settings: ObservableObject {
               let value = try? JSONDecoder().decode([NavigationMode: Shortcut].self, from: data) else { return Shortcut.defaults }
         return Shortcut.defaults.merging(value) { _, new in new }
     }() { didSet { if let data = try? JSONEncoder().encode(shortcuts) { save("shortcuts", data) } } }
+    /// Hold the dictation shortcut to talk; the transcript is pasted where the cursor is.
+    @Published var dictationEnabled = Settings.flag("dictationEnabled", true) { didSet { save("dictationEnabled", dictationEnabled) } }
+    @Published var dictationShortcut: Shortcut = {
+        guard let data = UserDefaults.standard.data(forKey: "dictationShortcut"), let value = try? JSONDecoder().decode(Shortcut.self, from: data) else { return .dictationDefault }
+        return value
+    }() { didSet { if let data = try? JSONEncoder().encode(dictationShortcut) { save("dictationShortcut", data) } } }
+    /// A recognizer locale identifier such as "zh_CN"; empty follows the preferred languages.
+    @Published var dictationLanguage = UserDefaults.standard.string(forKey: "dictationLanguage") ?? "" { didSet { save("dictationLanguage", dictationLanguage) } }
     @Published var colors: [String: String] = UserDefaults.standard.dictionary(forKey: "appearanceColors") as? [String: String] ?? [:] {
         didSet { save("appearanceColors", colors) }
     }
@@ -193,5 +201,5 @@ extension KeyModifiers {
 let physicalKeys: [UInt16: String] = [0:"a",1:"s",2:"d",3:"f",4:"h",5:"g",6:"z",7:"x",8:"c",9:"v",11:"b",12:"q",13:"w",14:"e",15:"r",16:"y",17:"t",18:"1",19:"2",20:"3",21:"4",22:"6",23:"5",24:"=",25:"9",26:"7",27:"-",28:"8",29:"0",30:"]",31:"o",32:"u",33:"[",34:"i",35:"p",37:"l",38:"j",39:"'",40:"k",41:";",42:"\\",43:",",44:"/",45:"n",46:"m",47:"."]
 
 func shortcutTitle(_ shortcut: Shortcut) -> String {
-    shortcut.modifiers.symbols + (physicalKeys[shortcut.keyCode]?.uppercased() ?? String(localized: "Key \(shortcut.keyCode)"))
+    shortcut.modifiers.symbols + (shortcut.keyCode == 49 ? String(localized: "Space") : physicalKeys[shortcut.keyCode]?.uppercased() ?? String(localized: "Key \(shortcut.keyCode)"))
 }

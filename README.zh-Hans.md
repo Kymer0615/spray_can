@@ -92,6 +92,8 @@ git clone https://github.com/Kymer0615/spray_can && spray_can/linux/install.sh  
 
 所有全局快捷键都可以在设置中更改。快捷键均以 Mac 按键标注；在 Ubuntu 上，⌘ 对应 Super 键，默认快捷键为 ⇧Ctrl/⇧Super+J、K、L 和 Super+J，因此配合 [Toshy](https://github.com/RedBearAK/toshy) 使用时，按下相同的物理按键即可。请参阅 [linux/README.md](linux/README.md)。
 
+**语音输入：**按住 ⌥Space 说话，松开后文字会输入到光标处（Esc 取消）。语音在你的电脑上识别：macOS 26 及更高版本使用 Apple 的语音模型，Ubuntu 使用 Whisper。
+
 ## 速查表
 
 | 按键 | 操作 |
@@ -150,7 +152,7 @@ spray_can/linux/install.sh
 
 ## 隐私
 
-一切都在你的电脑上运行。OCR 在本地运行（macOS 上使用 Apple Vision，Ubuntu 上使用 RapidOCR 和 PP-OCRv5）；截屏在内存中处理，扫描后立即丢弃。无截屏日志、无数据分析、无云端推理，也无需帐户。如果开启**提前准备文本标签**，Spray Can 还会在你切换到某个窗口约一秒后以同样的方式读取该窗口（仅在接通电源时），结果只保存在内存中。**App 分析**只在你开始分析时，读取所选 App 的窗口一次。
+一切都在你的电脑上运行。OCR 在本地运行（macOS 上使用 Apple Vision，Ubuntu 上使用 RapidOCR 和 PP-OCRv5）；截屏在内存中处理，扫描后立即丢弃。无截屏日志、无数据分析、无云端推理，也无需帐户。如果开启**提前准备文本标签**，Spray Can 还会在你切换到某个窗口约一秒后以同样的方式读取该窗口（仅在接通电源时），结果只保存在内存中。**App 分析**只在你开始分析时，读取所选 App 的窗口一次。**语音输入**只在你按住快捷键时使用麦克风；录音在识别后删除，文字不会记录到日志。
 
 ## OCR
 
@@ -178,7 +180,7 @@ Ubuntu：`linux/` 包含 GNOME Shell 扩展和 Python 辅助程序。辅助程�
 
 ## 状态
 
-在 macOS 上，Spray Can 0.1.24 适用于 macOS 14 及更高版本。导航核心已通过 1,000 次快速激活循环的压力测试，原生测试夹具完成了 60 次元素/网格点按循环，没有漏点，也没有输入泄漏。第三方应用、多显示器、全屏以及较早的 macOS 版本仍在验证中；请参阅 [VALIDATION.md](docs/VALIDATION.md)。
+在 macOS 上，Spray Can 0.1.25 适用于 macOS 14 及更高版本。导航核心已通过 1,000 次快速激活循环的压力测试，原生测试夹具完成了 60 次元素/网格点按循环，没有漏点，也没有输入泄漏。第三方应用、多显示器、全屏以及较早的 macOS 版本仍在验证中；请参阅 [VALIDATION.md](docs/VALIDATION.md)。
 
 Ubuntu 移植版（0.1.0）刚刚推出。它在隔离的 GNOME Shell 中通过了 37 项辅助程序测试和 32 项端到端检查，并已在搭载 GNOME 50 的 Ubuntu 上测试。混合缩放的多显示器、Flatpak 应用以及 GNOME 50 之前的版本仍在验证中。
 

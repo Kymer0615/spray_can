@@ -10,6 +10,7 @@
 "Accessibility" = "손쉬운 사용";
 "Add App" = "앱 추가";
 "After changing macOS permissions, a relaunch may be needed. Another tool using these shortcuts can cause conflicts; quit Scoot or change its bindings." = "macOS 권한을 변경한 후에는 다시 실행해야 할 수 있습니다. 같은 단축키를 쓰는 다른 도구가 있으면 충돌할 수 있으니 Scoot을 종료하거나 해당 키 설정을 변경하십시오.";
+"Allow the microphone in System Settings → Privacy & Security → Microphone." = "시스템 설정 → 개인정보 보호 및 보안 → 마이크에서 마이크를 허용하세요.";
 "Always" = "항상";
 "Analyze apps" = "앱 분석";
 "Analyze Selected" = "선택한 앱 분석";
@@ -22,6 +23,8 @@
 "Apply these suggestions?" = "이 제안을 적용하시겠습니까?";
 "Apps" = "앱";
 "Asks the app for its full accessibility tree, and keeps one label per row. The app stays in this mode until Spray Can turns it off or quits; window managers may move its windows more slowly." = "앱에 전체 손쉬운 사용 트리를 요청하고 행마다 레이블을 하나만 남깁니다. Spray Can이 끄거나 종료할 때까지 앱은 이 모드를 유지하며, 윈도우 관리자가 윈도우를 더 느리게 이동할 수 있습니다.";
+"Automatic" = "자동";
+"Automatic uses your first preferred language that dictation supports. macOS downloads each language’s speech model the first time you use it." = "자동은 선호 언어 중 받아쓰기를 지원하는 첫 번째 언어를 사용합니다. 각 언어의 음성 모델은 처음 사용할 때 macOS가 다운로드합니다.";
 "Below the element" = "요소 아래";
 "Bold" = "진한 색";
 "Bottom edge" = "아래쪽 가장자리";
@@ -39,6 +42,13 @@
 "Color-blind safe" = "색각 이상 친화";
 "Color-code labels" = "레이블 색상 구분";
 "Colors" = "색상";
+"Couldn’t start the microphone." = "마이크를 시작할 수 없습니다.";
+"Dictation" = "받아쓰기";
+"Dictation (hold)" = "받아쓰기(길게 누르기)";
+"Dictation cancelled" = "받아쓰기 취소됨";
+"Dictation failed. Check the language in Settings → General." = "받아쓰기에 실패했습니다. 설정 → 일반에서 언어를 확인하세요.";
+"Dictation needs macOS 26 or later." = "받아쓰기를 사용하려면 macOS 26 이상이 필요합니다.";
+"Dictation uses the same shortcut as a mode; dictation takes it." = "받아쓰기와 모드의 단축키가 같습니다. 받아쓰기가 우선합니다.";
 "Don’t move" = "움직이지 않음";
 "Edit shortcuts…" = "단축키 편집…";
 "Elements" = "요소";
@@ -65,6 +75,7 @@
 "Help & Shortcuts" = "도움말 및 단축키";
 "Hide text labels on known elements" = "알려진 요소의 텍스트 레이블 숨기기";
 "HJKL scroll · Tab changes area · Esc exits" = "HJKL 스크롤 · Tab으로 영역 전환 · Esc로 종료";
+"Hold %@ to dictate" = "%@ 키를 길게 눌러 받아쓰기";
 "Hold Return to right-click" = "Return을 길게 눌러 오른쪽 클릭";
 "Holding · Type a label to drag · Space or Return drops" = "누르고 있음 · 레이블을 입력해 드래그 · Space 또는 Return으로 놓기";
 "Horizontal offset · %lld pt" = "가로 오프셋 · %lld pt";
@@ -96,7 +107,10 @@
 "Left edge" = "왼쪽 가장자리";
 "Left of the element" = "요소 왼쪽";
 "Let macOS shortcuts work during navigation" = "탐색 중에도 macOS 단축키 사용";
+"Listening… release to type · Esc cancels" = "듣는 중… 놓으면 입력 · Esc 취소";
 "Match & selection" = "일치 및 선택";
+"Microphone" = "마이크";
+"Microphone ready. Hold the shortcut again to dictate." = "마이크가 준비되었습니다. 단축키를 다시 길게 눌러 받아쓰세요.";
 "MIT License · © 2026 Spray Can contributors" = "MIT License · © 2026 Spray Can 기여자";
 "More languages" = "추가 언어";
 "Move down" = "아래로 이동";
@@ -110,6 +124,7 @@
 "No app settings yet. Add an app, or use This App in the menu bar while you work in it." = "아직 앱별 설정이 없습니다. 앱을 추가하거나, 앱을 사용하는 중에 메뉴 막대의 이 앱을 사용하세요.";
 "No matching label · Esc clears your input" = "일치하는 레이블 없음 · Esc로 입력 지우기";
 "No scroll areas · ⇧⌘L for pointer scrolling" = "스크롤 영역 없음 · ⇧⌘L로 포인터 스크롤";
+"No speech recognized" = "인식된 음성 없음";
 "No targets found · ⇧⌘K opens the grid" = "대상을 찾을 수 없음 · ⇧⌘K로 그리드 열기";
 "Normal (up to 0.85 s)" = "보통(최대 0.85초)";
 "Not kept: it didn’t help enough (labels %lld → %lld). The app keeps running this way until you quit it." = "유지하지 않음: 충분히 도움이 되지 않았습니다(레이블 %lld → %lld). 앱을 종료할 때까지 이 상태로 실행됩니다.";
@@ -124,6 +139,7 @@
 "Open System Settings → Privacy & Security to enable access." = "시스템 설정 → 개인정보 보호 및 보안에서 접근을 허용하십시오.";
 "Open the app with full accessibility" = "전체 손쉬운 사용으로 앱 열기";
 "Optional. Find text from an on-demand screenshot." = "선택 사항. 필요할 때 찍는 스크린샷에서 텍스트를 찾습니다.";
+"Optional. Only while you hold the dictation shortcut." = "선택 사항. 받아쓰기 단축키를 누르고 있을 때만 사용합니다.";
 "Pastel" = "파스텔";
 "Permissions" = "권한";
 "Plain label colors (grid mode)" = "일반 레이블 색상(그리드 모드)";
@@ -174,6 +190,8 @@
 "Shortcuts" = "단축키";
 "Skip recognized text that an element label already marks, such as a button’s title." = "버튼 제목처럼 요소 레이블이 이미 표시한 인식 텍스트를 건너뜁니다.";
 "Source, releases & documentation ↗" = "소스, 릴리스 및 문서 ↗";
+"Space" = "Space";
+"Speech language" = "음성 언어";
 "Spray Can" = "Spray Can";
 "Spray Can %@" = "Spray Can %@";
 "Spray Can · %@" = "Spray Can · %@";
@@ -182,6 +200,7 @@
 "Switch to another app, then activate navigation." = "다른 앱으로 전환한 후 탐색을 활성화하십시오.";
 "System default" = "시스템 기본값";
 "Tab changed · Activate again to refresh" = "탭 변경됨 · 다시 활성화하여 새로 고침";
+"Talk while holding the shortcut; release to type the text where the cursor is. Esc cancels. Speech is recognized on this Mac, and the recording is deleted afterwards." = "단축키를 누른 채로 말하고, 놓으면 커서 위치에 텍스트가 입력됩니다. Esc로 취소합니다. 음성은 이 Mac에서 인식되며 녹음은 이후 삭제됩니다.";
 "Target changed · Activate again to refresh" = "대상 변경됨 · 다시 활성화하여 새로 고침";
 "Target disappeared · Activate again to refresh" = "대상이 사라짐 · 다시 활성화하여 새로 고침";
 "Target selected · Return clicks · = starts dragging" = "대상 선택됨 · Return으로 클릭 · =로 드래그 시작";
@@ -196,6 +215,7 @@
 "The target window changed. Activate again to refresh." = "대상 윈도우가 변경되었습니다. 다시 활성화하여 새로 고치십시오.";
 "This app didn’t accept enhanced accessibility." = "이 앱이 향상된 손쉬운 사용을 받아들이지 않았습니다.";
 "This App: %@" = "이 앱: %@";
+"Transcribing…" = "변환 중…";
 "Turn off Use Liquid Glass in Appearance to adjust opacity." = "불투명도를 조절하려면 모양에서 Liquid Glass 사용을 끄십시오.";
 "Turn on enhanced accessibility" = "향상된 손쉬운 사용 켜기";
 "Turn on text recognition for this app" = "이 앱에서 텍스트 인식 켜기";

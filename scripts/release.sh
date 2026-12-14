@@ -24,7 +24,7 @@ xattr -cr "$app"
 /usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString ${version%%-*}" "$app/Contents/Info.plist"
 /usr/libexec/PlistBuddy -c "Set :CFBundleVersion ${GITHUB_RUN_NUMBER:-1}" "$app/Contents/Info.plist"
 if [[ "$channel" == signed ]]; then
-  codesign --force --options runtime --timestamp --sign "$SPRAYCAN_SIGN_IDENTITY" "$app"
+  codesign --force --options runtime --entitlements Resources/SprayCan.entitlements --timestamp --sign "$SPRAYCAN_SIGN_IDENTITY" "$app"
   ditto -c -k --sequesterRsrc --keepParent "$app" "$stage/notary.zip"
   notary_args=()
   if [[ -n "${SPRAYCAN_NOTARY_KEYCHAIN:-}" ]]; then notary_args+=(--keychain "$SPRAYCAN_NOTARY_KEYCHAIN"); fi
@@ -36,10 +36,10 @@ elif [[ "$channel" == selfsigned ]]; then
   # so macOS keeps Accessibility and Screen Recording permission after updates.
   keychain_args=()
   if [[ -n "${SPRAYCAN_SIGN_KEYCHAIN:-}" ]]; then keychain_args+=(--keychain "$SPRAYCAN_SIGN_KEYCHAIN"); fi
-  codesign --force --options runtime "${keychain_args[@]}" --sign "$SPRAYCAN_SIGN_IDENTITY" "$app"
+  codesign --force --options runtime --entitlements Resources/SprayCan.entitlements "${keychain_args[@]}" --sign "$SPRAYCAN_SIGN_IDENTITY" "$app"
   codesign -d -r- "$app" 2>&1 | grep designated
 else
-  codesign --force --sign - "$app"
+  codesign --force --entitlements Resources/SprayCan.entitlements --sign - "$app"
 fi
 codesign --verify --deep --strict "$app"
 archive="SprayCan-${version}-universal.zip"

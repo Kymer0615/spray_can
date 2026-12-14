@@ -10,6 +10,7 @@
 "Accessibility" = "輔助使用";
 "Add App" = "加入 App";
 "After changing macOS permissions, a relaunch may be needed. Another tool using these shortcuts can cause conflicts; quit Scoot or change its bindings." = "變更 macOS 權限後，可能需要重新啟動。其他使用相同快捷鍵的工具可能造成衝突；請結束 Scoot 或變更其按鍵設定。";
+"Allow the microphone in System Settings → Privacy & Security → Microphone." = "請在「系統設定 → 隱私權與安全性 → 麥克風」中允許取用麥克風。";
 "Always" = "永遠";
 "Analyze apps" = "分析 App";
 "Analyze Selected" = "分析所選 App";
@@ -22,6 +23,8 @@
 "Apply these suggestions?" = "要套用這些建議嗎？";
 "Apps" = "App";
 "Asks the app for its full accessibility tree, and keeps one label per row. The app stays in this mode until Spray Can turns it off or quits; window managers may move its windows more slowly." = "向 App 要求完整的輔助使用結構，並且每列只保留一個標籤。在 Spray Can 關閉它或結束之前，App 會一直處於此模式；視窗管理工具移動其視窗時可能變慢。";
+"Automatic" = "自動";
+"Automatic uses your first preferred language that dictation supports. macOS downloads each language’s speech model the first time you use it." = "「自動」會使用你的偏好語言中第一個支援語音輸入的語言。每種語言的語音模型會在首次使用時由 macOS 下載。";
 "Below the element" = "元素下方";
 "Bold" = "濃烈";
 "Bottom edge" = "底邊緣";
@@ -39,6 +42,13 @@
 "Color-blind safe" = "色盲友善";
 "Color-code labels" = "為標籤加上顏色";
 "Colors" = "顏色";
+"Couldn’t start the microphone." = "無法啟動麥克風。";
+"Dictation" = "語音輸入";
+"Dictation (hold)" = "語音輸入（按住）";
+"Dictation cancelled" = "已取消語音輸入";
+"Dictation failed. Check the language in Settings → General." = "語音輸入失敗。請在「設定 → 一般」中檢查語言。";
+"Dictation needs macOS 26 or later." = "語音輸入需要 macOS 26 或以上版本。";
+"Dictation uses the same shortcut as a mode; dictation takes it." = "語音輸入與某個模式使用了相同的快速鍵；該快速鍵歸語音輸入使用。";
 "Don’t move" = "不移動";
 "Edit shortcuts…" = "編輯快速鍵⋯";
 "Elements" = "元素";
@@ -65,6 +75,7 @@
 "Help & Shortcuts" = "說明與快捷鍵";
 "Hide text labels on known elements" = "隱藏已知元素上的文字標籤";
 "HJKL scroll · Tab changes area · Esc exits" = "HJKL 捲動 · Tab 切換區域 · Esc 結束";
+"Hold %@ to dictate" = "按住 %@ 語音輸入";
 "Hold Return to right-click" = "按住 Return 進行右鍵點按";
 "Holding · Type a label to drag · Space or Return drops" = "正在按住 · 輸入標籤以拖移 · 空白鍵或 Return 放開";
 "Horizontal offset · %lld pt" = "水平偏移 · %lld pt";
@@ -96,7 +107,10 @@
 "Left edge" = "左邊緣";
 "Left of the element" = "元素左側";
 "Let macOS shortcuts work during navigation" = "導覽時允許使用 macOS 快速鍵";
+"Listening… release to type · Esc cancels" = "正在聆聽… 放開即輸入 · Esc 取消";
 "Match & selection" = "符合與選取";
+"Microphone" = "麥克風";
+"Microphone ready. Hold the shortcut again to dictate." = "麥克風已就緒。再次按住快速鍵即可語音輸入。";
 "MIT License · © 2026 Spray Can contributors" = "MIT License · © 2026 Spray Can 貢獻者";
 "More languages" = "更多語言";
 "Move down" = "下移";
@@ -110,6 +124,7 @@
 "No app settings yet. Add an app, or use This App in the menu bar while you work in it." = "尚無 App 設定。加入一個 App，或在使用某個 App 時透過選單列中的「目前的 App」設定。";
 "No matching label · Esc clears your input" = "沒有符合的標籤 · Esc 清除輸入";
 "No scroll areas · ⇧⌘L for pointer scrolling" = "沒有捲動區域 · ⇧⌘L 使用指標捲動";
+"No speech recognized" = "未辨識到語音";
 "No targets found · ⇧⌘K opens the grid" = "找不到目標 · ⇧⌘K 開啟網格";
 "Normal (up to 0.85 s)" = "標準（最多 0.85 秒）";
 "Not kept: it didn’t help enough (labels %lld → %lld). The app keeps running this way until you quit it." = "未保留：幫助不夠大（標籤 %lld → %lld）。App 會維持這種方式執行，直到你結束它。";
@@ -124,6 +139,7 @@
 "Open System Settings → Privacy & Security to enable access." = "開啟「系統設定」→「隱私權與安全性」以啟用權限。";
 "Open the app with full accessibility" = "以完整輔助使用打開 App";
 "Optional. Find text from an on-demand screenshot." = "選用。從即時截圖中尋找文字。";
+"Optional. Only while you hold the dictation shortcut." = "可選。僅在按住語音輸入快速鍵時使用。";
 "Pastel" = "柔和";
 "Permissions" = "權限";
 "Plain label colors (grid mode)" = "一般標籤顏色（網格模式）";
@@ -174,6 +190,8 @@
 "Shortcuts" = "快捷鍵";
 "Skip recognized text that an element label already marks, such as a button’s title." = "略過元素標籤已標示的辨識文字，例如按鈕標題。";
 "Source, releases & documentation ↗" = "原始碼、版本與文件 ↗";
+"Space" = "空白鍵";
+"Speech language" = "語音語言";
 "Spray Can" = "Spray Can";
 "Spray Can %@" = "Spray Can %@";
 "Spray Can · %@" = "Spray Can · %@";
@@ -182,6 +200,7 @@
 "Switch to another app, then activate navigation." = "請切換到其他 App，再啟動導覽。";
 "System default" = "系統預設";
 "Tab changed · Activate again to refresh" = "分頁已變更 · 再次啟動以重新整理";
+"Talk while holding the shortcut; release to type the text where the cursor is. Esc cancels. Speech is recognized on this Mac, and the recording is deleted afterwards." = "按住快速鍵說話，放開後文字會輸入到游標處。Esc 取消。語音在這台 Mac 上辨識，錄音隨後刪除。";
 "Target changed · Activate again to refresh" = "目標已變更 · 再次啟動以重新整理";
 "Target disappeared · Activate again to refresh" = "目標已消失 · 再次啟動以重新整理";
 "Target selected · Return clicks · = starts dragging" = "已選取目標 · Return 點按 · = 開始拖移";
@@ -196,6 +215,7 @@
 "The target window changed. Activate again to refresh." = "目標視窗已變更。再次啟動以重新整理。";
 "This app didn’t accept enhanced accessibility." = "此 App 不接受增強輔助使用。";
 "This App: %@" = "目前的 App：%@";
+"Transcribing…" = "正在辨識…";
 "Turn off Use Liquid Glass in Appearance to adjust opacity." = "在「外觀」中關閉「使用 Liquid Glass」即可調整不透明度。";
 "Turn on enhanced accessibility" = "開啟增強輔助使用";
 "Turn on text recognition for this app" = "為此 App 開啟文字辨識";

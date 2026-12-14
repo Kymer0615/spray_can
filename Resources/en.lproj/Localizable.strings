@@ -10,6 +10,7 @@
 "Accessibility" = "Accessibility";
 "Add App" = "Add App";
 "After changing macOS permissions, a relaunch may be needed. Another tool using these shortcuts can cause conflicts; quit Scoot or change its bindings." = "After changing macOS permissions, a relaunch may be needed. Another tool using these shortcuts can cause conflicts; quit Scoot or change its bindings.";
+"Allow the microphone in System Settings → Privacy & Security → Microphone." = "Allow the microphone in System Settings → Privacy & Security → Microphone.";
 "Always" = "Always";
 "Analyze apps" = "Analyze apps";
 "Analyze Selected" = "Analyze Selected";
@@ -22,6 +23,8 @@
 "Apply these suggestions?" = "Apply these suggestions?";
 "Apps" = "Apps";
 "Asks the app for its full accessibility tree, and keeps one label per row. The app stays in this mode until Spray Can turns it off or quits; window managers may move its windows more slowly." = "Asks the app for its full accessibility tree, and keeps one label per row. The app stays in this mode until Spray Can turns it off or quits; window managers may move its windows more slowly.";
+"Automatic" = "Automatic";
+"Automatic uses your first preferred language that dictation supports. macOS downloads each language’s speech model the first time you use it." = "Automatic uses your first preferred language that dictation supports. macOS downloads each language’s speech model the first time you use it.";
 "Below the element" = "Below the element";
 "Bold" = "Bold";
 "Bottom edge" = "Bottom edge";
@@ -39,6 +42,13 @@
 "Color-blind safe" = "Color-blind safe";
 "Color-code labels" = "Color-code labels";
 "Colors" = "Colors";
+"Couldn’t start the microphone." = "Couldn’t start the microphone.";
+"Dictation" = "Dictation";
+"Dictation (hold)" = "Dictation (hold)";
+"Dictation cancelled" = "Dictation cancelled";
+"Dictation failed. Check the language in Settings → General." = "Dictation failed. Check the language in Settings → General.";
+"Dictation needs macOS 26 or later." = "Dictation needs macOS 26 or later.";
+"Dictation uses the same shortcut as a mode; dictation takes it." = "Dictation uses the same shortcut as a mode; dictation takes it.";
 "Don’t move" = "Don’t move";
 "Edit shortcuts…" = "Edit shortcuts…";
 "Elements" = "Elements";
@@ -65,6 +75,7 @@
 "Help & Shortcuts" = "Help & Shortcuts";
 "Hide text labels on known elements" = "Hide text labels on known elements";
 "HJKL scroll · Tab changes area · Esc exits" = "HJKL scroll · Tab changes area · Esc exits";
+"Hold %@ to dictate" = "Hold %@ to dictate";
 "Hold Return to right-click" = "Hold Return to right-click";
 "Holding · Type a label to drag · Space or Return drops" = "Holding · Type a label to drag · Space or Return drops";
 "Horizontal offset · %lld pt" = "Horizontal offset · %lld pt";
@@ -96,7 +107,10 @@
 "Left edge" = "Left edge";
 "Left of the element" = "Left of the element";
 "Let macOS shortcuts work during navigation" = "Let macOS shortcuts work during navigation";
+"Listening… release to type · Esc cancels" = "Listening… release to type · Esc cancels";
 "Match & selection" = "Match & selection";
+"Microphone" = "Microphone";
+"Microphone ready. Hold the shortcut again to dictate." = "Microphone ready. Hold the shortcut again to dictate.";
 "MIT License · © 2026 Spray Can contributors" = "MIT License · © 2026 Spray Can contributors";
 "More languages" = "More languages";
 "Move down" = "Move down";
@@ -110,6 +124,7 @@
 "No app settings yet. Add an app, or use This App in the menu bar while you work in it." = "No app settings yet. Add an app, or use This App in the menu bar while you work in it.";
 "No matching label · Esc clears your input" = "No matching label · Esc clears your input";
 "No scroll areas · ⇧⌘L for pointer scrolling" = "No scroll areas · ⇧⌘L for pointer scrolling";
+"No speech recognized" = "No speech recognized";
 "No targets found · ⇧⌘K opens the grid" = "No targets found · ⇧⌘K opens the grid";
 "Normal (up to 0.85 s)" = "Normal (up to 0.85 s)";
 "Not kept: it didn’t help enough (labels %lld → %lld). The app keeps running this way until you quit it." = "Not kept: it didn’t help enough (labels %lld → %lld). The app keeps running this way until you quit it.";
@@ -124,6 +139,7 @@
 "Open System Settings → Privacy & Security to enable access." = "Open System Settings → Privacy & Security to enable access.";
 "Open the app with full accessibility" = "Open the app with full accessibility";
 "Optional. Find text from an on-demand screenshot." = "Optional. Find text from an on-demand screenshot.";
+"Optional. Only while you hold the dictation shortcut." = "Optional. Only while you hold the dictation shortcut.";
 "Pastel" = "Pastel";
 "Permissions" = "Permissions";
 "Plain label colors (grid mode)" = "Plain label colors (grid mode)";
@@ -174,6 +190,8 @@
 "Shortcuts" = "Shortcuts";
 "Skip recognized text that an element label already marks, such as a button’s title." = "Skip recognized text that an element label already marks, such as a button’s title.";
 "Source, releases & documentation ↗" = "Source, releases & documentation ↗";
+"Space" = "Space";
+"Speech language" = "Speech language";
 "Spray Can" = "Spray Can";
 "Spray Can %@" = "Spray Can %@";
 "Spray Can · %@" = "Spray Can · %@";
@@ -182,6 +200,7 @@
 "Switch to another app, then activate navigation." = "Switch to another app, then activate navigation.";
 "System default" = "System default";
 "Tab changed · Activate again to refresh" = "Tab changed · Activate again to refresh";
+"Talk while holding the shortcut; release to type the text where the cursor is. Esc cancels. Speech is recognized on this Mac, and the recording is deleted afterwards." = "Talk while holding the shortcut; release to type the text where the cursor is. Esc cancels. Speech is recognized on this Mac, and the recording is deleted afterwards.";
 "Target changed · Activate again to refresh" = "Target changed · Activate again to refresh";
 "Target disappeared · Activate again to refresh" = "Target disappeared · Activate again to refresh";
 "Target selected · Return clicks · = starts dragging" = "Target selected · Return clicks · = starts dragging";
@@ -196,6 +215,7 @@
 "The target window changed. Activate again to refresh." = "The target window changed. Activate again to refresh.";
 "This app didn’t accept enhanced accessibility." = "This app didn’t accept enhanced accessibility.";
 "This App: %@" = "This App: %@";
+"Transcribing…" = "Transcribing…";
 "Turn off Use Liquid Glass in Appearance to adjust opacity." = "Turn off Use Liquid Glass in Appearance to adjust opacity.";
 "Turn on enhanced accessibility" = "Turn on enhanced accessibility";
 "Turn on text recognition for this app" = "Turn on text recognition for this app";

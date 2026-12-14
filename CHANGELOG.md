@@ -1,10 +1,22 @@
 # Changelog
 
-## Unreleased
+## Spray Can 0.1.25
 
 - **Ubuntu support (GNOME on Wayland).** `linux/` adds a GNOME Shell extension (GNOME 46–50) and a Python D-Bus helper with all four modes. It reads controls through AT-SPI and runs optional OCR with PP-OCRv5 (RapidOCR): the server model on an NVIDIA GPU, the mobile model on the CPU otherwise. Install with `linux/install.sh` (no sudo); see [linux/README.md](linux/README.md).
+- **Dictation.** Hold ⌥Space, speak, release: the words are typed where the cursor is, and the clipboard is put back afterwards. Esc cancels. Speech never leaves the computer.
+  - **macOS 26 and later:** Apple's on-device speech models (`SpeechAnalyzer` with `DictationTranscriber`), in one language chosen in **Settings → General → Dictation** (Automatic follows your preferred languages); macOS downloads a language's model the first time. Asks for the microphone on first use; the shortcut can be changed in **Settings → Shortcuts**. The app is now signed with the audio-input entitlement, which the hardened runtime requires for the microphone.
+  - **Ubuntu:** local Whisper (faster-whisper): large-v3-turbo on an NVIDIA GPU, small on the CPU; language detected per clip, Chinese in simplified characters; Ctrl+Shift+V in terminals, Ctrl+V elsewhere.
 
-Validation: 37 helper tests and 32 end-to-end checks in an isolated headless GNOME Shell; installed and tried on Ubuntu with GNOME 50 (RTX 5090; GPU OCR about 0.2–0.3 s per window).
+Validation (macOS): 75 core tests (7 new for the push-to-talk key handling) and the localization check passed; universal Release build verified with the audio-input entitlement. Apple's recognizer transcribed synthesized Chinese and English clips on macOS 27 in 0.3–0.9 s (the Chinese model downloaded in about 27 s the first time). Holding the key, the microphone prompt, and pasting into apps still need a check on a real desktop.
+
+Validation (Ubuntu): 38 helper tests and the end-to-end checks in an isolated headless GNOME Shell (4 of them for dictation) passed; installed and tried on Ubuntu with GNOME 50 (RTX 5090; GPU OCR about 0.2–0.3 s per window).
+
+This release is signed with the project's own certificate and not notarized by Apple. If macOS blocks first launch, use System Settings → Privacy & Security → Open Anyway for the app you choose to trust. Accessibility and Screen Recording permissions are kept; macOS asks for the microphone the first time you hold ⌥Space.
+
+```sh
+brew update
+brew upgrade --cask kymer0615/tap/spray-can
+```
 
 ## Spray Can 0.1.24
 

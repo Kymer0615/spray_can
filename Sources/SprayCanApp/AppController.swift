@@ -14,6 +14,7 @@ final class AppController: ObservableObject {
     let accessibilityChanges = AccessibilityChanges()
     let boost = AccessibilityBoost()
     let relauncher = AccessibilityRelauncher()
+    let dictation = Dictation()
     lazy var analyzer = AppAnalyzer(boost: boost, relauncher: relauncher)
     private lazy var prescan: TextPrescanner = TextPrescanner(
         frontWindow: { [weak self] (pid: pid_t) -> CGRect? in self?.frontWindow(of: pid) },
@@ -26,6 +27,8 @@ final class AppController: ObservableObject {
     @Published var status: String = String(localized: "Ready when you are")
     @Published var active = false
     @Published var shortcutIssues: [String] = []
+    /// The dictation shortcut is also a mode's shortcut; dictation takes it.
+    @Published var dictationConflict = false
     /// A Settings tab to show next, e.g. Apps when chosen from the menu bar.
     @Published var requestedTab: String?
     var openSettings: (() -> Void)?
@@ -75,6 +78,21 @@ final class AppController: ObservableObject {
         keyboard.onActivate = { [weak self] mode in self?.activate(mode) }
         keyboard.onKey = { [weak self] key in self?.handle(key) }
         keyboard.onReturnUp = { [weak self] time in self?.returnReleased(at: time) }
+        keyboard.onDictation = { [weak self] action in
+            guard let self else { return }
+            switch action {
+            case .start: if self.active { self.keyboard.endDictation() } else { self.dictation.start() }
+            case .finish: self.dictation.finish(cancel: false)
+            case .cancel: self.dictation.finish(cancel: true)
+            case .pass, .swallow: break
+            }
+        }
+        dictation.onEnded = { [weak self] in self?.keyboard.endDictation() }
+        settings.$dictationEnabled.combineLatest(settings.$dictationShortcut, settings.$shortcuts).sink { [weak self] enabled, shortcut, modes in
+            guard let self else { return }
+            self.keyboard.setDictationShortcut(enabled && Dictation.available ? shortcut : nil)
+            self.dictationConflict = enabled && modes.values.contains(shortcut)
+        }.store(in: &subscriptions)
         keyboard.onScrollExit = { [weak self] in
             guard let self, self.active, self.session.mode == .scroll else { return }
             self.cancel(); self.status = String(localized: "Ready when you are")

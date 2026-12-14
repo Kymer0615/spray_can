@@ -10,6 +10,9 @@ The default profile follows Scoot's source behavior. Global bindings can be reco
 | Grid | ⇧⌘K |
 | Freestyle | ⇧⌘L |
 | Scroll area | ⌃J |
+| Dictation (hold) | ⌥Space |
+
+Hold ⌥Space and speak; release it (or ⌥) to type the text where the cursor is. Esc cancels while holding. Keys pressed while dictating don't reach the app. Dictation needs macOS 26 or later; turn it off or pick its language in **Settings → General → Dictation**, change the key in **Settings → Shortcuts**. It doesn't start during a navigation session.
 
 ## Movement and scrolling
 

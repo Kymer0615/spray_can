@@ -2,6 +2,8 @@ import AppKit
 import SwiftUI
 import Combine
 import ServiceManagement
+import AVFoundation
+import Speech
 import SprayCanCore
 
 struct SettingsView: View {
@@ -12,6 +14,7 @@ struct SettingsView: View {
     @State private var loginEnabled = SMAppService.mainApp.status == .enabled
     @State private var loginError = ""
     @State private var tab = "General"
+    @State private var dictationLocales: [String] = []
     private let height: CGFloat
     init(controller: AppController, initialTab: String = "General", height: CGFloat = 540) {
         self.controller = controller; self.height = height
@@ -87,6 +90,21 @@ struct SettingsView: View {
                 }
                 Text("Scroll events go to the pointer. Don’t move scrolls what’s under it; other choices move it into the area until scroll mode ends.").font(.caption).foregroundStyle(.secondary)
             }
+            section("Dictation") {
+                Toggle("Hold \(shortcutTitle(settings.dictationShortcut)) to dictate", isOn: $settings.dictationEnabled)
+                if Dictation.available {
+                    Text("Talk while holding the shortcut; release to type the text where the cursor is. Esc cancels. Speech is recognized on this Mac, and the recording is deleted afterwards.").font(.caption).foregroundStyle(.secondary)
+                    if settings.dictationEnabled {
+                        Picker("Speech language", selection: $settings.dictationLanguage) {
+                            Text("Automatic").tag("")
+                            ForEach(dictationLocales, id: \.self) { Text(verbatim: Locale.current.localizedString(forIdentifier: $0) ?? $0).tag($0) }
+                        }.task { await loadDictationLocales() }
+                        Text("Automatic uses your first preferred language that dictation supports. macOS downloads each language’s speech model the first time you use it.").font(.caption).foregroundStyle(.secondary)
+                    }
+                } else {
+                    Text("Dictation needs macOS 26 or later.").font(.caption).foregroundStyle(.secondary)
+                }
+            }
             section("App") {
                 Picker("Language", selection: $settings.appLanguage) {
                     Text("System default").tag(String?.none)
@@ -128,10 +146,15 @@ struct SettingsView: View {
                     ShortcutRecorder(shortcut: Binding(get: { settings.shortcuts[mode] ?? Shortcut.defaults[mode]! }, set: { settings.shortcuts[mode] = $0 })).frame(width: 135, height: 30)
                 }
             }
+            HStack {
+                Text("Dictation (hold)"); Spacer()
+                ShortcutRecorder(shortcut: $settings.dictationShortcut).frame(width: 135, height: 30)
+            }
+            if controller.dictationConflict { Text("Dictation uses the same shortcut as a mode; dictation takes it.").foregroundStyle(.red).font(.caption) }
             Toggle("Use vi cursor bindings", isOn: $settings.vi)
             Text("Vi mode reserves HJKL for movement and removes them from labels. Label letters always use physical US key positions, including when an IME is active.").font(.caption).foregroundStyle(.secondary)
             ForEach(controller.shortcutIssues, id: \.self) { Text($0).foregroundStyle(.red).font(.caption) }
-            Button("Restore default shortcuts") { settings.shortcuts = Shortcut.defaults }
+            Button("Restore default shortcuts") { settings.shortcuts = Shortcut.defaults; settings.dictationShortcut = .dictationDefault }
             Text("Return: left click · [: middle click · ]: right click\n\\: double-click · =: hold left button · Return: drop\n⇧ arrows: scroll · ⌘H: hide · ⌘,: settings").font(.system(.caption, design: .monospaced)).lineSpacing(7)
         case "Appearance":
             Text("Quiet visuals. Clear destinations.").foregroundStyle(.secondary)
@@ -192,6 +215,7 @@ struct SettingsView: View {
             LabeledContent("Keyboard capture", value: controller.keyboardReady ? String(localized: "Ready") : String(localized: "Not running"))
             Text("Keyboard capture uses Accessibility access. Screen Recording is separate and only needed for OCR.").font(.caption).foregroundStyle(.secondary)
             permission("Screen Recording", id: "screen", detail: "Optional. Find text from an on-demand screenshot.", granted: controller.screenGranted, action: controller.requestScreen)
+            permission("Microphone", id: "microphone", detail: "Optional. Only while you hold the dictation shortcut.", granted: AVCaptureDevice.authorizationStatus(for: .audio) == .authorized, action: requestMicrophone)
             Button("Retry keyboard capture") { controller.start() }.buttonStyle(.borderedProminent).tint(.teal)
             Text(controller.status).font(.caption).foregroundStyle(.secondary)
             Text("After changing macOS permissions, a relaunch may be needed. Another tool using these shortcuts can cause conflicts; quit Scoot or change its bindings.").font(.caption).foregroundStyle(.secondary)
@@ -358,6 +382,17 @@ struct SettingsView: View {
             Text("Text in every selected language is found in the same scan. Each additional writing system adds a recognition pass, so scans take slightly longer.").font(.caption).foregroundStyle(.secondary)
         }
     }
+    private func requestMicrophone() {
+        if AVCaptureDevice.authorizationStatus(for: .audio) == .notDetermined { AVCaptureDevice.requestAccess(for: .audio) { _ in } }
+        else if let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Microphone") { NSWorkspace.shared.open(url) }
+    }
+    private func loadDictationLocales() async {
+        guard dictationLocales.isEmpty else { return }
+        if #available(macOS 26, *) {
+            let identifiers = await DictationTranscriber.supportedLocales.map(\.identifier)
+            dictationLocales = identifiers.sorted { (Locale.current.localizedString(forIdentifier: $0) ?? $0).localizedCompare(Locale.current.localizedString(forIdentifier: $1) ?? $1) == .orderedAscending }
+        }
+    }
     private func permission(_ title: LocalizedStringKey, id: String, detail: LocalizedStringKey, granted: Bool, action: @escaping () -> Void) -> some View {
         HStack(alignment: .top, spacing: 12) {
             Image(systemName: granted ? "checkmark.circle.fill" : "circle.dashed").foregroundStyle(granted ? .teal : .secondary).font(.title2)
@@ -385,7 +420,7 @@ final class RecorderButton: NSButton {
         guard recording else { super.keyDown(with: event); return }
         if event.keyCode == 53 { recording = false; title = shortcutTitle(shortcut); return }
         let modifiers = KeyModifiers(event.cgEvent?.flags ?? [])
-        guard !modifiers.intersection([.command, .control, .option]).isEmpty, physicalKeys[event.keyCode] != nil else { NSSound.beep(); return }
+        guard !modifiers.intersection([.command, .control, .option]).isEmpty, physicalKeys[event.keyCode] != nil || event.keyCode == 49 else { NSSound.beep(); return }
         shortcut = Shortcut(event.keyCode, modifiers); recording = false; title = shortcutTitle(shortcut); onChange?(shortcut)
     }
     override func performKeyEquivalent(with event: NSEvent) -> Bool {

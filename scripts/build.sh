@@ -14,5 +14,5 @@ xcodebuild -project "$stage/SprayCan.xcodeproj" -scheme SprayCan -configuration 
   ARCHS='arm64 x86_64' ONLY_ACTIVE_ARCH=NO CODE_SIGNING_ALLOWED=NO build "$@"
 app="$build_root/build/Build/Products/Release/Spray Can.app"
 xattr -cr "$app"
-codesign --force --options runtime --sign - "$app"
+codesign --force --options runtime --entitlements Resources/SprayCan.entitlements --sign - "$app"
 codesign --verify --deep --strict "$app"

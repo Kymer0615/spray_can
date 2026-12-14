@@ -52,6 +52,12 @@ final class KeyboardCapture {
     func armDoubleClick(interval: TimeInterval) {
         lock.lock(); doubleClickArmedAt = ProcessInfo.processInfo.systemUptime; doubleClickInterval = interval; lock.unlock()
     }
+    /// Push-to-talk dictation: start, finish, or cancel on the main thread.
+    var onDictation: ((DictationHold.Action) -> Void)?
+    private var dictation = DictationHold()
+    func setDictationShortcut(_ shortcut: Shortcut?) { lock.lock(); dictation.shortcut = shortcut; lock.unlock() }
+    /// A dictation that ended on its own (time limit, error) stops listening for the release.
+    func endDictation() { lock.lock(); dictation.reset(); lock.unlock() }
     private var started = false
     private var watchdog: Timer?
     private(set) var conflicts: [String] = []
@@ -119,6 +125,13 @@ final class KeyboardCapture {
         lock.lock()
         defer { lock.unlock() }
         activationModifiers.observe(modifiers)
+        // Dictation keys never reach the app; a navigation session keeps its own keys.
+        if type != .keyDown || !active || dictation.holding {
+            let repeated = event.getIntegerValueField(.keyboardEventAutorepeat) != 0
+            let action = dictation.handle(type == .flagsChanged ? .flags(modifiers) : type == .keyUp ? .up(code: code) : .down(code: code, modifiers: modifiers, repeated: repeated))
+            if action != .pass && action != .swallow { DispatchQueue.main.async { self.onDictation?(action) } }
+            if action != .pass && type != .flagsChanged { return nil }
+        }
         if type == .flagsChanged {
             if switching && !modifiers.contains(.command) {
                 switching = false
