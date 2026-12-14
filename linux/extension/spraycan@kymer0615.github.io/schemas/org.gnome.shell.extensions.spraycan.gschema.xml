@@ -188,6 +188,10 @@
       <default>true</default>
       <summary>Let Ctrl and Super shortcuts Spray Can does not use reach the desktop and apps</summary>
     </key>
+    <key name="show-indicator" type="b">
+      <default>true</default>
+      <summary>Show the Spray Can icon in the top bar</summary>
+    </key>
     <key name="debug-log" type="b">
       <default>false</default>
       <summary>Log key events and session changes to the journal (troubleshooting)</summary>

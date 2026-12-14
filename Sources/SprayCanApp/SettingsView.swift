@@ -9,6 +9,7 @@ import SprayCanCore
 struct SettingsView: View {
     @ObservedObject var controller: AppController
     @ObservedObject private var settings = Settings.shared
+    @ObservedObject private var whisper = WhisperSetup.shared
     @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
     @State private var permissionRevision = 0
     @State private var loginEnabled = SMAppService.mainApp.status == .enabled
@@ -92,17 +93,15 @@ struct SettingsView: View {
             }
             section("Dictation") {
                 Toggle("Hold \(shortcutTitle(settings.dictationShortcut)) to dictate", isOn: $settings.dictationEnabled)
-                if Dictation.available {
-                    Text("Talk while holding the shortcut; release to type the text where the cursor is. Esc cancels. Speech is recognized on this Mac, and the recording is deleted afterwards.").font(.caption).foregroundStyle(.secondary)
-                    if settings.dictationEnabled {
-                        Picker("Speech language", selection: $settings.dictationLanguage) {
-                            Text("Automatic").tag("")
-                            ForEach(dictationLocales, id: \.self) { Text(verbatim: Locale.current.localizedString(forIdentifier: $0) ?? $0).tag($0) }
-                        }.task { await loadDictationLocales() }
-                        Text("Automatic uses your first preferred language that dictation supports. macOS downloads each language’s speech model the first time you use it.").font(.caption).foregroundStyle(.secondary)
+                Text("Talk while holding the shortcut; release to type the text where the cursor is. Esc cancels. Speech is recognized on this Mac, and the recording is deleted afterwards.").font(.caption).foregroundStyle(.secondary)
+                if settings.dictationEnabled {
+                    if Dictation.whisperSupported {
+                        Picker("Speech recognition", selection: $settings.dictationEngine) {
+                            Text(verbatim: "Apple").tag("apple")
+                            Text(verbatim: "Whisper").tag("whisper")
+                        }.pickerStyle(.segmented)
                     }
-                } else {
-                    Text("Dictation needs macOS 26 or later.").font(.caption).foregroundStyle(.secondary)
+                    if settings.dictationEngine == "whisper" && Dictation.whisperSupported { whisperSettings } else { appleDictationSettings }
                 }
             }
             section("App") {
@@ -385,6 +384,52 @@ struct SettingsView: View {
     private func requestMicrophone() {
         if AVCaptureDevice.authorizationStatus(for: .audio) == .notDetermined { AVCaptureDevice.requestAccess(for: .audio) { _ in } }
         else if let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Microphone") { NSWorkspace.shared.open(url) }
+    }
+    @ViewBuilder private var appleDictationSettings: some View {
+        if Dictation.appleAvailable {
+            Picker("Speech language", selection: $settings.dictationLanguage) {
+                Text("Automatic").tag("")
+                ForEach(dictationLocales, id: \.self) { Text(verbatim: Locale.current.localizedString(forIdentifier: $0) ?? $0).tag($0) }
+            }.task { await loadDictationLocales() }
+            Text("Automatic uses your first preferred language that dictation supports. macOS downloads each language’s speech model the first time you use it.").font(.caption).foregroundStyle(.secondary)
+        } else {
+            Text("Apple’s dictation needs macOS 26 or later.").font(.caption).foregroundStyle(.secondary)
+        }
+    }
+    @ViewBuilder private var whisperSettings: some View {
+        HStack {
+            switch whisper.phase {
+            case .missing:
+                Text("Whisper model not downloaded"); Spacer()
+                Button("Download (630 MB)") { whisper.download() }
+            case .downloading(let fraction):
+                ProgressView(value: fraction) { Text("Downloading the Whisper model…") }
+                Button("Cancel") { whisper.cancel() }
+            case .preparing:
+                ProgressView().controlSize(.small)
+                VStack(alignment: .leading) {
+                    Text("Preparing the model for this Mac…")
+                    Text("The first time takes several minutes. You can close Settings meanwhile.").font(.caption).foregroundStyle(.secondary)
+                }
+                Spacer()
+            case .ready:
+                Image(systemName: "checkmark.circle.fill").foregroundStyle(.teal)
+                Text("Whisper model ready"); Spacer()
+                Button("Remove Model") { whisper.remove() }
+            case .failed(let message):
+                VStack(alignment: .leading) {
+                    Text("Download failed")
+                    Text(verbatim: message).font(.caption).foregroundStyle(.red)
+                }
+                Spacer()
+                Button("Try Again") { whisper.download() }
+            }
+        }
+        Picker("Speech language", selection: $settings.whisperLanguage) {
+            Text("Detect automatically").tag("")
+            ForEach(DictationText.whisperLanguages, id: \.self) { Text(verbatim: Locale.current.localizedString(forLanguageCode: $0) ?? $0).tag($0) }
+        }
+        Text("Whisper is more accurate than Apple’s dictation, especially in Chinese and English, and detects the language of each recording, but takes about half a second longer. The model is downloaded once from Hugging Face and then runs on this Mac.").font(.caption).foregroundStyle(.secondary)
     }
     private func loadDictationLocales() async {
         guard dictationLocales.isEmpty else { return }

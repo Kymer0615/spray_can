@@ -2,10 +2,11 @@ import AppKit
 import AVFoundation
 import Speech
 import SprayCanCore
+import SprayCanWhisper
 import os
 
 /// Push-to-talk dictation: records while the shortcut is held, transcribes on this Mac with Apple's
-/// speech models (macOS 26 and later), and pastes the text where the cursor is.
+/// speech models (macOS 26 and later) or, when chosen and downloaded, Whisper, and pastes the text where the cursor is.
 /// Audio goes to a temporary file that is deleted after transcription; transcripts are never logged.
 final class Dictation {
     enum State { case idle, recording, transcribing }
@@ -13,7 +14,16 @@ final class Dictation {
     /// The recording ended without the shortcut's release (time limit, error): stop listening for it.
     var onEnded: (() -> Void)?
     static let maximum: TimeInterval = 120, minimum: TimeInterval = 0.3
-    static var available: Bool { if #available(macOS 26, *) { return true }; return false }
+    static var appleAvailable: Bool { if #available(macOS 26, *) { return true }; return false }
+    /// Whisper is offered on Apple silicon only: on Intel Macs the model is too slow for dictation.
+    static var whisperSupported: Bool {
+        #if arch(arm64)
+        return true
+        #else
+        return false
+        #endif
+    }
+    static func available(engine: String) -> Bool { engine == "whisper" ? whisperSupported : appleAvailable }
     private let settings = Settings.shared
     private let engine = AVAudioEngine()
     private var url: URL?
@@ -26,7 +36,15 @@ final class Dictation {
 
     func start() {
         guard state == .idle else { return }
-        guard Self.available else { fail(String(localized: "Dictation needs macOS 26 or later.")); return }
+        let whisper = settings.dictationEngine == "whisper"
+        guard Self.available(engine: settings.dictationEngine) else { fail(String(localized: "Dictation needs macOS 26 or later.")); return }
+        guard !whisper || WhisperEngine.shared.isInstalled else {
+            switch WhisperSetup.shared.phase {
+            case .downloading, .preparing: fail(String(localized: "The Whisper model is still being prepared."))
+            default: fail(String(localized: "Download the Whisper model in Settings → General first."))
+            }
+            return
+        }
         switch AVCaptureDevice.authorizationStatus(for: .audio) {
         case .authorized: break
         case .notDetermined:
@@ -46,7 +64,9 @@ final class Dictation {
         hud.show(String(localized: "Listening… release to type · Esc cancels"), recording: true)
         let work = DispatchWorkItem { [weak self] in self?.onEnded?(); self?.finish(cancel: false) }
         limit = work; DispatchQueue.main.asyncAfter(deadline: .now() + Self.maximum, execute: work)
-        if #available(macOS 26, *) {
+        if whisper {
+            install = Task { try await WhisperEngine.shared.prepare() }
+        } else if #available(macOS 26, *) {
             let language = settings.dictationLanguage
             install = Task { try await Self.installModel(Self.locale(language)) }
         }
@@ -64,14 +84,18 @@ final class Dictation {
             if cancel { hud.flash(String(localized: "Dictation cancelled")) } else { hud.hide() }
             return
         }
-        guard #available(macOS 26, *) else { state = .idle; hud.hide(); return }
         state = .transcribing
         hud.show(String(localized: "Transcribing…"), recording: false)
         let language = settings.dictationLanguage, install = install, clock = ProcessInfo.processInfo.systemUptime
+        let whisper = settings.dictationEngine == "whisper", whisperLanguage = settings.whisperLanguage
         Task {
             let outcome: Result<String, Error>
-            do { try await install?.value; outcome = .success(DictationText.cleaned(try await Self.transcribe(url, locale: Self.locale(language)))) }
-            catch { outcome = .failure(error) }
+            do {
+                try await install?.value
+                if whisper { outcome = .success(try await Self.transcribe(url, whisperLanguage: whisperLanguage)) }
+                else if #available(macOS 26, *) { outcome = .success(DictationText.cleaned(try await Self.transcribe(url, locale: Self.locale(language)))) }
+                else { outcome = .success("") }
+            } catch { outcome = .failure(error) }
             try? FileManager.default.removeItem(at: url)
             let text = (try? outcome.get()) ?? ""
             let failure: Error? = if case .failure(let error) = outcome { error } else { nil }
@@ -80,7 +104,8 @@ final class Dictation {
                 let ms = Int((ProcessInfo.processInfo.systemUptime - clock) * 1000)
                 if let failure {
                     self.log.error("transcription failed after \(ms) ms: \(failure.localizedDescription, privacy: .public)")
-                    self.fail(String(localized: "Dictation failed. Check the language in Settings → General."))
+                    self.fail(whisper ? String(localized: "Whisper dictation failed. Try downloading the model again in Settings → General.")
+                                      : String(localized: "Dictation failed. Check the language in Settings → General."))
                 } else if text.isEmpty {
                     self.log.info("nothing recognized in \(seconds, format: .fixed(precision: 1)) s of audio (\(ms) ms)")
                     self.hud.flash(String(localized: "No speech recognized"))
@@ -137,6 +162,12 @@ final class Dictation {
         if let end = try await analyzer.analyzeSequence(from: audio) { try await analyzer.finalizeAndFinish(through: end) }
         else { await analyzer.cancelAndFinishNow() }
         return try await results.value
+    }
+
+    private static func transcribe(_ url: URL, whisperLanguage: String) async throws -> String {
+        let transcript = try await WhisperEngine.shared.transcribe(url, language: whisperLanguage.isEmpty ? nil : whisperLanguage)
+        let traditional = DictationText.prefersTraditional(preferred: Locale.preferredLanguages, language: transcript.language)
+        return DictationText.joined(whisper: transcript.segments, language: transcript.language, traditional: traditional)
     }
 
     /// Paste through the clipboard, which works in every app, then put the previous clipboard back.

@@ -56,3 +56,10 @@
 .spraycan-dictation-label {
   font-size: 12px;
 }
+.spraycan-menu-title {
+  font-weight: bold;
+}
+.spraycan-menu-shortcut {
+  color: rgba(255, 255, 255, 0.55);
+  padding-left: 24px;
+}

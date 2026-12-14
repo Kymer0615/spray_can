@@ -1,5 +1,23 @@
 # Changelog
 
+## Spray Can 0.1.26
+
+- **Whisper for dictation (optional, Apple silicon).** **Settings → General → Dictation → Speech recognition** can switch from Apple to Whisper (large-v3-turbo, quantized, through WhisperKit on the Neural Engine). It is more accurate (on a FLEURS sample, Chinese character errors 9.5% vs 11.4%, English word errors 5.1% vs 8.3%) and detects the language of each recording, but takes about 1 s instead of 0.7 s. It also works on macOS 14 and 15. The 630 MB model is downloaded from Hugging Face only when you click **Download**. Core ML then prepares it once, which takes several minutes the first time. **Remove Model** deletes it. Chinese gets commas at pauses and a final full stop, in the script of your preferred Chinese language. Apple stays the default.
+- WhisperKit is the project's first dependency, pinned to 0.18.0 and kept in its own `SprayCanWhisper` module.
+- **Ubuntu: a top-bar icon.** Like the macOS menu-bar item, it starts a mode (with its shortcut shown), turns OCR on or off and opens the settings, and fills in while a mode is active. Hide it under **Settings → General → Top bar**. Log out and in after updating.
+- **Ubuntu: GPU OCR keeps about 1 GB of VRAM instead of about 10 GB.** RapidOCR's CUDA defaults let a full-screen scan with the server model hold about 10 GB for the helper's life. The memory pool now grows only by what a scan needs and is returned after every scan; scans are about 10% slower (about 0.35 s per window on an RTX 5090). Switching the OCR device in the settings now frees the previous engine, and the **OCR device** setting explains the choice.
+
+Validation (macOS): see docs/VALIDATION.md, "Whisper dictation engine". 77 core tests and the localization check passed; universal Release build verified. Not yet tried in the real app on a desktop.
+
+Validation (Ubuntu): 37 helper tests and the end-to-end checks in an isolated headless GNOME Shell passed; the top-bar menu was checked there (starting Grid from it, the icon state, hiding it). OCR memory and timing measured on six 2500–3600 px screenshots on an RTX 5090.
+
+This release is signed with the project's own certificate and not notarized by Apple. If macOS blocks first launch, use System Settings → Privacy & Security → Open Anyway for the app you choose to trust.
+
+```sh
+brew update
+brew upgrade --cask kymer0615/tap/spray-can
+```
+
 ## Spray Can 0.1.25
 
 - **Ubuntu support (GNOME on Wayland).** `linux/` adds a GNOME Shell extension (GNOME 46–50) and a Python D-Bus helper with all four modes. It reads controls through AT-SPI and runs optional OCR with PP-OCRv5 (RapidOCR): the server model on an NVIDIA GPU, the mobile model on the CPU otherwise. Install with `linux/install.sh` (no sudo); see [linux/README.md](linux/README.md).

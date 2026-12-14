@@ -82,9 +82,14 @@ export default class SprayCanPreferences extends ExtensionPreferences {
         for (const [key, title, subtitle] of SHORTCUTS) shortcuts.add(shortcutRow(settings, key, title, subtitle));
         general.add(shortcuts);
 
+        const panel = new Adw.PreferencesGroup({title: 'Top bar'});
+        panel.add(switchRow(settings, 'show-indicator', 'Show icon in the top bar', 'Its menu starts a mode, turns OCR on or off and opens these settings'));
+        general.add(panel);
+
         const targets = new Adw.PreferencesGroup({title: 'Targets'});
         targets.add(switchRow(settings, 'ocr-enabled', 'Label text with OCR', 'On-device text recognition of the focused window (Elements mode)'));
-        targets.add(comboRow(settings, 'ocr-device', 'OCR device', [['auto', 'Automatic'], ['cpu', 'CPU'], ['gpu', 'GPU']]));
+        targets.add(comboRow(settings, 'ocr-device', 'OCR device', [['auto', 'Automatic'], ['cpu', 'CPU'], ['gpu', 'GPU']],
+            'Automatic uses an NVIDIA GPU when there is one (about 1 GB of VRAM); the CPU is slower but uses none'));
         targets.add(comboRow(settings, 'ocr-model', 'OCR model', [['auto', 'Automatic'], ['mobile', 'Mobile (fast)'], ['server', 'Server (accurate)']]));
         targets.add(switchRow(settings, 'merge-text', 'Skip text an element label already covers'));
         targets.add(spinRow(settings, 'cell-size', 'Grid cell size', 32, 240, 4, 0, 'Small steps are a sixth of a cell'));

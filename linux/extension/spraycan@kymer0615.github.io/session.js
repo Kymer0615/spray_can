@@ -21,7 +21,7 @@ import {Overlay} from './overlay.js';
 import {Pointer} from './pointer.js';
 
 const MODES = ['elements', 'grid', 'freestyle', 'scroll'];
-const BINDINGS = {elements: 'elements-mode', grid: 'grid-mode', freestyle: 'freestyle-mode', scroll: 'scroll-mode'};
+export const BINDINGS = {elements: 'elements-mode', grid: 'grid-mode', freestyle: 'freestyle-mode', scroll: 'scroll-mode'};
 const RETURN_THRESHOLD = 450;   // ms; Return held this long right-clicks (ReturnPress.threshold)
 const REFRESH_DELAY = 250;      // ms debounce for window changes
 const TITLE_INTERVAL = 1000;    // ms between title-only refreshes
@@ -38,7 +38,7 @@ export function acceleratorLabel(accel) {
     if (/<Alt>/i.test(accel)) mods.push('Alt+');
     if (/<Super>/i.test(accel)) mods.push('Super+');
     const key = accel.replace(/<[^>]+>/g, '');
-    return mods.join('') + (key.length === 1 ? key.toUpperCase() : key);
+    return mods.join('') + key.charAt(0).toUpperCase() + key.slice(1);
 }
 
 export class Controller {
@@ -74,6 +74,7 @@ export class Controller {
         this._pointerBeforeScroll = null;
         this._centerIndex = 0;
         this._scanning = false;
+        this.onActiveChanged = null;   // (active) => void; the top-bar icon
 
         for (const mode of MODES) {
             Main.wm.addKeybinding(BINDINGS[mode], this._settings, Meta.KeyBindingFlags.IGNORE_AUTOREPEAT,
@@ -204,6 +205,17 @@ export class Controller {
         this.activate(mode);
     }
 
+    /** Starts a mode from outside a key binding (the top-bar menu). */
+    start(mode) {
+        this._onBinding(mode);
+    }
+
+    _notifyActive() {
+        if (this._notifiedActive === this._active) return;
+        this._notifiedActive = this._active;
+        this.onActiveChanged?.(this._active);
+    }
+
     _keyPress(event) {
         const key = Keys.describe(event);
         this._debug(`press code=${key.code} sym=0x${key.sym.toString(16)} text=${JSON.stringify(key.text)} mods=${key.mods} ` +
@@ -316,6 +328,7 @@ export class Controller {
             _deferred: [], _selecting: false, _selected: null, _active: true, _partial: false, _ocrBusy: false,
             _scrollIndex: 0, _scrolledEarly: false, _previousG: false, _scrollUnderPointer: false,
         });
+        this._notifyActive();
         const overlay = this._ensureOverlay();
         overlay.rebuild();
         overlay.setTargets([], mode);
@@ -496,6 +509,7 @@ export class Controller {
         this._overlay?.hide();
         this._unwatchWindow();
         this._restoreScrollPointer();
+        this._notifyActive();
     }
 
     _updateStatus() {

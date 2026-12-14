@@ -17,6 +17,7 @@
 "App" = "应用";
 "App Settings…" = "App 设置…";
 "Appearance" = "外观";
+"Apple’s dictation needs macOS 26 or later." = "Apple 语音输入需要 macOS 26 或更高版本。";
 "Applied." = "已应用。";
 "Apply" = "应用";
 "Apply Selected Suggestions…" = "应用所选建议…";
@@ -43,6 +44,7 @@
 "Color-code labels" = "为标签着色";
 "Colors" = "颜色";
 "Couldn’t start the microphone." = "无法启动麦克风。";
+"Detect automatically" = "自动识别";
 "Dictation" = "语音输入";
 "Dictation (hold)" = "语音输入（按住）";
 "Dictation cancelled" = "已取消语音输入";
@@ -50,6 +52,10 @@
 "Dictation needs macOS 26 or later." = "语音输入需要 macOS 26 或更高版本。";
 "Dictation uses the same shortcut as a mode; dictation takes it." = "语音输入与某个模式使用了相同的快捷键；该快捷键归语音输入使用。";
 "Don’t move" = "不移动";
+"Download (630 MB)" = "下载（630 MB）";
+"Download failed" = "下载失败";
+"Download the Whisper model in Settings → General first." = "请先在“设置 → 通用”中下载 Whisper 模型。";
+"Downloading the Whisper model…" = "正在下载 Whisper 模型…";
 "Edit shortcuts…" = "编辑快捷键…";
 "Elements" = "元素";
 "Enable" = "启用";
@@ -146,6 +152,7 @@
 "Point. Type. Click." = "指向。输入。点按。";
 "Pointer in scroll mode" = "滚动模式下的指针";
 "Prepare text labels in advance" = "提前准备文本标签";
+"Preparing the model for this Mac…" = "正在为这台 Mac 准备模型…";
 "Press Return twice to double-click" = "按两次 Return 进行连按";
 "Quiet visuals. Clear destinations." = "界面安静，目标清晰。";
 "Quit Spray Can" = "退出 Spray Can";
@@ -158,6 +165,7 @@
 "Ready when you are" = "随时待命";
 "Reduce Transparency keeps label backgrounds opaque." = "开启“降低透明度”时标签背景保持不透明。";
 "Remove" = "移除";
+"Remove Model" = "删除模型";
 "Restart %@ now?" = "现在重新启动 %@ 吗？";
 "Restart App Now" = "立即重启 App";
 "Restart Now" = "立即重新启动";
@@ -192,6 +200,7 @@
 "Source, releases & documentation ↗" = "源代码、版本发布与文档 ↗";
 "Space" = "空格";
 "Speech language" = "语音语言";
+"Speech recognition" = "语音识别";
 "Spray Can" = "Spray Can";
 "Spray Can %@" = "Spray Can %@";
 "Spray Can · %@" = "Spray Can · %@";
@@ -211,11 +220,14 @@
 "Text recognition languages" = "文本识别语言";
 "Text targeting unavailable. Accessibility and grid navigation still work." = "文本定位不可用。辅助功能导航和网格导航仍可使用。";
 "The app didn’t quit or reopen. Quit it yourself, then try again." = "App 没有退出或没有重新打开。请手动退出它，然后再试一次。";
+"The first time takes several minutes. You can close Settings meanwhile." = "第一次需要几分钟，期间可以关闭设置窗口。";
 "The scan time limit is how long Spray Can waits for an app to report its controls when you activate. Extended helps slow apps such as Finder and System Settings." = "扫描时限是激活时 Spray Can 最多等待 App 报告其控件的时间。“延长”适用于访达和系统设置等较慢的 App。";
 "The target window changed. Activate again to refresh." = "目标窗口已变化。请再次激活以刷新。";
+"The Whisper model is still being prepared." = "Whisper 模型仍在准备中。";
 "This app didn’t accept enhanced accessibility." = "此 App 不接受增强辅助功能。";
 "This App: %@" = "当前 App：%@";
 "Transcribing…" = "正在识别…";
+"Try Again" = "重试";
 "Turn off Use Liquid Glass in Appearance to adjust opacity." = "在“外观”中关闭“使用 Liquid Glass”以调整不透明度。";
 "Turn on enhanced accessibility" = "开启增强辅助功能";
 "Turn on text recognition for this app" = "为此 App 开启文本识别";
@@ -231,6 +243,10 @@
 "Vivid" = "鲜明";
 "Waits up to 2 s instead of 0.85 s for the app’s controls, so labels may appear later." = "会等待 App 的控件最多 2 秒（而不是 0.85 秒），因此标签可能出现得晚一些。";
 "While typing" = "输入时";
+"Whisper dictation failed. Try downloading the model again in Settings → General." = "Whisper 语音输入失败。请在“设置 → 通用”中重新下载模型。";
+"Whisper is more accurate than Apple’s dictation, especially in Chinese and English, and detects the language of each recording, but takes about half a second longer. The model is downloaded once from Hugging Face and then runs on this Mac." = "Whisper 比 Apple 语音输入更准确（尤其是中文和英文），并会自动识别每段录音的语言，但要多花约半秒。模型从 Hugging Face 下载一次，之后在这台 Mac 上运行。";
+"Whisper model not downloaded" = "尚未下载 Whisper 模型";
+"Whisper model ready" = "Whisper 模型已就绪";
 "Window changed · " = "窗口已变化 · ";
 "Within your Mac’s double-click speed after a click. Any other key goes to the app as usual." = "须在点按后、Mac 的连按速度内再按一次。其他按键照常发送给应用。";
 "Your keyboard, everywhere." = "键盘，无处不达。";

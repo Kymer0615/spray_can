@@ -100,6 +100,10 @@ final class Settings: ObservableObject {
     }() { didSet { if let data = try? JSONEncoder().encode(dictationShortcut) { save("dictationShortcut", data) } } }
     /// A recognizer locale identifier such as "zh_CN"; empty follows the preferred languages.
     @Published var dictationLanguage = UserDefaults.standard.string(forKey: "dictationLanguage") ?? "" { didSet { save("dictationLanguage", dictationLanguage) } }
+    /// "apple" (macOS speech models, nothing to download) or "whisper" (WhisperKit, downloaded on request).
+    @Published var dictationEngine = UserDefaults.standard.string(forKey: "dictationEngine") ?? "apple" { didSet { save("dictationEngine", dictationEngine) } }
+    /// Whisper language code; empty detects the language of each recording.
+    @Published var whisperLanguage = UserDefaults.standard.string(forKey: "whisperLanguage") ?? "" { didSet { save("whisperLanguage", whisperLanguage) } }
     @Published var colors: [String: String] = UserDefaults.standard.dictionary(forKey: "appearanceColors") as? [String: String] ?? [:] {
         didSet { save("appearanceColors", colors) }
     }

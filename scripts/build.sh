@@ -8,7 +8,10 @@ fi
 build_root="$PWD"
 stage="$(mktemp -d /tmp/spraycan-xcode.XXXXXX)"
 trap 'rm -rf "$stage"' EXIT
-for entry in Package.swift Sources Tests Resources SprayCan.xcodeproj; do ditto "$entry" "$stage/$entry"; done
+for entry in Package.swift Package.resolved Sources Tests Resources SprayCan.xcodeproj; do ditto "$entry" "$stage/$entry"; done
+# Xcode reads package pins from the project's workspace; use the same pins as SwiftPM.
+mkdir -p "$stage/SprayCan.xcodeproj/project.xcworkspace/xcshareddata/swiftpm"
+cp Package.resolved "$stage/SprayCan.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved"
 xcodebuild -project "$stage/SprayCan.xcodeproj" -scheme SprayCan -configuration Release \
   -derivedDataPath "$build_root/build" -destination 'generic/platform=macOS' \
   ARCHS='arm64 x86_64' ONLY_ACTIVE_ARCH=NO CODE_SIGNING_ALLOWED=NO build "$@"

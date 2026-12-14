@@ -8,6 +8,7 @@ Spray Can is a macOS 14+ menu-bar app for keyboard-driven pointer control: it la
 | --- | --- |
 | `Sources/SprayCanCore/` | Pure, testable logic with no AppKit: targets and the generation-scoped `NavigationSession` (`Navigation.swift`), OCR merging (`Geometry.merge` / `mergeText`), label placement, connector uncrossing, color groups and HUD placement (`HintLayout.swift`), key mapping (`Keys.swift`), OCR language passes, refresh policy, appearance colors. |
 | `Sources/SprayCanApp/` | AppKit/SwiftUI app: `AppController` (session coordination, clicks, drags, refresh), `Discovery` (accessibility scan, OCR, AX observers), `Overlay` (click-through panels, label drawing, HUD), `KeyboardCapture` (event tap), `MouseDriver`, `Settings` / `SettingsView`. |
+| `Sources/SprayCanWhisper/` | `WhisperEngine`: the only code that imports WhisperKit (model download, loading, transcription). |
 | `Tests/SprayCanCoreTests/` | XCTest suite for the core package. |
 | `Resources/` | `Info.plist`, assets, and `<language>.lproj/Localizable.strings`. |
 | `scripts/` | Build, test, release, cask generation, localization check, live integration fixture. |
@@ -26,7 +27,7 @@ Put new logic in the core with tests whenever it can be expressed without AppKit
 - **Performance:** `HintLayout.place` runs on the main thread for every new target set (hundreds of targets in browsers). Keep per-label work local (filter by nearby boxes) and bounded.
 - **Settings:** add a `@Published` property in `Settings` that persists via `UserDefaults` with an explicit default, and expose it in `SettingsView`.
 - **Localization:** every user-visible string is an English key. Add it to **all** `Resources/*.lproj/Localizable.strings` (keep entries sorted) and run `python3 scripts/check-localizations.py`. CI also runs it with `--stringsdata build` after a build to catch strings missing from English.
-- **Style:** match the surrounding code: compact Swift, short doc comments explaining *why*, no new dependencies, no network or analytics.
+- **Style:** match the surrounding code: compact Swift, short doc comments explaining *why*, no new dependencies, no network or analytics. The one exception is WhisperKit (in the `SprayCanWhisper` module, pinned exactly) for the optional Whisper dictation engine; it downloads its model from Hugging Face only when the user clicks Download in Settings.
 
 ## Build and test
 

@@ -92,7 +92,7 @@ Y además:
 
 Todos los atajos globales se pueden cambiar en Ajustes. Los atajos se escriben con las teclas del Mac; en Ubuntu, ⌘ es la tecla Super y los atajos predeterminados son ⇧Ctrl/⇧Super+J, K, L y Super+J, así que con [Toshy](https://github.com/RedBearAK/toshy) funcionan las mismas teclas físicas. Consulta [linux/README.md](linux/README.md).
 
-**Dictado:** mantén ⌥Space, habla y suelta; las palabras se escriben donde está el cursor (Esc cancela). La voz se reconoce en tu ordenador: modelos de voz de Apple en macOS 26 y posterior, Whisper en Ubuntu.
+**Dictado:** mantén ⌥Space, habla y suelta; las palabras se escriben donde está el cursor (Esc cancela). La voz se reconoce en tu ordenador: modelos de voz de Apple en macOS 26 y posterior, Whisper en Ubuntu. En un Mac con Apple silicon puedes cambiar a Whisper en **Ajustes → General → Dictado**: una descarga única de 630 MB, más precisa (sobre todo en chino), que detecta el idioma sola y también funciona en macOS 14 y 15.
 
 ## Chuleta
 
@@ -152,7 +152,7 @@ Sin sudo. El script configura el asistente en `~/.local/share/spray-can/` (entor
 
 ## Privacidad
 
-Todo se ejecuta en tu ordenador. El OCR se ejecuta en local (Apple Vision en macOS, RapidOCR con PP-OCRv5 en Ubuntu); las capturas se procesan en memoria y se descartan justo después del análisis. Sin registros de capturas, sin analíticas, sin inferencia en la nube y sin cuenta. Si activas **Preparar las etiquetas de texto con antelación**, Spray Can también lee la ventana activa aproximadamente un segundo después de cambiar a ella (solo con el equipo conectado a la corriente), de la misma forma, y guarda el resultado solo en memoria. El **análisis de apps** lee una vez las ventanas de las apps elegidas, solo cuando lo inicias. El **dictado** usa el micrófono solo mientras mantienes su atajo; la grabación se elimina tras transcribirla y el texto nunca se registra.
+Todo se ejecuta en tu ordenador. El OCR se ejecuta en local (Apple Vision en macOS, RapidOCR con PP-OCRv5 en Ubuntu); las capturas se procesan en memoria y se descartan justo después del análisis. Sin registros de capturas, sin analíticas, sin inferencia en la nube y sin cuenta. Si activas **Preparar las etiquetas de texto con antelación**, Spray Can también lee la ventana activa aproximadamente un segundo después de cambiar a ella (solo con el equipo conectado a la corriente), de la misma forma, y guarda el resultado solo en memoria. El **análisis de apps** lee una vez las ventanas de las apps elegidas, solo cuando lo inicias. El **dictado** usa el micrófono solo mientras mantienes su atajo; la grabación se elimina tras transcribirla y el texto nunca se registra. Lo único que Spray Can descarga por su cuenta es el modelo opcional de Whisper, desde Hugging Face, cuando pulsas **Descargar**.
 
 ## OCR
 
@@ -180,7 +180,7 @@ Ubuntu: `linux/` contiene la extensión de GNOME Shell y el asistente en Python.
 
 ## Estado
 
-En macOS, Spray Can 0.1.25 funciona en macOS 14 y posteriores. El núcleo de navegación se ha sometido a pruebas de estrés con 1000 ciclos rápidos de activación, y un entorno de pruebas nativo completó 60 ciclos de clic con elementos y cuadrícula sin clics fallidos ni fugas de entrada. Las apps de terceros, varias pantallas, la pantalla completa y las versiones anteriores de macOS aún se están validando; consulta [VALIDATION.md](docs/VALIDATION.md).
+En macOS, Spray Can 0.1.26 funciona en macOS 14 y posteriores. El núcleo de navegación se ha sometido a pruebas de estrés con 1000 ciclos rápidos de activación, y un entorno de pruebas nativo completó 60 ciclos de clic con elementos y cuadrícula sin clics fallidos ni fugas de entrada. Las apps de terceros, varias pantallas, la pantalla completa y las versiones anteriores de macOS aún se están validando; consulta [VALIDATION.md](docs/VALIDATION.md).
 
 La versión para Ubuntu (0.1.0) es nueva. Supera 37 pruebas del asistente y 32 comprobaciones de extremo a extremo en un GNOME Shell aislado, y se ha probado en Ubuntu con GNOME 50. Los monitores múltiples con escalado mixto, las apps Flatpak y las versiones de GNOME anteriores a la 50 aún se están validando.
 

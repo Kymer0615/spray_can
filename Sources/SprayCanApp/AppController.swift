@@ -88,10 +88,11 @@ final class AppController: ObservableObject {
             }
         }
         dictation.onEnded = { [weak self] in self?.keyboard.endDictation() }
-        settings.$dictationEnabled.combineLatest(settings.$dictationShortcut, settings.$shortcuts).sink { [weak self] enabled, shortcut, modes in
+        settings.$dictationEnabled.combineLatest(settings.$dictationShortcut, settings.$shortcuts, settings.$dictationEngine).sink { [weak self] enabled, shortcut, modes, engine in
             guard let self else { return }
-            self.keyboard.setDictationShortcut(enabled && Dictation.available ? shortcut : nil)
+            self.keyboard.setDictationShortcut(enabled && Dictation.available(engine: engine) ? shortcut : nil)
             self.dictationConflict = enabled && modes.values.contains(shortcut)
+            WhisperSetup.shared.keepLoaded(enabled && engine == "whisper" && Dictation.whisperSupported)
         }.store(in: &subscriptions)
         keyboard.onScrollExit = { [weak self] in
             guard let self, self.active, self.session.mode == .scroll else { return }

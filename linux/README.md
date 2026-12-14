@@ -31,7 +31,7 @@ Update: `git pull && linux/install.sh`, then log out and in. Remove: `linux/unin
 | Freestyle | ⇧Ctrl+L or ⇧Super+L | Arrows move the pointer a sixth of a cell, Alt+arrows a full cell |
 | Scroll | Super+J | HJKL, Shift for half pages, D/U, gg/G, Tab between areas; any other key exits and reaches the app |
 
-Type a label to move the pointer; **Return** clicks (twice: double-click, hold: right-click), `[` middle, `]` right, `\` double-click, **Space** or `=` holds the button to drag (again to drop), Shift+arrows scroll, **Esc** clears the typed letters, then exits. Ctrl and Super shortcuts that Spray Can doesn't use (Ctrl+C, Super+A, Alt+Tab …) end the session and reach the desktop and the app. Settings: `gnome-extensions prefs spraycan@kymer0615.github.io` (or Super+, during a session).
+Type a label to move the pointer; **Return** clicks (twice: double-click, hold: right-click), `[` middle, `]` right, `\` double-click, **Space** or `=` holds the button to drag (again to drop), Shift+arrows scroll, **Esc** clears the typed letters, then exits. Ctrl and Super shortcuts that Spray Can doesn't use (Ctrl+C, Super+A, Alt+Tab …) end the session and reach the desktop and the app. Settings: `gnome-extensions prefs spraycan@kymer0615.github.io` (or Super+, during a session). The spray-can icon in the top bar starts a mode, turns OCR on or off and opens the settings; it fills in while a mode is active (hide it in the settings under Top bar).
 
 Differences from macOS: ⌘ is Super. ⌘-arrows (edge jumps) also work as Ctrl+arrows. A physical mouse click during a session works normally (the overlay is click-through), but Spray Can's keyboard stays captured until Esc or a click from the keyboard.
 

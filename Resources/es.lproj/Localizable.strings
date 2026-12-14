@@ -17,6 +17,7 @@
 "App" = "App";
 "App Settings…" = "Ajustes de apps…";
 "Appearance" = "Apariencia";
+"Apple’s dictation needs macOS 26 or later." = "El dictado de Apple requiere macOS 26 o posterior.";
 "Applied." = "Aplicado.";
 "Apply" = "Aplicar";
 "Apply Selected Suggestions…" = "Aplicar sugerencias seleccionadas…";
@@ -43,6 +44,7 @@
 "Color-code labels" = "Colorear etiquetas";
 "Colors" = "Colores";
 "Couldn’t start the microphone." = "No se pudo iniciar el micrófono.";
+"Detect automatically" = "Detectar automáticamente";
 "Dictation" = "Dictado";
 "Dictation (hold)" = "Dictado (mantener)";
 "Dictation cancelled" = "Dictado cancelado";
@@ -50,6 +52,10 @@
 "Dictation needs macOS 26 or later." = "El dictado requiere macOS 26 o posterior.";
 "Dictation uses the same shortcut as a mode; dictation takes it." = "El dictado usa el mismo atajo que un modo; el dictado tiene prioridad.";
 "Don’t move" = "No mover";
+"Download (630 MB)" = "Descargar (630 MB)";
+"Download failed" = "La descarga falló";
+"Download the Whisper model in Settings → General first." = "Primero descarga el modelo Whisper en Ajustes → General.";
+"Downloading the Whisper model…" = "Descargando el modelo Whisper…";
 "Edit shortcuts…" = "Editar atajos…";
 "Elements" = "Elementos";
 "Enable" = "Activar";
@@ -146,6 +152,7 @@
 "Point. Type. Click." = "Apunta. Escribe. Haz clic.";
 "Pointer in scroll mode" = "Puntero en el modo de desplazamiento";
 "Prepare text labels in advance" = "Preparar las etiquetas de texto con antelación";
+"Preparing the model for this Mac…" = "Preparando el modelo para este Mac…";
 "Press Return twice to double-click" = "Pulsa Retorno dos veces para hacer doble clic";
 "Quiet visuals. Clear destinations." = "Visuales discretos. Destinos claros.";
 "Quit Spray Can" = "Salir de Spray Can";
@@ -158,6 +165,7 @@
 "Ready when you are" = "Listo cuando quieras";
 "Reduce Transparency keeps label backgrounds opaque." = "«Reducir transparencia» mantiene opacos los fondos de las etiquetas.";
 "Remove" = "Eliminar";
+"Remove Model" = "Eliminar modelo";
 "Restart %@ now?" = "¿Reiniciar %@ ahora?";
 "Restart App Now" = "Reiniciar la app ahora";
 "Restart Now" = "Reiniciar ahora";
@@ -192,6 +200,7 @@
 "Source, releases & documentation ↗" = "Código, versiones y documentación ↗";
 "Space" = "Espacio";
 "Speech language" = "Idioma de voz";
+"Speech recognition" = "Reconocimiento de voz";
 "Spray Can" = "Spray Can";
 "Spray Can %@" = "Spray Can %@";
 "Spray Can · %@" = "Spray Can · %@";
@@ -211,11 +220,14 @@
 "Text recognition languages" = "Idiomas de reconocimiento de texto";
 "Text targeting unavailable. Accessibility and grid navigation still work." = "Búsqueda de texto no disponible. La Accesibilidad y la cuadrícula siguen funcionando.";
 "The app didn’t quit or reopen. Quit it yourself, then try again." = "La app no se cerró o no se volvió a abrir. Ciérrala tú y vuelve a intentarlo.";
+"The first time takes several minutes. You can close Settings meanwhile." = "La primera vez tarda varios minutos. Mientras tanto puedes cerrar Ajustes.";
 "The scan time limit is how long Spray Can waits for an app to report its controls when you activate. Extended helps slow apps such as Finder and System Settings." = "El tiempo límite de análisis es cuánto espera Spray Can a que una app muestre sus controles al activarlo. Ampliado ayuda a apps lentas como Finder y Ajustes del Sistema.";
 "The target window changed. Activate again to refresh." = "La ventana de destino cambió. Activa de nuevo para actualizar.";
+"The Whisper model is still being prepared." = "El modelo Whisper aún se está preparando.";
 "This app didn’t accept enhanced accessibility." = "Esta app no aceptó la accesibilidad mejorada.";
 "This App: %@" = "Esta app: %@";
 "Transcribing…" = "Transcribiendo…";
+"Try Again" = "Reintentar";
 "Turn off Use Liquid Glass in Appearance to adjust opacity." = "Desactiva «Usar Liquid Glass» en Apariencia para ajustar la opacidad.";
 "Turn on enhanced accessibility" = "Activar la accesibilidad mejorada";
 "Turn on text recognition for this app" = "Activar el reconocimiento de texto para esta app";
@@ -231,6 +243,10 @@
 "Vivid" = "Vivo";
 "Waits up to 2 s instead of 0.85 s for the app’s controls, so labels may appear later." = "Espera hasta 2 s en lugar de 0,85 s a los controles de la app, así que las etiquetas pueden tardar más en aparecer.";
 "While typing" = "Al escribir";
+"Whisper dictation failed. Try downloading the model again in Settings → General." = "El dictado con Whisper falló. Vuelve a descargar el modelo en Ajustes → General.";
+"Whisper is more accurate than Apple’s dictation, especially in Chinese and English, and detects the language of each recording, but takes about half a second longer. The model is downloaded once from Hugging Face and then runs on this Mac." = "Whisper es más preciso que el dictado de Apple, sobre todo en chino e inglés, y detecta el idioma de cada grabación, pero tarda medio segundo más. El modelo se descarga una vez de Hugging Face y luego funciona en este Mac.";
+"Whisper model not downloaded" = "Modelo Whisper no descargado";
+"Whisper model ready" = "Modelo Whisper listo";
 "Window changed · " = "Ventana cambiada · ";
 "Within your Mac’s double-click speed after a click. Any other key goes to the app as usual." = "Dentro de la velocidad de doble clic de tu Mac tras un clic. Cualquier otra tecla llega a la app como siempre.";
 "Your keyboard, everywhere." = "Tu teclado, en todas partes.";

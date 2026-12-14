@@ -17,6 +17,7 @@
 "App" = "App";
 "App Settings…" = "App設定…";
 "Appearance" = "外観";
+"Apple’s dictation needs macOS 26 or later." = "Apple の音声入力には macOS 26 以降が必要です。";
 "Applied." = "適用しました。";
 "Apply" = "適用";
 "Apply Selected Suggestions…" = "選択した提案を適用…";
@@ -43,6 +44,7 @@
 "Color-code labels" = "ラベルを色分け";
 "Colors" = "カラー";
 "Couldn’t start the microphone." = "マイクを開始できませんでした。";
+"Detect automatically" = "自動検出";
 "Dictation" = "音声入力";
 "Dictation (hold)" = "音声入力（押し続ける）";
 "Dictation cancelled" = "音声入力をキャンセルしました";
@@ -50,6 +52,10 @@
 "Dictation needs macOS 26 or later." = "音声入力には macOS 26 以降が必要です。";
 "Dictation uses the same shortcut as a mode; dictation takes it." = "音声入力とモードのショートカットが同じです。音声入力が優先されます。";
 "Don’t move" = "動かさない";
+"Download (630 MB)" = "ダウンロード（630 MB）";
+"Download failed" = "ダウンロードに失敗しました";
+"Download the Whisper model in Settings → General first." = "先に「設定」→「一般」で Whisper モデルをダウンロードしてください。";
+"Downloading the Whisper model…" = "Whisper モデルをダウンロード中…";
 "Edit shortcuts…" = "ショートカットを編集…";
 "Elements" = "要素";
 "Enable" = "有効にする";
@@ -146,6 +152,7 @@
 "Point. Type. Click." = "指して、入力して、クリック。";
 "Pointer in scroll mode" = "スクロールモードでのポインタ";
 "Prepare text labels in advance" = "テキストラベルを事前に準備";
+"Preparing the model for this Mac…" = "この Mac 用にモデルを準備中…";
 "Press Return twice to double-click" = "Return を 2 回押してダブルクリック";
 "Quiet visuals. Clear destinations." = "控えめな表示。明確な行き先。";
 "Quit Spray Can" = "Spray Can を終了";
@@ -158,6 +165,7 @@
 "Ready when you are" = "いつでも使えます";
 "Reduce Transparency keeps label backgrounds opaque." = "「透明度を下げる」がオンの場合、ラベルの背景は不透明になります。";
 "Remove" = "削除";
+"Remove Model" = "モデルを削除";
 "Restart %@ now?" = "%@を今すぐ再起動しますか？";
 "Restart App Now" = "今すぐAppを再起動";
 "Restart Now" = "今すぐ再起動";
@@ -192,6 +200,7 @@
 "Source, releases & documentation ↗" = "ソース、リリース、ドキュメント ↗";
 "Space" = "スペース";
 "Speech language" = "音声の言語";
+"Speech recognition" = "音声認識";
 "Spray Can" = "Spray Can";
 "Spray Can %@" = "Spray Can %@";
 "Spray Can · %@" = "Spray Can · %@";
@@ -211,11 +220,14 @@
 "Text recognition languages" = "テキスト認識の言語";
 "Text targeting unavailable. Accessibility and grid navigation still work." = "テキストターゲットを利用できません。アクセシビリティとグリッドによるナビゲーションは引き続き使えます。";
 "The app didn’t quit or reopen. Quit it yourself, then try again." = "Appが終了しないか、再び開きませんでした。手動で終了してから、もう一度お試しください。";
+"The first time takes several minutes. You can close Settings meanwhile." = "初回は数分かかります。その間「設定」を閉じてもかまいません。";
 "The scan time limit is how long Spray Can waits for an app to report its controls when you activate. Extended helps slow apps such as Finder and System Settings." = "スキャンの制限時間は、起動時にAppがコントロールを報告するのをSpray Canが待つ時間です。「延長」はFinderやシステム設定のような遅いAppに役立ちます。";
 "The target window changed. Activate again to refresh." = "対象のウインドウが変わりました。もう一度起動して更新してください。";
+"The Whisper model is still being prepared." = "Whisper モデルはまだ準備中です。";
 "This app didn’t accept enhanced accessibility." = "このAppは拡張アクセシビリティを受け付けませんでした。";
 "This App: %@" = "このApp: %@";
 "Transcribing…" = "文字に変換中…";
+"Try Again" = "再試行";
 "Turn off Use Liquid Glass in Appearance to adjust opacity." = "不透明度を調整するには、「外観」で「Liquid Glass を使用」をオフにしてください。";
 "Turn on enhanced accessibility" = "拡張アクセシビリティをオンにする";
 "Turn on text recognition for this app" = "このAppでテキスト認識をオンにする";
@@ -231,6 +243,10 @@
 "Vivid" = "ビビッド";
 "Waits up to 2 s instead of 0.85 s for the app’s controls, so labels may appear later." = "Appのコントロールを0.85秒ではなく最大2秒待つため、ラベルの表示が遅くなる場合があります。";
 "While typing" = "入力中";
+"Whisper dictation failed. Try downloading the model again in Settings → General." = "Whisper の音声入力に失敗しました。「設定」→「一般」でモデルを再ダウンロードしてください。";
+"Whisper is more accurate than Apple’s dictation, especially in Chinese and English, and detects the language of each recording, but takes about half a second longer. The model is downloaded once from Hugging Face and then runs on this Mac." = "Whisper は Apple の音声入力より正確で（特に中国語と英語）、録音ごとに言語を自動検出しますが、約 0.5 秒長くかかります。モデルは Hugging Face から一度だけダウンロードされ、その後はこの Mac 上で動作します。";
+"Whisper model not downloaded" = "Whisper モデルは未ダウンロードです";
+"Whisper model ready" = "Whisper モデルの準備完了";
 "Window changed · " = "ウインドウが変わりました · ";
 "Within your Mac’s double-click speed after a click. Any other key goes to the app as usual." = "クリック後、Mac のダブルクリック間隔内にもう一度押します。ほかのキーは通常どおり App に送られます。";
 "Your keyboard, everywhere." = "キーボードで、どこへでも。";

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate the dependency-free Xcode project deterministically; no XcodeGen required."""
+"""Generate the Xcode project deterministically; no XcodeGen required. Packages come through the local Package.swift."""
 from pathlib import Path
 import hashlib
 root = Path(__file__).resolve().parent.parent
@@ -26,9 +26,11 @@ product = obj('app', 'isa = PBXFileReference; explicitFileType = wrapper.applica
 package = obj('package', 'isa = XCLocalSwiftPackageReference; relativePath = .;')
 core = obj('core', f'isa = XCSwiftPackageProductDependency; package = {package}; productName = SprayCanCore;')
 corebuild = obj('corebuild', f'isa = PBXBuildFile; productRef = {core};')
+whisper = obj('whisper', f'isa = XCSwiftPackageProductDependency; package = {package}; productName = SprayCanWhisper;')
+whisperbuild = obj('whisperbuild', f'isa = PBXBuildFile; productRef = {whisper};')
 sources = obj('sources', f'isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = ({",".join(builds)},); runOnlyForDeploymentPostprocessing = 0;')
 resources = obj('resources', f'isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = ({assetbuild},{variantbuild},); runOnlyForDeploymentPostprocessing = 0;')
-frameworks = obj('frameworks', f'isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = ({corebuild},); runOnlyForDeploymentPostprocessing = 0;')
+frameworks = obj('frameworks', f'isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = ({corebuild},{whisperbuild},); runOnlyForDeploymentPostprocessing = 0;')
 products = obj('products', f'isa = PBXGroup; children = ({product},); name = Products; sourceTree = "<group>";')
 group = obj('group', f'isa = PBXGroup; children = ({",".join(refs+[assets,variant,products])},); sourceTree = "<group>";')
 common = '''SWIFT_EMIT_LOC_STRINGS = YES; SDKROOT = macosx; MACOSX_DEPLOYMENT_TARGET = 14.0; SWIFT_VERSION = 5.0; CLANG_ENABLE_MODULES = YES;'''
@@ -39,7 +41,7 @@ for owner in ['project', 'target']:
         options = 'SWIFT_OPTIMIZATION_LEVEL = "-Onone"; DEBUG_INFORMATION_FORMAT = dwarf;' if config == 'Debug' else 'SWIFT_OPTIMIZATION_LEVEL = "-O"; DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";'
         configs.append(obj(owner+config, f'isa = XCBuildConfiguration; buildSettings = {{ {common} {app_settings if owner=="target" else ""} {options} }}; name = {config};'))
     obj(owner+'configs', f'isa = XCConfigurationList; buildConfigurations = ({",".join(configs)},); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release;')
-target = obj('target', f'isa = PBXNativeTarget; buildConfigurationList = {uid("targetconfigs")}; buildPhases = ({sources},{frameworks},{resources},); buildRules = (); dependencies = (); name = SprayCan; packageProductDependencies = ({core},); productName = "Spray Can"; productReference = {product}; productType = "com.apple.product-type.application";')
+target = obj('target', f'isa = PBXNativeTarget; buildConfigurationList = {uid("targetconfigs")}; buildPhases = ({sources},{frameworks},{resources},); buildRules = (); dependencies = (); name = SprayCan; packageProductDependencies = ({core},{whisper},); productName = "Spray Can"; productReference = {product}; productType = "com.apple.product-type.application";')
 project = obj('project', f'isa = PBXProject; attributes = {{ LastUpgradeCheck = 2600; }}; buildConfigurationList = {uid("projectconfigs")}; compatibilityVersion = "Xcode 14.0"; developmentRegion = en; hasScannedForEncodings = 0; knownRegions = ({",".join(f'"{l}"' for l in dict.fromkeys(['en','Base']+languages))}); mainGroup = {group}; productRefGroup = {products}; projectDirPath = ""; projectRoot = ""; packageReferences = ({package},); targets = ({target},);')
 (root/'SprayCan.xcodeproj/project.pbxproj').write_text('// !$*UTF8*$!\n{ archiveVersion = 1; classes = {}; objectVersion = 56; objects = {\n'+'\n'.join(objects)+f'\n}}; rootObject = {project}; }}\n')
 (root/'SprayCan.xcodeproj/xcshareddata/xcschemes/SprayCan.xcscheme').write_text(f'''<?xml version="1.0" encoding="UTF-8"?>

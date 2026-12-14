@@ -59,6 +59,11 @@ def params(device="cpu", model="mobile"):
         "Global.use_cls": False,  # UI text is upright; skipping the angle classifier saves time
         "Global.log_level": "warning",
         "EngineConfig.onnxruntime.use_cuda": device == "gpu",
+        # RapidOCR's defaults (power-of-two arena growth, exhaustive cuDNN search) let a full-screen
+        # scan with the server model hold about 10 GB of VRAM for the helper's life. Grow the arena only
+        # by what is requested so it can shrink after each run (see _shrink_after_runs).
+        "EngineConfig.onnxruntime.cuda_ep_cfg.arena_extend_strategy": "kSameAsRequested",
+        "EngineConfig.onnxruntime.cuda_ep_cfg.cudnn_conv_algo_search": "HEURISTIC",
         "Det.engine_type": EngineType.ONNXRUNTIME, "Det.ocr_version": OCRVersion.PPOCRV5,
         "Det.model_type": kind, "Det.lang_type": LangDet.CH,
         "Rec.engine_type": EngineType.ONNXRUNTIME, "Rec.ocr_version": OCRVersion.PPOCRV5,
@@ -102,6 +107,7 @@ def _create(device, model):
         providers = [s.get_providers()[0] for s in sessions if s is not None and hasattr(s, "get_providers")]
         if providers and any(p != "CUDAExecutionProvider" for p in providers):
             raise RuntimeError("CUDA provider not active")
+        _shrink_after_runs(sessions)
         # Run once: a GPU without kernels for its architecture fails here, not at load time.
         import numpy as np
         probe = np.full((64, 256, 3), 255, np.uint8)
@@ -110,9 +116,22 @@ def _create(device, model):
     return e
 
 
+def _shrink_after_runs(sessions):
+    """Return the CUDA arena's free memory to the driver after every run, so between scans the helper
+    keeps about 1 GB of VRAM instead of its peak (measured on an RTX 5090: server model 10 GB → 1 GB,
+    scans about 10% slower). RapidOCR calls session.run without run options, so wrap it."""
+    import onnxruntime
+    options = onnxruntime.RunOptions()
+    options.add_run_config_entry("memory.enable_memory_arena_shrinkage", "gpu:0")
+    for session in sessions:
+        if session is not None:
+            run = session.run
+            session.run = lambda names, feed, run_options=None, _run=run: _run(names, feed, options)
+
+
 def engine(device="auto", model="auto"):
-    """The shared engine for (device, model), created once. A GPU that fails to start falls back to
-    the CPU for the rest of the helper's life (logged once)."""
+    """The shared engine for (device, model), created once; switching drops the previous one. A GPU
+    that fails to start falls back to the CPU for the rest of the helper's life (logged once)."""
     with _lock:
         device, model = resolve(device, model)
         key = (device, model)
@@ -130,6 +149,9 @@ def engine(device="auto", model="auto"):
                 if key not in _engines:
                     _engines[key] = _create(device, model)
             log.info("ocr engine %s/%s ready in %.0f ms", device, model, (time.monotonic() - started) * 1000)
+        # Keep only the engine in use: a GPU engine left behind after switching would hold its VRAM.
+        for other in [k for k in _engines if k != key]:
+            del _engines[other]
         _active.update(device=device, model=model)
         return _engines[key]
 

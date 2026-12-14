@@ -115,3 +115,20 @@ The background-opacity slider is now disabled whenever Use Liquid Glass or Reduc
 ## Dictation — 2026-12-14
 
 Push-to-talk dictation on ⌥Space (macOS 26+). `DictationHold` is covered by 7 core tests (press/release, modifier released first, Escape, stray keys, repeats without a start, reset); the full suite (75 tests) and the localization check passed, and the universal Release build verified with `com.apple.security.device.audio-input` in its signature. On macOS 27.2.1 (Apple silicon), `SpeechAnalyzer` + `DictationTranscriber` transcribed synthesized clips: Chinese "你好，这是一个语音输入的测试，明天下午3:00开会" (5.3 s of audio, 0.29–0.35 s), English (3.2 s, 0.26 s); the zh_CN model downloaded on first use in about 27 s. The `.shortDictation` preset and custom options without volatile results produced no final results, so `.longDictation` is used. Not yet checked on a real desktop: holding the key with the event tap, the microphone prompt, the HUD, and pasting into apps. Not tested on macOS 14–25, where the setting reports that macOS 26 is required.
+
+## Whisper dictation engine — 2026-12-14
+
+Optional Whisper engine (WhisperKit 0.18.0, `openai_whisper-large-v3-v20240930_turbo_632MB`) on a MacBook Pro M1 Pro, macOS 27.2.1, measured through `WhisperEngine` itself with a small harness. Test set: 30 Mandarin and 20 US-English FLEURS test clips (real speakers, 543 s in total), scored after removing punctuation and converting to simplified characters.
+
+| Engine | Chinese CER | English WER | Median per clip |
+| --- | --- | --- | --- |
+| Apple `DictationTranscriber` | 11.4% | 8.3% | 0.70 / 0.66 s |
+| Whisper (as shipped) | 9.5% | 5.1% | 1.23 / 0.97 s |
+
+- Language detection: all 50 clips detected correctly. Segments joined with Chinese punctuation, e.g. "钙甲等元素属于金属，银和金等元素当然也是金属。".
+- WhisperKit 0.18 returns empty text whenever `promptTokens` is set, with any prompt, with `firstTokenLogProbThreshold` off, and with the full model too. That is why punctuation comes from timestamped segments rather than from a prompt.
+- Without the tail rule, 17 of 50 transcripts ended in an invented "Thank you." / "Obrigado." from the last window; with it, none did. A silent recording returns nothing. A 48 kHz float CAF, the format the app records, transcribes correctly.
+- The silence check uses contrast, not loudness: 9 English clips peak near −50 dBFS and were wrongly dropped by a −46 dBFS threshold. Speech clips have a 98th/10th-percentile frame ratio of 11.8 or more; steady noise has about 1.1.
+- Install: the download from Hugging Face took 35 s. Core ML's first Neural Engine compile took 396–414 s (reproduced on a fresh copy); later loads take about 2.6 s. Running the encoder on the GPU compiles in 77 s but needs 2.3 s per clip, so the Neural Engine is kept. The process footprint stays under 100 MB, because the model lives in the Neural Engine service.
+- Checks: 77 core tests (2 new for Whisper text and silence) and the localization check (250 strings) passed; universal Release build verified (app 18 MB, was 6.7 MB).
+- Not yet checked: the Settings download flow and dictation with Whisper in the real app (holding the key, HUD, paste), macOS 14–15, and recompilation after a macOS update.

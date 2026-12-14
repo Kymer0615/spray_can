@@ -92,7 +92,7 @@ And more:
 
 All global shortcuts can be changed in Settings. Shortcuts are written with Mac keys; on Ubuntu, ⌘ is the Super key and the defaults are ⇧Ctrl/⇧Super+J, K, L and Super+J, so with [Toshy](https://github.com/RedBearAK/toshy) the same physical keys work. See [linux/README.md](linux/README.md).
 
-**Dictation:** hold ⌥Space, speak, and release; the words are typed where the cursor is (Esc cancels). Speech is recognized on your computer: Apple's speech models on macOS 26 and later, Whisper on Ubuntu.
+**Dictation:** hold ⌥Space, speak, and release; the words are typed where the cursor is (Esc cancels). Speech is recognized on your computer: Apple's speech models on macOS 26 and later, Whisper on Ubuntu. On a Mac with Apple silicon you can switch to Whisper in **Settings → General → Dictation**: a one-time 630 MB download that is more accurate (especially in Chinese), detects the language by itself, and also works on macOS 14 and 15.
 
 ## Cheat sheet
 
@@ -152,7 +152,7 @@ No sudo. The script sets up the helper in `~/.local/share/spray-can/` (OCR runti
 
 ## Privacy
 
-Everything runs on your computer. OCR runs locally (Apple Vision on macOS, RapidOCR with PP-OCRv5 on Ubuntu); screenshots are processed in memory and discarded right after the scan. There are no screenshot logs, no analytics, no cloud inference, and no account. If you turn on **Prepare text labels in advance**, Spray Can also reads the focused window about a second after you switch to it (only when connected to power), the same way, and keeps the result in memory only. **App analysis** reads the chosen apps' windows once, only when you start it. **Dictation** uses the microphone only while you hold its shortcut; the recording is deleted after it is transcribed, and the text is never logged.
+Everything runs on your computer. OCR runs locally (Apple Vision on macOS, RapidOCR with PP-OCRv5 on Ubuntu); screenshots are processed in memory and discarded right after the scan. There are no screenshot logs, no analytics, no cloud inference, and no account. If you turn on **Prepare text labels in advance**, Spray Can also reads the focused window about a second after you switch to it (only when connected to power), the same way, and keeps the result in memory only. **App analysis** reads the chosen apps' windows once, only when you start it. **Dictation** uses the microphone only while you hold its shortcut; the recording is deleted after it is transcribed, and the text is never logged. The only download Spray Can makes itself is the optional Whisper model, from Hugging Face, when you click **Download**.
 
 ## OCR
 
@@ -180,7 +180,7 @@ Ubuntu: `linux/` holds the GNOME Shell extension and the Python helper. Helper t
 
 ## Status
 
-On macOS, Spray Can 0.1.25 runs on macOS 14 and later. The navigation core has been stress-tested with 1,000 rapid activation cycles, and a native fixture completed 60 element/grid click cycles without missed clicks or leaked input. Third-party apps, multiple displays, full screen, and older macOS versions are still being validated; see [VALIDATION.md](docs/VALIDATION.md).
+On macOS, Spray Can 0.1.26 runs on macOS 14 and later. The navigation core has been stress-tested with 1,000 rapid activation cycles, and a native fixture completed 60 element/grid click cycles without missed clicks or leaked input. Third-party apps, multiple displays, full screen, and older macOS versions are still being validated; see [VALIDATION.md](docs/VALIDATION.md).
 
 The Ubuntu port (0.1.0) is new. It passes 37 helper tests and 32 end-to-end checks in an isolated GNOME Shell, and has been tested on Ubuntu with GNOME 50. Multiple monitors with mixed scaling, Flatpak apps, and GNOME versions before 50 are still being validated.
 

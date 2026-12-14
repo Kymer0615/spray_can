@@ -92,7 +92,7 @@ git clone https://github.com/Kymer0615/spray_can && spray_can/linux/install.sh  
 
 所有全域快捷鍵都可以在「設定」中更改。快捷鍵皆以 Mac 按鍵標示；在 Ubuntu 上，⌘ 對應 Super 鍵，預設為 ⇧Ctrl/⇧Super+J、K、L 與 Super+J，因此搭配 [Toshy](https://github.com/RedBearAK/toshy) 時，按下相同的實體按鍵即可。請參閱 [linux/README.md](linux/README.md)。
 
-**語音輸入：**按住 ⌥Space 說話，放開後文字會輸入到游標處（Esc 取消）。語音在你的電腦上辨識：macOS 26 及以上版本使用 Apple 的語音模型，Ubuntu 使用 Whisper。
+**語音輸入：**按住 ⌥Space 說話，放開後文字會輸入到游標處（Esc 取消）。語音在你的電腦上辨識：macOS 26 及以上版本使用 Apple 的語音模型，Ubuntu 使用 Whisper。在 Apple 晶片的 Mac 上，可以在**設定 → 一般 → 語音輸入**中改用 Whisper：需一次性下載 630 MB，辨識更準確（尤其是中文），能自動判斷語言，在 macOS 14 和 15 上也能使用。
 
 ## 速查表
 
@@ -152,7 +152,7 @@ spray_can/linux/install.sh
 
 ## 隱私權
 
-一切都在你的電腦上執行。OCR 在本機執行（macOS 上使用 Apple Vision，Ubuntu 上使用 RapidOCR 與 PP-OCRv5）；截圖只在記憶體中處理，掃描後立即丟棄。沒有截圖紀錄、沒有分析追蹤、沒有雲端推論，也不需要帳號。若開啟**預先準備文字標籤**，Spray Can 也會在你切換到某個視窗約一秒後以同樣方式讀取該視窗（僅在接上電源時），結果只保留在記憶體中。**App 分析**只在你開始分析時，讀取所選 App 的視窗一次。**語音輸入**只在你按住快速鍵時使用麥克風；錄音在辨識後刪除，文字不會寫入紀錄。
+一切都在你的電腦上執行。OCR 在本機執行（macOS 上使用 Apple Vision，Ubuntu 上使用 RapidOCR 與 PP-OCRv5）；截圖只在記憶體中處理，掃描後立即丟棄。沒有截圖紀錄、沒有分析追蹤、沒有雲端推論，也不需要帳號。若開啟**預先準備文字標籤**，Spray Can 也會在你切換到某個視窗約一秒後以同樣方式讀取該視窗（僅在接上電源時），結果只保留在記憶體中。**App 分析**只在你開始分析時，讀取所選 App 的視窗一次。**語音輸入**只在你按住快速鍵時使用麥克風；錄音在辨識後刪除，文字不會寫入紀錄。Spray Can 自己唯一會下載的是選用的 Whisper 模型：只在你按**下載**時從 Hugging Face 取得。
 
 ## OCR
 
@@ -180,7 +180,7 @@ Ubuntu：`linux/` 包含 GNOME Shell 延伸功能與 Python 輔助程式。輔�
 
 ## 狀態
 
-在 macOS 上，Spray Can 0.1.25 適用於 macOS 14 及更新版本。導覽核心已通過 1,000 次快速啟動循環的壓力測試，且一個原生測試環境完成了 60 次元素／網格點按循環，沒有遺漏點按或輸入外洩。第三方 App、多台顯示器、全螢幕與較舊的 macOS 版本仍在驗證中；請參閱 [VALIDATION.md](docs/VALIDATION.md)。
+在 macOS 上，Spray Can 0.1.26 適用於 macOS 14 及更新版本。導覽核心已通過 1,000 次快速啟動循環的壓力測試，且一個原生測試環境完成了 60 次元素／網格點按循環，沒有遺漏點按或輸入外洩。第三方 App、多台顯示器、全螢幕與較舊的 macOS 版本仍在驗證中；請參閱 [VALIDATION.md](docs/VALIDATION.md)。
 
 Ubuntu 移植版（0.1.0）剛推出。它在隔離的 GNOME Shell 中通過了 37 項輔助程式測試與 32 項端對端檢查，並已在搭載 GNOME 50 的 Ubuntu 上測試。混合縮放比例的多台顯示器、Flatpak App 與 GNOME 50 之前的版本仍在驗證中。
 

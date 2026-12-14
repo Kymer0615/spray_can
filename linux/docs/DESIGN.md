@@ -88,7 +88,7 @@ Rules:
 - **Labels** are prefix-free, fixed length for one result (port `Navigation.swift` label generation), deterministic for the same input (ties broken by id). Typing filters visibility only; badges never move after the first character (extension side).
 - **Generation**: the extension increments it on every activation/refresh and ignores results whose generation is stale. `Cancel(u generation)` lets the helper stop work early (best effort).
 - **Scroll mode** (`"mode": "scroll"`): `targets` is empty; only `areas` is filled.
-- **OCR device/model**: a GPU that fails to initialise or run falls back to the CPU for the rest of the helper's life (logged). On the CPU the screenshot is downscaled to 1 image px per logical px before detection (≈3× faster, same lines found in tests).
+- **OCR device/model**: a GPU that fails to initialise or run falls back to the CPU for the rest of the helper's life (logged). On the CPU the screenshot is downscaled to 1 image px per logical px before detection (≈3× faster, same lines found in tests). On the GPU the CUDA arena grows only by what is requested and shrinks after every run, so between scans the helper holds about 1 GB of VRAM; RapidOCR's defaults kept about 10 GB after a full-screen scan with the server model (RTX 5090, 2026-12-14). Changing the device or model drops the previous engine, but a CUDA context (about 0.5 GB) stays until the helper restarts.
 - Two-phase OCR: the extension first calls `Scan` without OCR and shows labels at once; if OCR is on it then calls `Scan` again with OCR and, if the user has not typed anything yet and the generation is unchanged, replaces the label set with the merged one.
 
 ### `Cancel(u generation) → b`
@@ -113,7 +113,8 @@ Extension side (`dictation.js`): the `dictation` binding (default `<Alt>space`, 
 - Screenshot for OCR: `Shell.Screenshot.screenshot_area` (or equivalent in-shell API) of the window's frame rect into `$XDG_RUNTIME_DIR/spraycan/`, deleted after the scan.
 - HUD: small status card (mode, typed prefix, scanning/partial/OCR status), kept off labels and the pointer like `HUDPlacement.choose`.
 - Overlay drawing: badges as `St` widgets (monospace bold), connectors and element shading in one `St.DrawingArea` (Cairo). Must handle hundreds of badges quickly.
-- Settings (GSettings schema `org.gnome.shell.extensions.spraycan`): keybindings, alphabet, cell size, OCR on/off, merge text, label position, color coding + scheme, shading (always/typing/off) + opacity, badge font size, scroll smoothness, pointer-in-scroll-mode, double-Return, hold-Return-right-click, pass-through shortcuts, vi keys. `prefs.js` with Adw for the common ones.
+- Settings (GSettings schema `org.gnome.shell.extensions.spraycan`): keybindings, alphabet, cell size, OCR on/off, merge text, label position, color coding + scheme, shading (always/typing/off) + opacity, badge font size, scroll smoothness, pointer-in-scroll-mode, double-Return, hold-Return-right-click, pass-through shortcuts, vi keys, top-bar icon. `prefs.js` with Adw for the common ones.
+- Top-bar icon (`indicator.js`, like the macOS menu-bar item; `show-indicator`): a `PanelMenu.Button` with the symbolic icons in `icons/` (the macOS `MenuIdle`/`MenuActive` artwork, strokes turned into fills because GNOME fills every path of a symbolic icon). The menu lists the modes with their shortcuts, the dictation shortcut, an OCR switch and Settings…; a mode starts 150 ms after the menu closes so the menu's keyboard grab is gone. `Controller.onActiveChanged` swaps the icon.
 
 ## Helper behavior
 
