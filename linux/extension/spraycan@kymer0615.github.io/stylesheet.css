@@ -40,3 +40,19 @@
   border-radius: 7px;
   background-color: rgba(255, 255, 255, 0.08);
 }
+.spraycan-dictation {
+  background-color: rgba(30, 30, 34, 0.92);
+  color: #f2f2f2;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 8px 16px;
+  spacing: 8px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+}
+.spraycan-dictation-dot {
+  color: #ff453a;
+  font-size: 14px;
+}
+.spraycan-dictation-label {
+  font-size: 12px;
+}

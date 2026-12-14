@@ -9,6 +9,8 @@ const XML = `<node><interface name="${IFACE}">
   <method name="Ping"><arg type="s" direction="out"/></method>
   <method name="Scan"><arg type="s" direction="in"/><arg type="s" direction="out"/></method>
   <method name="Cancel"><arg type="u" direction="in"/><arg type="b" direction="out"/></method>
+  <method name="DictateStart"><arg type="s" direction="in"/><arg type="s" direction="out"/></method>
+  <method name="DictateStop"><arg type="s" direction="in"/><arg type="s" direction="out"/></method>
 </interface></node>`;
 
 export class Helper {
@@ -55,6 +57,15 @@ export class Helper {
     /** Resolves to the parsed result; rejects on D-Bus errors or bad JSON. */
     async scan(request, timeout = 15000) {
         return JSON.parse(await this._call('Scan', new GLib.Variant('(s)', [JSON.stringify(request)]), timeout));
+    }
+
+    async dictateStart(options) {
+        return JSON.parse(await this._call('DictateStart', new GLib.Variant('(s)', [JSON.stringify(options)]), 10000));
+    }
+
+    /** Stops recording and transcribes; long clips (or a first model download) can take a while. */
+    async dictateStop(options) {
+        return JSON.parse(await this._call('DictateStop', new GLib.Variant('(s)', [JSON.stringify(options)]), 180000));
     }
 
     cancel(generation) {

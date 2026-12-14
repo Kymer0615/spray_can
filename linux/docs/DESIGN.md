@@ -93,6 +93,16 @@ Rules:
 
 ### `Cancel(u generation) → b`
 
+### `DictateStart(s options) → s` and `DictateStop(s options) → s`
+
+Push-to-talk dictation. `options` (JSON): `language` (Whisper code, empty: detect per clip), `model` (`auto` | `large-v3-turbo` | `medium` | `small` | `base`), `device` (`auto` | `gpu` | `cpu`), `target` (optional PipeWire source; default microphone otherwise); `DictateStop` also takes `cancel` (bool).
+
+- `DictateStart` starts `pw-record` (16 kHz mono s16) into `$XDG_RUNTIME_DIR/spraycan/dictation.wav` and loads the model in the background; returns `{"status": "recording"}` or `{"status": "unavailable"}` (no `pw-record` or faster-whisper).
+- `DictateStop` stops the recorder (SIGINT), deletes the file after reading it, and transcribes with faster-whisper: `auto` is large-v3-turbo float16 on CUDA, small int8 on the CPU, falling back to the CPU if the GPU load fails. Chinese gets a simplified-script prompt and a zhconv pass. Returns `{"status": "ok" | "empty" | "short" | "cancelled" | "idle" | "error", "text", "language", "seconds", "timing_ms", "device", "model"}`. Clips under 0.3 s are `short`; clips are cut at 120 s.
+- Both run on their own threads (not the scan worker). The helper does not exit for idleness while recording. Logs hold durations, language and character counts, never text.
+
+Extension side (`dictation.js`): the `dictation` binding (default `<Alt>space`, held) calls `DictateStart` and moves the stage key focus to a hidden actor, so the release of Space or a modifier (or Esc: cancel) is seen there and nothing leaks into the app; a 100 ms watch stops the recording if that focus is lost and Alt is up, or after 120 s. A pill at the bottom of the window's monitor shows Listening / Transcribing. The text is pasted into the focused window: clipboard (St.Clipboard) + Ctrl+V, or Ctrl+Shift+V when the window's class/app id looks like a terminal (`dictation-paste` overrides); the paste waits until no modifier is down, and the previous clipboard text is restored 1.5 s later if the clipboard still holds the transcript. GNOME's `activate-window-menu` also defaults to `<Alt>space`; `install.sh` moves it to `<Alt>F3` when unchanged. With Toshy, Alt+Space must stay unmapped: Toshy combo remaps are emitted as taps, which would end a hold at once.
+
 ## Extension behavior
 
 - Keybindings (GSettings, rebindable): Elements `['<Shift><Control>j','<Shift><Super>j']`, Grid `['<Shift><Control>k','<Shift><Super>k']`, Freestyle `['<Shift><Control>l','<Shift><Super>l']`, Scroll `['<Super>j']`. Rationale: with Toshy (Win key acts as Cmd) physical ⇧⌘J reaches the shell as ⇧Ctrl+J and physical ⌃J as Super+J; without Toshy, Super is the Cmd position. Do not bind bare `<Control>j` (terminals use it).

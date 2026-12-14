@@ -163,3 +163,25 @@ def test_scroll_mode_returns_areas_only_and_colors_can_be_off():
     req = request()
     req["labels"]["color_coding"] = False
     assert all(t["color"] is None and t["text_color"] is None for t in pipeline.build(req, fake_scan())["targets"])
+
+
+def test_dictation_reads_pcm_with_or_without_header(tmp_path):
+    import struct
+    import wave
+
+    from spraycan_helper import dictation
+
+    samples = [0, 16384, -16384, 32767]
+    path = tmp_path / "clip.wav"
+    with wave.open(str(path), "wb") as w:
+        w.setnchannels(1)
+        w.setsampwidth(2)
+        w.setframerate(16000)
+        w.writeframes(struct.pack("<4h", *samples))
+    audio = dictation._read_pcm(str(path))
+    assert list(audio) == [s / 32768.0 for s in samples]
+    # A recorder killed before finishing the header: the data chunk is still found.
+    raw = path.read_bytes()
+    broken = tmp_path / "broken.wav"
+    broken.write_bytes(raw[:4] + b"\0\0\0\0" + raw[8:])
+    assert len(dictation._read_pcm(str(broken))) == 4

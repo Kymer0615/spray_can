@@ -9,6 +9,7 @@ const SHORTCUTS = [
     ['grid-mode', 'Grid', 'Any point on any display'],
     ['freestyle-mode', 'Freestyle', 'Move the pointer in small or full-cell steps'],
     ['scroll-mode', 'Scroll', 'HJKL scrolling, half pages, top and bottom'],
+    ['dictation', 'Dictation', 'Hold, speak, release: the text is typed where the cursor is'],
 ];
 
 function switchRow(settings, key, title, subtitle = '') {
@@ -89,6 +90,15 @@ export default class SprayCanPreferences extends ExtensionPreferences {
         targets.add(spinRow(settings, 'cell-size', 'Grid cell size', 32, 240, 4, 0, 'Small steps are a sixth of a cell'));
         targets.add(spinRow(settings, 'scan-budget-ms', 'Scan time limit (ms)', 200, 5000, 50));
         general.add(targets);
+
+        const dictation = new Adw.PreferencesGroup({title: 'Dictation', description: 'Recorded and transcribed on this computer (Whisper)'});
+        dictation.add(comboRow(settings, 'dictation-model', 'Speech model', [['auto', 'Automatic'], ['large-v3-turbo', 'Large v3 Turbo (GPU)'],
+            ['medium', 'Medium'], ['small', 'Small (CPU)'], ['base', 'Base (fastest)']]));
+        dictation.add(comboRow(settings, 'dictation-language', 'Language', [['', 'Detect automatically'], ['zh', 'Chinese'], ['en', 'English'],
+            ['ja', 'Japanese'], ['ko', 'Korean'], ['es', 'Spanish'], ['fr', 'French'], ['de', 'German']]));
+        dictation.add(comboRow(settings, 'dictation-paste', 'Paste with', [['auto', 'Automatic (Ctrl+Shift+V in terminals)'], ['ctrl-v', 'Ctrl+V'],
+            ['ctrl-shift-v', 'Ctrl+Shift+V']]));
+        general.add(dictation);
 
         const clicks = new Adw.PreferencesGroup({title: 'Keys and clicks'});
         clicks.add(switchRow(settings, 'return-twice-double-click', 'Press Return twice to double-click'));

@@ -57,11 +57,19 @@ cp -r "$ext_src"/. "$ext_dst"/
 glib-compile-schemas "$ext_dst/schemas"
 say "Installed the extension into $ext_dst"
 
+# 5. Dictation holds Alt+Space; GNOME's window menu has the same default. Move it to Alt+F3 (only if unchanged).
+wm=org.gnome.desktop.wm.keybindings
+if [ "$(gsettings get $wm activate-window-menu 2>/dev/null)" = "['<Alt>space']" ]; then
+  gsettings set $wm activate-window-menu "['<Alt>F3']"
+  say "Moved GNOME's window menu from Alt+Space to Alt+F3 (Alt+Space is now dictation)"
+fi
+
 cat <<EOF
 
 Done. Next steps:
   1. Log out and back in (GNOME on Wayland loads new extensions only at login).
   2. gnome-extensions enable $uuid
-  3. Press Shift+Ctrl+J (Elements), Shift+Ctrl+K (Grid), Shift+Ctrl+L (Freestyle), Super+J (Scroll).
+  3. Press Shift+Ctrl+J (Elements), Shift+Ctrl+K (Grid), Shift+Ctrl+L (Freestyle), Super+J (Scroll);
+     hold Alt+Space to dictate.
 Logs: journalctl --user -f /usr/bin/gnome-shell   (helper: journalctl --user -f | grep -i spraycan)
 EOF

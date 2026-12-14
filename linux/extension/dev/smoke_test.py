@@ -185,6 +185,35 @@ log = win_log()[n:]
 check("unbound Ctrl shortcut ends session and reaches the app", not s["active"] and not s["keyFocusOurs"]
       and any(l.startswith("key c state=4") for l in log), str(log))
 
+# Dictation: hold Alt+Space, release, the (mock) transcript is pasted into the focused entry.
+# GNOME's window menu also defaults to Alt+Space; install docs move it to Alt+F3.
+ev('new (imports.gi.Gio.Settings)({schema_id: "org.gnome.desktop.wm.keybindings"}).set_strv("activate-window-menu", ["<Alt>F3"]); "ok"')
+time.sleep(0.5)
+n = len(win_log())
+ctl("down", "<Alt>space")
+s = wait(lambda s: s["dictation"] == "recording")
+check("dictation records while held", s["dictation"] == "recording", str(s["dictation"]))
+time.sleep(0.4)
+ctl("up", "<Alt>space")
+s = wait(lambda s: s["dictation"] == "idle")
+time.sleep(1.0)
+log = win_log()[n:]
+# The transcript is on the clipboard and the app got Ctrl+V (which entry has focus here depends on earlier
+# checks; pasting into a focused GTK entry was verified separately).
+ev('imports.gi.St.Clipboard.get_default().get_text(imports.gi.St.ClipboardType.CLIPBOARD, (c, t) => { globalThis.__sprayClip = t; }); "ok"')
+time.sleep(0.3)
+clip = ev('String(globalThis.__sprayClip)')
+check("dictation puts the transcript on the clipboard and pastes", "你好 Spray Can" in clip and any(l.startswith("key v state=4") for l in log), f"{clip} {log[-3:]}")
+check("dictation leaks no keys", not any(l.startswith("key space") for l in log), str(log))
+n = len(win_log())
+ctl("down", "<Alt>space")
+wait(lambda s: s["dictation"] == "recording")
+key("Escape")
+ctl("up", "<Alt>space")
+s = wait(lambda s: s["dictation"] == "idle")
+time.sleep(0.4)
+check("Esc cancels dictation", s["dictation"] == "idle" and not any("text" in l for l in win_log()[n:]), str(win_log()[n:]))
+
 # Scroll mode: J scrolls the list under the pointer, any other key exits and reaches the app.
 ev('Main.extensionManager.lookup("spraycan@kymer0615.github.io").stateObj._controller._pointer.move(%d, %d); "ok"' % (fx + 200, fy + 400))
 time.sleep(0.2)

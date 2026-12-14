@@ -14,6 +14,7 @@ import Shell from 'gi://Shell';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
 import * as Keys from './keys.js';
+import {Dictation} from './dictation.js';
 import {alphabet, assignLabels, contains, grid, scrollFraction, scrollPointerPoint} from './grid.js';
 import {Helper} from './helper.js';
 import {Overlay} from './overlay.js';
@@ -78,6 +79,11 @@ export class Controller {
             Main.wm.addKeybinding(BINDINGS[mode], this._settings, Meta.KeyBindingFlags.IGNORE_AUTOREPEAT,
                 Shell.ActionMode.NORMAL, () => this._onBinding(mode));
         }
+        this._dictation = new Dictation(this._settings, this._helper, this._pointer);
+        Main.wm.addKeybinding('dictation', this._settings, Meta.KeyBindingFlags.IGNORE_AUTOREPEAT,
+            Shell.ActionMode.NORMAL, () => {
+                if (!this._active && !this._forwarding) this._dictation.begin();
+            });
         this._filterId = global.window_manager.connect('filter-keybinding', (wm, binding) => this._filterBinding(binding));
         global.display.connectObject('notify::focus-window', () => this._focusChanged(), this);
         global.stage.connectObject('notify::key-focus', () => this._keyFocusChanged(), this);
@@ -90,6 +96,9 @@ export class Controller {
         this._disarmDouble();
         this._clearFollow();
         for (const mode of MODES) Main.wm.removeKeybinding(BINDINGS[mode]);
+        Main.wm.removeKeybinding('dictation');
+        this._dictation.destroy();
+        this._dictation = null;
         global.window_manager.disconnect(this._filterId);
         global.display.disconnectObject(this);
         global.stage.disconnectObject(this);
@@ -969,7 +978,7 @@ export class Controller {
             active: this._active, mode: this._mode, phase: this._phase, generation: this._generation,
             prefix: this._prefix, status: this._status, holding: this._pointer.holding,
             capturing: this._capturing ?? false, keyFocusOurs: !!this._overlay && global.stage.get_key_focus() === this._overlay.keyActor,
-            doubleArmed: !!this._doubleArmed, pointer: {x, y}, selected: this._selected, areas: this._areas.length,
+            doubleArmed: !!this._doubleArmed, dictation: this._dictation?._state, pointer: {x, y}, selected: this._selected, areas: this._areas.length,
             targets: this._targets.length,
             sample: this._targets.slice(0, 1000).map(t => ({id: t.id, label: t.label, click: t.click, kind: t.kind})),
         };

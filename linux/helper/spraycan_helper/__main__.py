@@ -16,7 +16,7 @@ import time
 
 from gi.repository import Gio, GLib
 
-from . import ocr, pipeline
+from . import dictation, ocr, pipeline
 from .atspi_scan import Scanner
 
 VERSION = "0.1.0"
@@ -27,6 +27,8 @@ XML = f"""<node><interface name="{INTERFACE}">
   <method name="Ping"><arg type="s" name="info" direction="out"/></method>
   <method name="Scan"><arg type="s" name="request" direction="in"/><arg type="s" name="result" direction="out"/></method>
   <method name="Cancel"><arg type="u" name="generation" direction="in"/><arg type="b" name="ok" direction="out"/></method>
+  <method name="DictateStart"><arg type="s" name="options" direction="in"/><arg type="s" name="result" direction="out"/></method>
+  <method name="DictateStop"><arg type="s" name="options" direction="in"/><arg type="s" name="result" direction="out"/></method>
 </interface></node>"""
 log = logging.getLogger("spraycan")
 
@@ -134,9 +136,22 @@ def run_ocr(opts, stop=lambda: False):
     return (lines, []) if opts.get("enabled") else ([], lines)
 
 
+DICTATION = dictation.Dictation()
+
+
 def ping():
     return {"version": VERSION, "ocr_available": ocr.available(), "ocr_engine": ocr.ENGINE_NAME,
-            "ocr_device": ocr.active()["device"], "ocr_model": ocr.active()["model"]}
+            "ocr_device": ocr.active()["device"], "ocr_model": ocr.active()["model"],
+            "dictation_available": dictation.available(), "dictation_engine": dictation.ENGINE_NAME,
+            "dictation_device": DICTATION.active["device"], "dictation_model": DICTATION.active["model"]}
+
+
+def _options(params):
+    try:
+        opts = json.loads(params.unpack()[0] or "{}")
+    except ValueError:
+        opts = None
+    return opts if isinstance(opts, dict) else None
 
 
 def serve(idle_exit):
@@ -161,6 +176,25 @@ def serve(idle_exit):
                 invocation.return_dbus_error(f"{INTERFACE}.Error.BadRequest", "request is not a JSON object")
                 return
             worker.submit(request, reply_s)
+        elif name in ("DictateStart", "DictateStop"):
+            opts = _options(params)
+            if opts is None:
+                invocation.return_dbus_error(f"{INTERFACE}.Error.BadRequest", "options are not a JSON object")
+                return
+            if not dictation.available():
+                reply_s(json.dumps({"status": "unavailable", "text": "", "message": "pw-record or faster-whisper missing"}))
+                return
+            worker.busy_until = time.monotonic()
+
+            def run():
+                try:
+                    result = DICTATION.start(opts) if name == "DictateStart" else DICTATION.stop(opts)
+                except Exception as error:
+                    log.exception("dictation failed")
+                    result = {"status": "error", "text": "", "message": type(error).__name__}
+                worker.busy_until = time.monotonic()
+                reply_s(json.dumps(result, ensure_ascii=False))
+            threading.Thread(target=run, name="dictation", daemon=True).start()
 
     def acquired(conn, name):
         conn.register_object(OBJECT_PATH, info, method, None, None)
@@ -170,7 +204,7 @@ def serve(idle_exit):
         loop.quit()
 
     def idle_check():
-        if idle_exit and worker.jobs.empty() and time.monotonic() - worker.busy_until > idle_exit:
+        if idle_exit and worker.jobs.empty() and not DICTATION.recording and time.monotonic() - worker.busy_until > idle_exit:
             log.info("idle for %d s, exiting (D-Bus activation restarts the helper)", idle_exit)
             loop.quit()
             return False
@@ -258,6 +292,8 @@ def main(argv=None):
     p.add_argument("--ocr-device", default="auto", choices=ocr.DEVICES)
     p.add_argument("--ocr-model", default="auto", choices=ocr.MODELS)
     p.add_argument("--warm-ocr", nargs="*", metavar="DEVICE/MODEL", help="download and load OCR models (e.g. gpu/server cpu/mobile), then exit")
+    p.add_argument("--dictate", metavar="WAV", help="transcribe a 16 kHz mono s16 WAV and print the result")
+    p.add_argument("--warm-dictation", action="store_true", help="download and load the dictation model, then exit")
     p.add_argument("--idle-exit", type=int, default=1800, help="service: exit after this many idle seconds (0: never)")
     p.add_argument("-v", "--verbose", action="store_true")
     args = p.parse_args(argv)
@@ -269,6 +305,13 @@ def main(argv=None):
         tiers = args.warm_ocr or ["auto/auto"]
         _warm(tiers)
         print(json.dumps({"models": ocr.MODEL_DIR, "active": ocr.active(), "tiers": tiers}))
+        return 0
+    if args.warm_dictation:
+        DICTATION.model()
+        print(json.dumps({"dictation": DICTATION.active}))
+        return 0
+    if args.dictate:
+        print(json.dumps(DICTATION.transcribe(dictation._read_pcm(args.dictate), {}), ensure_ascii=False))
         return 0
     if args.scan_pid or args.ocr:
         cli(args)

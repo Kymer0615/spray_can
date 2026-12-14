@@ -59,6 +59,25 @@
       <summary>Scroll mode shortcut</summary>
     </key>
 
+    <key name="dictation" type="as">
+      <default><![CDATA[['<Alt>space']]]></default>
+      <summary>Dictation shortcut: hold, speak, release to type</summary>
+    </key>
+    <key name="dictation-language" type="s">
+      <default>''</default>
+      <summary>Dictation language code (empty: detect per clip)</summary>
+    </key>
+    <key name="dictation-model" type="s">
+      <choices><choice value="auto"/><choice value="large-v3-turbo"/><choice value="medium"/><choice value="small"/><choice value="base"/></choices>
+      <default>'auto'</default>
+      <summary>Whisper model (auto: large-v3-turbo on a GPU, small on the CPU)</summary>
+    </key>
+    <key name="dictation-paste" type="s">
+      <choices><choice value="auto"/><choice value="ctrl-v"/><choice value="ctrl-shift-v"/></choices>
+      <default>'auto'</default>
+      <summary>Paste key for dictated text (auto: Ctrl+Shift+V in terminals, Ctrl+V elsewhere)</summary>
+    </key>
+
     <key name="alphabet" type="s">
       <default>'asdfghjklqwertyuiopzxcvbnm'</default>
       <summary>Label characters, in preference order</summary>

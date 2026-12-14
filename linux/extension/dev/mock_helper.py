@@ -17,6 +17,8 @@ XML = """<node><interface name="io.github.kymer0615.SprayCan.Helper1">
   <method name="Ping"><arg type="s" direction="out"/></method>
   <method name="Scan"><arg type="s" direction="in"/><arg type="s" direction="out"/></method>
   <method name="Cancel"><arg type="u" direction="in"/><arg type="b" direction="out"/></method>
+  <method name="DictateStart"><arg type="s" direction="in"/><arg type="s" direction="out"/></method>
+  <method name="DictateStop"><arg type="s" direction="in"/><arg type="s" direction="out"/></method>
 </interface></node>"""
 VIVID = ["#E5484D", "#F76B15", "#FFC53D", "#30A46C", "#05A2C2", "#0090FF", "#8E4EC6", "#D6409F"]
 DELAY_MS = 120
@@ -106,6 +108,13 @@ def on_call(conn, sender, path, iface, method, params, invocation):
         invocation.return_value(GLib.Variant("(s)", (json.dumps({"version": "mock", "ocr_available": True, "ocr_engine": "mock"}),)))
     elif method == "Cancel":
         invocation.return_value(GLib.Variant("(b)", (True,)))
+    elif method == "DictateStart":
+        invocation.return_value(GLib.Variant("(s)", (json.dumps({"status": "recording"}),)))
+    elif method == "DictateStop":
+        opts = json.loads(params.unpack()[0])
+        result = {"status": "cancelled", "text": ""} if opts.get("cancel") else \
+            {"status": "ok", "text": "你好 Spray Can", "language": "zh", "seconds": 1.0, "timing_ms": {"transcribe": 5}}
+        GLib.timeout_add(DELAY_MS, lambda: (invocation.return_value(GLib.Variant("(s)", (json.dumps(result),))), False)[1])
     elif method == "Scan":
         req = json.loads(params.unpack()[0])
         result = json.dumps(scan(req))

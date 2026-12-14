@@ -49,9 +49,18 @@ keymap("User - Spray Can modes", {
 
 Then restart Toshy (`systemctl --user restart toshy-config`). If Toshy remaps a combination differently in some other app class, add it there too, or rebind in the preferences (comma-separated GTK accelerators such as `<Shift><Control>j, <Shift><Super>j`).
 
+## Dictation
+
+Hold **⌥Space** (Alt+Space), speak, release: the words are typed where the cursor is. Recording uses the default microphone (Settings → Sound → Input); transcription runs on this computer with Whisper (faster-whisper): large-v3-turbo on an NVIDIA GPU (about 0.2–0.5 s after release), the small model on the CPU. The language is detected per clip (Chinese comes out in simplified characters); pin one in the preferences. **Esc** while holding cancels.
+
+- The text goes in through the clipboard and the app's paste key: Ctrl+Shift+V in terminals (Ghostty, GNOME Terminal, kitty …), Ctrl+V elsewhere; the previous clipboard text is put back afterwards. Override the paste key in the preferences if an app needs it.
+- `install.sh` moves GNOME's window menu from Alt+Space to Alt+F3 (only if you had not changed it).
+- With Toshy, physical ⌥Space arrives unchanged. Do not add a Toshy remap for it: Toshy sends remapped combinations as a quick tap, which would end the recording at once. Toshy's JetBrains keymap remaps Alt+Space, so dictation does not work in JetBrains IDEs; rebind dictation in the preferences if you need it there.
+- The first install downloads the Whisper model (about 1.6 GB for large-v3-turbo) into `~/.cache/huggingface/`. `SPRAYCAN_NO_DICTATION=1 linux/install.sh` skips dictation.
+
 ## Permissions and privacy
 
-GNOME needs no permission prompts: the extension runs inside the shell, and the helper reads the accessibility bus of your own session. Window screenshots for OCR are written to `$XDG_RUNTIME_DIR/spraycan/` (private, in RAM) and deleted right after the scan. No network at runtime, no analytics; logs contain timings and counts, never typed keys, element names or recognized text. The exception is the `debug-log` setting (off by default, troubleshooting only): while it is on, the shell log records every key pressed during a session. Turn it off with `gsettings --schemadir ~/.local/share/gnome-shell/extensions/spraycan@kymer0615.github.io/schemas set org.gnome.shell.extensions.spraycan debug-log false`.
+GNOME needs no permission prompts: the extension runs inside the shell, and the helper reads the accessibility bus of your own session. Window screenshots for OCR are written to `$XDG_RUNTIME_DIR/spraycan/` (private, in RAM) and deleted right after the scan. Dictation audio is recorded to the same private RAM folder and deleted as soon as it is transcribed. No network at runtime (except that picking a different Whisper model in the preferences downloads it on first use), no analytics; logs contain timings and counts, never typed keys, element names or recognized text. The exception is the `debug-log` setting (off by default, troubleshooting only): while it is on, the shell log records every key pressed during a session. Turn it off with `gsettings --schemadir ~/.local/share/gnome-shell/extensions/spraycan@kymer0615.github.io/schemas set org.gnome.shell.extensions.spraycan debug-log false`.
 
 ## Chromium, Electron and Firefox
 
