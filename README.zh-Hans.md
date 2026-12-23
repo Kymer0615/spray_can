@@ -180,7 +180,7 @@ Ubuntu：`linux/` 包含 GNOME Shell 扩展和 Python 辅助程序。辅助程�
 
 ## 状态
 
-在 macOS 上，Spray Can 0.1.26 适用于 macOS 14 及更高版本。导航核心已通过 1,000 次快速激活循环的压力测试，原生测试夹具完成了 60 次元素/网格点按循环，没有漏点，也没有输入泄漏。第三方应用、多显示器、全屏以及较早的 macOS 版本仍在验证中；请参阅 [VALIDATION.md](docs/VALIDATION.md)。
+在 macOS 上，Spray Can 0.1.27 适用于 macOS 14 及更高版本。导航核心已通过 1,000 次快速激活循环的压力测试，原生测试夹具完成了 60 次元素/网格点按循环，没有漏点，也没有输入泄漏。第三方应用、多显示器、全屏以及较早的 macOS 版本仍在验证中；请参阅 [VALIDATION.md](docs/VALIDATION.md)。
 
 Ubuntu 移植版（0.1.0）刚刚推出。它在隔离的 GNOME Shell 中通过了 37 项辅助程序测试和 32 项端到端检查，并已在搭载 GNOME 50 的 Ubuntu 上测试。混合缩放的多显示器、Flatpak 应用以及 GNOME 50 之前的版本仍在验证中。
 

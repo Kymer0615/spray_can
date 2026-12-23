@@ -180,7 +180,7 @@ Ubuntu: `linux/` contiene la extensión de GNOME Shell y el asistente en Python.
 
 ## Estado
 
-En macOS, Spray Can 0.1.26 funciona en macOS 14 y posteriores. El núcleo de navegación se ha sometido a pruebas de estrés con 1000 ciclos rápidos de activación, y un entorno de pruebas nativo completó 60 ciclos de clic con elementos y cuadrícula sin clics fallidos ni fugas de entrada. Las apps de terceros, varias pantallas, la pantalla completa y las versiones anteriores de macOS aún se están validando; consulta [VALIDATION.md](docs/VALIDATION.md).
+En macOS, Spray Can 0.1.27 funciona en macOS 14 y posteriores. El núcleo de navegación se ha sometido a pruebas de estrés con 1000 ciclos rápidos de activación, y un entorno de pruebas nativo completó 60 ciclos de clic con elementos y cuadrícula sin clics fallidos ni fugas de entrada. Las apps de terceros, varias pantallas, la pantalla completa y las versiones anteriores de macOS aún se están validando; consulta [VALIDATION.md](docs/VALIDATION.md).
 
 La versión para Ubuntu (0.1.0) es nueva. Supera 37 pruebas del asistente y 32 comprobaciones de extremo a extremo en un GNOME Shell aislado, y se ha probado en Ubuntu con GNOME 50. Los monitores múltiples con escalado mixto, las apps Flatpak y las versiones de GNOME anteriores a la 50 aún se están validando.
 

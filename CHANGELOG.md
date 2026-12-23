@@ -1,5 +1,18 @@
 # Changelog
 
+## Spray Can 0.1.27
+
+- **Whisper: “ready” now means ready.** Settings showed the Whisper model as ready as soon as its files were there, but the first time the app loads it, Core ML compiles it for the Neural Engine, which takes several minutes (about 8 on an M1 Pro under load). A dictation started meanwhile stayed on “Transcribing…” until the compile finished. Settings now shows “Preparing the model for this Mac…” until the model is loaded, and holding the shortcut meanwhile says the model is still being prepared. If loading fails, Settings says so and offers Try Again. The compiled model is cached, so later launches and restarts load it in a few seconds; a macOS update can make Core ML compile it again.
+
+Validation: 77 core tests and the localization check passed; universal Release build verified.
+
+This release is signed with the project's own certificate and not notarized by Apple. If macOS blocks first launch, use System Settings → Privacy & Security → Open Anyway for the app you choose to trust.
+
+```sh
+brew update
+brew upgrade --cask kymer0615/tap/spray-can
+```
+
 ## Spray Can 0.1.26
 
 - **Whisper for dictation (optional, Apple silicon).** **Settings → General → Dictation → Speech recognition** can switch from Apple to Whisper (large-v3-turbo, quantized, through WhisperKit on the Neural Engine). It is more accurate (on a FLEURS sample, Chinese character errors 9.5% vs 11.4%, English word errors 5.1% vs 8.3%) and detects the language of each recording, but takes about 1 s instead of 0.7 s. It also works on macOS 14 and 15. The 630 MB model is downloaded from Hugging Face only when you click **Download**. Core ML then prepares it once, which takes several minutes the first time. **Remove Model** deletes it. Chinese gets commas at pauses and a final full stop, in the script of your preferred Chinese language. Apple stays the default.

@@ -223,6 +223,8 @@
 "The first time takes several minutes. You can close Settings meanwhile." = "처음에는 몇 분 걸립니다. 그동안 설정을 닫아도 됩니다.";
 "The scan time limit is how long Spray Can waits for an app to report its controls when you activate. Extended helps slow apps such as Finder and System Settings." = "스캔 제한 시간은 활성화할 때 Spray Can이 앱의 컨트롤 정보를 기다리는 시간입니다. 연장은 Finder나 시스템 설정처럼 느린 앱에 도움이 됩니다.";
 "The target window changed. Activate again to refresh." = "대상 윈도우가 변경되었습니다. 다시 활성화하여 새로 고치십시오.";
+"The Whisper model couldn’t be loaded." = "Whisper 모델을 불러올 수 없습니다.";
+"The Whisper model couldn’t be loaded. Try again in Settings → General." = "Whisper 모델을 불러올 수 없습니다. 설정 → 일반에서 다시 시도하세요.";
 "The Whisper model is still being prepared." = "Whisper 모델을 아직 준비하는 중입니다.";
 "This app didn’t accept enhanced accessibility." = "이 앱이 향상된 손쉬운 사용을 받아들이지 않았습니다.";
 "This App: %@" = "이 앱: %@";

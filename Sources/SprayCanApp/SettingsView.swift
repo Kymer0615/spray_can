@@ -405,7 +405,7 @@ struct SettingsView: View {
             case .downloading(let fraction):
                 ProgressView(value: fraction) { Text("Downloading the Whisper model…") }
                 Button("Cancel") { whisper.cancel() }
-            case .preparing:
+            case .installed, .preparing:
                 ProgressView().controlSize(.small)
                 VStack(alignment: .leading) {
                     Text("Preparing the model for this Mac…")
@@ -423,6 +423,14 @@ struct SettingsView: View {
                 }
                 Spacer()
                 Button("Try Again") { whisper.download() }
+            case .loadFailed(let message):
+                VStack(alignment: .leading) {
+                    Text("The Whisper model couldn’t be loaded.")
+                    Text(verbatim: message).font(.caption).foregroundStyle(.red)
+                }
+                Spacer()
+                Button("Try Again") { whisper.retryLoad() }
+                Button("Remove Model") { whisper.remove() }
             }
         }
         Picker("Speech language", selection: $settings.whisperLanguage) {

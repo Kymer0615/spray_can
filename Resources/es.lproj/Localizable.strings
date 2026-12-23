@@ -223,6 +223,8 @@
 "The first time takes several minutes. You can close Settings meanwhile." = "La primera vez tarda varios minutos. Mientras tanto puedes cerrar Ajustes.";
 "The scan time limit is how long Spray Can waits for an app to report its controls when you activate. Extended helps slow apps such as Finder and System Settings." = "El tiempo límite de análisis es cuánto espera Spray Can a que una app muestre sus controles al activarlo. Ampliado ayuda a apps lentas como Finder y Ajustes del Sistema.";
 "The target window changed. Activate again to refresh." = "La ventana de destino cambió. Activa de nuevo para actualizar.";
+"The Whisper model couldn’t be loaded." = "No se pudo cargar el modelo Whisper.";
+"The Whisper model couldn’t be loaded. Try again in Settings → General." = "No se pudo cargar el modelo Whisper. Vuelve a intentarlo en Ajustes → General.";
 "The Whisper model is still being prepared." = "El modelo Whisper aún se está preparando.";
 "This app didn’t accept enhanced accessibility." = "Esta app no aceptó la accesibilidad mejorada.";
 "This App: %@" = "Esta app: %@";

@@ -223,6 +223,8 @@
 "The first time takes several minutes. You can close Settings meanwhile." = "第一次需要幾分鐘，期間可以關閉設定視窗。";
 "The scan time limit is how long Spray Can waits for an app to report its controls when you activate. Extended helps slow apps such as Finder and System Settings." = "掃描時限是啟用時 Spray Can 最多等待 App 回報其控制項的時間。「延長」適用於 Finder 和系統設定等較慢的 App。";
 "The target window changed. Activate again to refresh." = "目標視窗已變更。再次啟動以重新整理。";
+"The Whisper model couldn’t be loaded." = "無法載入 Whisper 模型。";
+"The Whisper model couldn’t be loaded. Try again in Settings → General." = "無法載入 Whisper 模型。請在「設定 → 一般」中重試。";
 "The Whisper model is still being prepared." = "Whisper 模型仍在準備中。";
 "This app didn’t accept enhanced accessibility." = "此 App 不接受增強輔助使用。";
 "This App: %@" = "目前的 App：%@";

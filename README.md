@@ -180,7 +180,7 @@ Ubuntu: `linux/` holds the GNOME Shell extension and the Python helper. Helper t
 
 ## Status
 
-On macOS, Spray Can 0.1.26 runs on macOS 14 and later. The navigation core has been stress-tested with 1,000 rapid activation cycles, and a native fixture completed 60 element/grid click cycles without missed clicks or leaked input. Third-party apps, multiple displays, full screen, and older macOS versions are still being validated; see [VALIDATION.md](docs/VALIDATION.md).
+On macOS, Spray Can 0.1.27 runs on macOS 14 and later. The navigation core has been stress-tested with 1,000 rapid activation cycles, and a native fixture completed 60 element/grid click cycles without missed clicks or leaked input. Third-party apps, multiple displays, full screen, and older macOS versions are still being validated; see [VALIDATION.md](docs/VALIDATION.md).
 
 The Ubuntu port (0.1.0) is new. It passes 37 helper tests and 32 end-to-end checks in an isolated GNOME Shell, and has been tested on Ubuntu with GNOME 50. Multiple monitors with mixed scaling, Flatpak apps, and GNOME versions before 50 are still being validated.
 

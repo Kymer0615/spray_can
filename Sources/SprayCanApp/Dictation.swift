@@ -38,9 +38,11 @@ final class Dictation {
         guard state == .idle else { return }
         let whisper = settings.dictationEngine == "whisper"
         guard Self.available(engine: settings.dictationEngine) else { fail(String(localized: "Dictation needs macOS 26 or later.")); return }
-        guard !whisper || WhisperEngine.shared.isInstalled else {
+        // Only once the model is loaded: during the first load Core ML compiles it for several minutes.
+        guard !whisper || WhisperSetup.shared.phase == .ready else {
             switch WhisperSetup.shared.phase {
-            case .downloading, .preparing: fail(String(localized: "The Whisper model is still being prepared."))
+            case .downloading, .installed, .preparing: fail(String(localized: "The Whisper model is still being prepared."))
+            case .loadFailed: fail(String(localized: "The Whisper model couldn’t be loaded. Try again in Settings → General."))
             default: fail(String(localized: "Download the Whisper model in Settings → General first."))
             }
             return
